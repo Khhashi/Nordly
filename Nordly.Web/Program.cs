@@ -106,26 +106,28 @@ if (!app.Environment.IsDevelopment())
     }
 }
 
-using (var scope = app.Services.CreateScope())
+await StartupDatabaseRetry.ExecuteAsync(async () =>
 {
+    // Use a fresh context for each attempt, so failed connections are not reused.
+    await using var scope = app.Services.CreateAsyncScope();
     var db = scope.ServiceProvider.GetRequiredService<OrderDbContext>();
-    var pendingMigrations = db.Database.GetPendingMigrations().ToArray();
+    var pendingMigrations = (await db.Database.GetPendingMigrationsAsync()).ToArray();
     if (pendingMigrations.Length > 0)
     {
         throw new InvalidOperationException(
             $"Database migrations are pending ({string.Join(", ", pendingMigrations)}). Apply them before starting Nordly.");
     }
 
-    if (!db.Products.Any())
+    if (!await db.Products.AnyAsync())
     {
         db.Products.AddRange(StorefrontCatalog.Products.Select(product =>
             new Nordly.Domain.Entities.Product(product.Name, product.Price)
             {
                 Id = product.Id
             }));
-        db.SaveChanges();
+        await db.SaveChangesAsync();
     }
-}
+}, app.Logger, TimeSpan.FromSeconds(2));
 
 if (!app.Environment.IsDevelopment())
 {
