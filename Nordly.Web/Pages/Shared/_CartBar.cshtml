@@ -1,0 +1,22 @@
+@model CartSummary
+@{
+    var stripeConfigured = !string.IsNullOrWhiteSpace(Configuration["Stripe:SecretKey"]);
+}
+<aside class="cart-bar" aria-label="Handlekurv" hidden="@(Model.Count == 0 || ViewData["HideCartBar"] is true ? "hidden" : null)">
+    <a class="cart-bar-summary" asp-page="/Cart">
+        <span><span data-cart-items>@Model.Items</span>, <strong data-cart-total>@Model.Total</strong> <span data-cart-total-note>@Model.TotalNote</span></span>
+        <small data-cart-shipping>@Model.Shipping</small>
+        <span class="cart-bar-track" aria-hidden="true"><span data-cart-progress style="width: @Model.FreeShippingPercent%"></span></span>
+    </a>
+    @if (stripeConfigured)
+    {
+        <form method="post" asp-page="/Cart" asp-page-handler="Checkout">
+            <button type="submit">Betal</button>
+        </form>
+    }
+    else
+    {
+        <a class="cart-bar-open" asp-page="/Cart">Se kurven</a>
+    }
+</aside>
+<div class="visually-hidden" role="status" data-cart-status></div>

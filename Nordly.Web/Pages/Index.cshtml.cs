@@ -56,7 +56,7 @@ public class IndexModel : PageModel
         cart.Save(HttpContext.Session);
 
         if (IsAjaxRequest())
-            return new JsonResult(new { success = true, quantity = cart.QuantityOf(productId), cartCount = cart.Count });
+            return new JsonResult(new { success = true, quantity = cart.QuantityOf(productId), cartCount = cart.Count, summary = CartSummary.From(cart) });
 
         TempData["Success"] = "Produktet er lagt i handlekurven";
         return RedirectToPage();
@@ -69,7 +69,7 @@ public class IndexModel : PageModel
         cart.Save(HttpContext.Session);
 
         if (IsAjaxRequest())
-            return new JsonResult(new { success = true, quantity = cart.QuantityOf(productId), cartCount = cart.Count });
+            return new JsonResult(new { success = true, quantity = cart.QuantityOf(productId), cartCount = cart.Count, summary = CartSummary.From(cart) });
 
         TempData["Success"] = "Antallet er oppdatert.";
         return RedirectToPage();
