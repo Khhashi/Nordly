@@ -4,49 +4,65 @@
     ViewData["Title"] = "Logg inn";
 }
 
-<section class="info-page account-page">
-    <h1>Logg inn</h1>
-    <div class="info-content">
+<section class="info-hero is-tall">
+    <div class="info-hero-copy">
         @if (User.Identity?.IsAuthenticated == true)
         {
-            <p>Du er logget inn som @User.Identity.Name.</p>
-            <p><a asp-page="/Account/Index">Se ordrene dine</a></p>
-            <form method="post" asp-page-handler="SignOut">
-                <button class="primary-btn" type="submit">Logg ut</button>
-            </form>
+            <h1>Hei igjen</h1>
+            <p class="info-lead">Du er logget inn som @User.Identity.Name.</p>
+            <div class="info-hero-actions">
+                <a class="primary-btn" asp-page="/Account/Index">Se ordrene dine</a>
+                <form method="post" asp-page-handler="SignOut">
+                    <button class="text-link" type="submit">Logg ut</button>
+                </form>
+            </div>
         }
         else
         {
-            <p>Få en engangskode på e-post. Du trenger ikke passord, og du kan fortsatt handle som gjest.</p>
+            <h1>@(Model.CodeSent ? "Sjekk e-posten" : "Logg inn")</h1>
+            <p class="info-lead">@(Model.CodeSent ? "Skriv inn koden på seks sifre, så er du inne." : "Få en engangskode på e-post. Du trenger ikke passord, og du kan fortsatt handle som gjest.")</p>
 
-            @if (Model.StatusMessage is not null)
-            {
-                <div class="alert alert-success" role="status">@Model.StatusMessage</div>
-            }
-            @if (Model.ErrorMessage is not null)
-            {
-                <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
-            }
+            <div class="login-card">
+                @if (Model.ErrorMessage is not null)
+                {
+                    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+                }
+                else if (Model.StatusMessage is not null)
+                {
+                    <div class="alert alert-success" role="status">@Model.StatusMessage</div>
+                }
 
-            <form method="post" asp-page-handler="SendCode" class="account-auth-form">
-                <input type="hidden" asp-for="ReturnUrl" />
-                <label asp-for="Email">E-postadresse</label>
-                <input asp-for="Email" type="email" autocomplete="email" required />
-                <span asp-validation-for="Email" class="field-validation-error"></span>
-                <button class="primary-btn" type="submit">Send kode</button>
-            </form>
-
-            @if (Model.CodeSent)
-            {
-                <form method="post" asp-page-handler="VerifyCode" class="account-auth-form">
-                    <input type="hidden" asp-for="ReturnUrl" />
-                    <input type="hidden" asp-for="Email" />
-                    <label asp-for="Code">Engangskode</label>
-                    <input asp-for="Code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
-                    <span asp-validation-for="Code" class="field-validation-error"></span>
-                    <button class="primary-btn" type="submit">Logg inn</button>
-                </form>
-            }
+                @if (Model.CodeSent)
+                {
+                    <form method="post" asp-page-handler="VerifyCode" class="account-auth-form" data-code-form>
+                        <input type="hidden" asp-for="ReturnUrl" />
+                        <input type="hidden" asp-for="Email" />
+                        <label asp-for="Code">Engangskode</label>
+                        <input class="code-input" asp-for="Code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus />
+                        <span asp-validation-for="Code" class="field-validation-error"></span>
+                        <button class="primary-btn" type="submit">Logg inn</button>
+                    </form>
+                    <div class="login-alternatives">
+                        <form method="post" asp-page-handler="SendCode">
+                            <input type="hidden" asp-for="ReturnUrl" id="resend-return-url" />
+                            <input type="hidden" asp-for="Email" id="resend-email" />
+                            <button class="text-link" type="submit">Send ny kode</button>
+                        </form>
+                        <a class="text-link" asp-page="/Account/Login" asp-route-returnUrl="@Model.ReturnUrl">Bruk en annen e-post</a>
+                    </div>
+                }
+                else
+                {
+                    <form method="post" asp-page-handler="SendCode" class="account-auth-form">
+                        <input type="hidden" asp-for="ReturnUrl" />
+                        <label asp-for="Email">E-postadresse</label>
+                        <input asp-for="Email" type="email" autocomplete="email" placeholder="navn@eksempel.no" required />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                        <button class="primary-btn" type="submit">Send kode</button>
+                    </form>
+                }
+            </div>
         }
     </div>
+    <img src="~/images/products/incense-holder.jpg" alt="" width="900" height="1100" />
 </section>
