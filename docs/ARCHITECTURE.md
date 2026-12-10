@@ -33,6 +33,7 @@ Nordly er en nettbutikk der kunden legger varer i handlekurven, betaler med Stri
 | Ikke-funksjonelt | Idempotent ordreopprettelse (én betaling = én ordre) |
 | Ikke-funksjonelt | Ingen hemmeligheter i koden, kun miljøvariabler |
 | Ikke-funksjonelt | Webhooks fra Stripe må være signert og verifisert |
+| Ikke-funksjonelt | Nettleseren får bare laste skript og stilark fra Nordly, og butikken kan ikke vises i en ramme på andre nettsteder |
 | Ikke-funksjonelt | `/health` viser om appen når databasen, og `/ping` svarer uten å røre databasen |
 | Ikke-funksjonelt | Containeren kjører uten root, og Docker-imaget bygges i CI |
 | Ikke-funksjonelt | Handlekurv og betaling virker uten JavaScript, og animasjoner følger brukerens valg om redusert bevegelse |

@@ -147,6 +147,18 @@ if (app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
+// Bare egne skript og stilark lastes, og ingen andre nettsteder kan vise butikken i en ramme.
+// Stripe må stå i form-action fordi betalingsskjemaet sendes videre dit.
+app.Use(async (context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers.ContentSecurityPolicy =
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+        + "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://checkout.stripe.com";
+    headers.XContentTypeOptions = "nosniff";
+    headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    await next();
+});
 app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();
