@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: nordly_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d nordly_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore Nordly.sln
+
+      - name: Check for packages with known vulnerabilities
+        run: |
+          set -o pipefail
+          dotnet list Nordly.sln package --vulnerable --include-transitive | tee vulnerable.txt
+          if grep -Eq '\b(High|Critical)\b' vulnerable.txt; then
+            echo "::error::A package has a known high or critical vulnerability."
+            exit 1
+          fi
+
+      - name: Build solution
+        run: dotnet build Nordly.sln --configuration Release --no-restore
+
+      - name: Install Chromium for browser tests
+        run: pwsh Nordly.Tests/bin/Release/net8.0/playwright.ps1 install --with-deps chromium
+
+      - name: Run tests
+        run: dotnet test Nordly.sln --configuration Release --no-build --logger "console;verbosity=normal"
+        env:
+          NORDLY_TEST_MIGRATION_CONNECTION: Host=localhost;Port=5432;Database=nordly_test;Username=postgres;Password=postgres
+          NORDLY_BROWSER_TEST_CONNECTION: Host=localhost;Port=5432;Database=nordly_test;Username=postgres;Password=postgres
+
+  docker-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Build Docker image
+        run: docker build -t nordly:ci .
