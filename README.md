@@ -12,7 +12,7 @@
 
 Nettbutikk der du finner varer, legger dem i handlekurven og betaler med Stripe i testmodus. Bygget med .NET 8, Razor Pages og PostgreSQL. Jeg laget den for å lære lagdelt arkitektur og sikre at én betaling gir nøyaktig én ordre.
 
-**[Live demo ↗](https://ordermanager-8ym2.onrender.com)** | **[Arkitektur](docs/ARCHITECTURE.md)** | **[Tester](docs/TESTING.md)** | **[Utrulling](docs/DEPLOYMENT.md)**
+**[Live demo ↗](https://ordermanager-8ym2.onrender.com)** | **[Arkitektur](docs/ARCHITECTURE.md)** | **[Tester](docs/TESTING.md)** | **[Utrulling](docs/DEPLOYMENT.md)** | **[Bidrag](CONTRIBUTING.md)**
 
 Nordly er en demo. Ingen varer selges eller sendes, så ikke oppgi ekte person- eller kortopplysninger.
 
@@ -120,6 +120,7 @@ Se [arkitekturdokumentet](docs/ARCHITECTURE.md) for systemdiagrammer, betalingsf
 - **[Arkitektur](docs/ARCHITECTURE.md)** – Lagdeling, betalingsflyt og datamodell
 - **[Testguide](docs/TESTING.md)** – Lokal kjøring og CI
 - **[Utrulling](docs/DEPLOYMENT.md)** – Migreringer og produksjonssetting
+- **[Bidragsguide](CONTRIBUTING.md)** – Hvordan bidra til prosjektet
 - **[Sikkerhetspolicy](SECURITY.md)** – Rapporter sårbarheter
 - **[Lisens](LICENSE)** – MIT
 - **[Bildekilder](docs/IMAGE-SOURCES.md)** – Produktbilder fra Pexels og skrift
