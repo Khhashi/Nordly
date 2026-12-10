@@ -4,22 +4,25 @@
     ViewData["Title"] = "Meld av nyhetsbrev";
 }
 
-<div class="info-page">
-    <h1>Meld av nyhetsbrev</h1>
-    @if (Model.IsUnsubscribed)
-    {
-        <p>Du er nå meldt av nyhetsbrevet. Du vil ikke motta flere nyhetsbrev fra oss.</p>
-    }
-    else if (Model.CanUnsubscribe)
-    {
-        <p>Bekreft at du vil melde deg av nyhetsbrevet fra NORDLY.</p>
-        <form method="post">
-            <input type="hidden" asp-for="Token" />
-            <button class="primary-btn" type="submit">Meld meg av</button>
-        </form>
-    }
-    else
-    {
-        <p>Avmeldingslenken er ugyldig eller allerede brukt.</p>
-    }
-</div>
+<section class="info-hero is-tall">
+    <div class="info-hero-copy">
+        <h1>Meld av nyhetsbrev</h1>
+        @if (Model.IsUnsubscribed)
+        {
+            <p class="info-lead">Du er nå meldt av nyhetsbrevet. Du vil ikke motta flere nyhetsbrev fra oss.</p>
+        }
+        else if (Model.CanUnsubscribe)
+        {
+            <p class="info-lead">Bekreft at du vil melde deg av nyhetsbrevet fra NORDLY.</p>
+            <form class="info-hero-actions" method="post">
+                <input type="hidden" asp-for="Token" />
+                <button class="primary-btn" type="submit">Meld meg av</button>
+            </form>
+        }
+        else
+        {
+            <p class="info-lead">Avmeldingslenken er ugyldig eller allerede brukt.</p>
+        }
+    </div>
+    <img src="~/images/products/notebook.jpg" alt="" width="900" height="1100" />
+</section>

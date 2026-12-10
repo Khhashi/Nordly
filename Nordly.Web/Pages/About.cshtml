@@ -4,12 +4,25 @@
     ViewData["PageMetadata"] = PageMetadataBuilder.Create(Configuration["PublicBaseUrl"], "Om NORDLY – ting med en tydelig plass", "Les om NORDLY, en liten kuratert butikk for praktiske hverdagsprodukter med gode materialer, rolig funksjon og omtanke.", "/About");
 }
 
-<div class="info-page">
-    <h1>Ting med en tydelig plass.</h1>
-    <p class="info-lead">NORDLY er en liten, kuratert butikk for objekter som gjør hverdagen litt bedre.</p>
-    <div class="info-content">
-        <p>Vi velger produkter med rolig funksjon, gode materialer og en form som tåler å stå fremme. Ikke fordi du trenger mer, men fordi de riktige tingene fortjener å bli brukt hver dag.</p>
-        <p>Vi tror på færre, bedre valg og en handleopplevelse som føles menneskelig fra første klikk til pakken ligger på bordet.</p>
+<header class="info-hero">
+    <div class="info-hero-copy">
+        <h1>Ting med en tydelig plass.</h1>
+        <p class="info-lead">NORDLY er en liten, kuratert butikk for objekter som gjør hverdagen litt bedre.</p>
     </div>
-    <a class="primary-btn info-button" asp-page="/Index">Tilbake til butikken</a>
+    <img src="~/images/products/incense-holder.jpg" alt="" width="900" height="1100" />
+</header>
+
+<div class="info-body">
+    <section class="info-split" aria-labelledby="about-title">
+        <h2 id="about-title">Færre, bedre valg</h2>
+        <div class="info-content">
+            <p>Vi velger produkter med rolig funksjon, gode materialer og en form som tåler å stå fremme. Ikke fordi du trenger mer, men fordi de riktige tingene fortjener å bli brukt hver dag.</p>
+            <p>Vi tror på færre, bedre valg og en handleopplevelse som føles menneskelig fra første klikk til pakken ligger på bordet.</p>
+        </div>
+    </section>
+
+    <section class="info-callout">
+        <h2>Se hva vi har valgt ut</h2>
+        <a class="primary-btn" asp-page="/Index">Gå til butikken</a>
+    </section>
 </div>
