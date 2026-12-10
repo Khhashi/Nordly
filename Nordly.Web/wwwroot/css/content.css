@@ -1,0 +1,47 @@
+/* Informasjonssider, konto og kvittering */
+
+.info-page, .success-shell { margin: 0 auto; max-width: var(--shell); min-height: 60vh; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) var(--section); }
+.info-page > *, .success-shell > * { max-width: 42rem; }
+.info-page > .primary-btn, .success-shell > .primary-btn { margin-top: 2rem; }
+.info-lead { color: var(--muted); font-size: 1.25rem; line-height: 1.5; margin: 1.25rem 0 1.5rem; }
+.info-lead a, .info-content a, .faq-item a { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; }
+.info-page h1 + .info-content { margin-top: 1.75rem; }
+.info-content h2 { font-size: 1.35rem; margin: 2rem 0 0.4rem; }
+.info-content p + p { margin-top: 1rem; }
+.info-page > p + form { margin-top: 1.5rem; }
+.info-page > h1 + p:not(.info-lead) { margin-top: 1.25rem; }
+
+.account-auth-form { display: grid; gap: 0.5rem; margin-top: 1.75rem; max-width: 26rem; }
+.account-auth-form label { font-weight: 600; }
+.account-auth-form input:not([type="hidden"]) { border: 1px solid var(--field-line); border-radius: var(--radius); min-height: 3.25rem; padding: 0 1rem; width: 100%; }
+.field-validation-error { color: var(--accent); }
+.account-orders { display: grid; margin-top: 2rem; }
+.account-order { border-top: 1px solid var(--line); padding: 1.5rem 0; }
+.account-order-heading { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; }
+.account-order-heading h2 { margin: 0; }
+.account-order-date { color: var(--muted); }
+.account-order ul { margin: 1rem 0; padding-left: 1.1rem; }
+.account-order-total { font-weight: 700; }
+
+.faq-group { margin-top: 2.5rem; }
+.faq-group h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item summary { align-items: center; cursor: pointer; display: flex; font-weight: 600; gap: 1rem; justify-content: space-between; list-style: none; padding: 1rem 0; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { color: var(--ink); content: "+"; font-size: 1.5rem; font-weight: 400; line-height: 1; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { color: var(--muted); padding: 0 2.5rem 1.25rem 0; }
+.faq-contact-link { display: inline-block; margin-top: 2rem; }
+
+.support-card { background: var(--mist-light); border-radius: var(--radius-photo); display: grid; gap: 0.35rem; justify-items: start; margin-top: 2rem; padding: 1.5rem; }
+.support-card strong { font-size: clamp(1.25rem, 4vw, 1.75rem); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.support-card span { color: var(--muted); }
+.support-card .text-link { margin-top: 0.75rem; }
+
+.error-reference { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.error-page-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; }
+
+.success-mark { background: var(--green); border-radius: 50%; color: var(--ink); display: grid; font-size: 1.75rem; height: 4rem; margin-bottom: 1.5rem; place-items: center; width: 4rem; }
+.success-shell p { color: var(--muted); font-size: 1.25rem; margin: 1.25rem 0; }
+.confirmation-code { background: var(--mist-light); border-radius: var(--radius); display: table; font-weight: 600; padding: 0.6rem 0.9rem; }
