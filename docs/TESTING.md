@@ -60,4 +60,6 @@ Variablene kan peke på samme `nordly_test`-database. PostgreSQL-integrasjonstes
 - Kontroll av NuGet-pakker. Jobben feiler ved kjente sårbarheter med alvorlighet høy eller kritisk
 - Bygging av Docker-imaget
 
+`.github/workflows/codeql.yml` leter etter sikkerhetsfeil i C#, JavaScript og workflowene. Dependabot foreslår oppdateringer av NuGet-pakker hver uke og av actions hver måned.
+
 Nettleser- og PostgreSQL-testene hoppes over lokalt hvis tilhørende databasevariabel ikke er satt.
