@@ -18,7 +18,7 @@ public class NewsletterSignupServiceTests
         var sender = new RecordingSender(true);
         var service = CreateService(db, sender);
 
-        Assert.ThrowsAsync<DbUpdateException>(async () =>
+        await Assert.ThrowsAsync<DbUpdateException>(async () =>
             await service.SubscribeAsync("customer@example.com", true));
 
         Assert.That(sender.Calls, Is.Zero);

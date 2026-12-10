@@ -52,7 +52,7 @@ public class OrderPersistenceTests
     }
 
     [Test]
-    public void Database_Error_Without_Saved_Order_Is_Thrown_So_Stripe_Retries()
+    public async Task Database_Error_Without_Saved_Order_Is_Thrown_So_Stripe_Retries()
     {
         var emailSender = new CountingEmailSender();
         var processor = new CheckoutOrderProcessor(
@@ -60,7 +60,7 @@ public class OrderPersistenceTests
             emailSender,
             NullLogger<CheckoutOrderProcessor>.Instance);
 
-        Assert.ThrowsAsync<DbUpdateException>(() => processor.ProcessPaidSessionAsync(CreatePaidSession()));
+        await Assert.ThrowsAsync<DbUpdateException>(() => processor.ProcessPaidSessionAsync(CreatePaidSession()));
         Assert.That(emailSender.SentCount, Is.EqualTo(0));
     }
 

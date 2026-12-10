@@ -85,11 +85,11 @@ public class BrevoOrderConfirmationEmailSenderTests
     }
 
     [Test]
-    public void SendAsync_DoesNotThrowWhenBrevoRejects()
+    public async Task SendAsync_DoesNotThrowWhenBrevoRejects()
     {
         var handler = new CapturingHandler { StatusCode = HttpStatusCode.BadRequest };
         var sender = CreateSender(handler);
 
-        Assert.DoesNotThrowAsync(() => sender.SendAsync(CreateOrder()));
+        await Assert.DoesNotThrowAsync(() => sender.SendAsync(CreateOrder()));
     }
 }

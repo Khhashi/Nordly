@@ -41,7 +41,7 @@ public class DatabaseMigrationTests
                     Email = "customer@example.test",
                     NormalizedEmail = "CUSTOMER@EXAMPLE.TEST"
                 });
-                Assert.ThrowsAsync<DbUpdateException>(async () => await db.SaveChangesAsync());
+                await Assert.ThrowsAsync<DbUpdateException>(async () => await db.SaveChangesAsync());
             }
 
             await using var restartedDb = CreateDbContext(scopedConnection);

@@ -138,7 +138,7 @@ public class NewsletterUnsubscribeTests
 
         subscriber.IsSubscribed = false;
         subscriber.UnsubscribeVersion = null;
-        Assert.ThrowsAsync<DbUpdateConcurrencyException>(async () => await oldContext.SaveChangesAsync());
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(async () => await oldContext.SaveChangesAsync());
         Assert.That((await newContext.NewsletterSubscribers.SingleAsync()).IsSubscribed, Is.True);
     }
 

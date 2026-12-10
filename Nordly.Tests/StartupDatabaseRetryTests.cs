@@ -22,10 +22,10 @@ public class StartupDatabaseRetryTests
     }
 
     [Test]
-    public void ExecuteAsync_Stops_After_Three_Attempts()
+    public async Task ExecuteAsync_Stops_After_Three_Attempts()
     {
         var attempts = 0;
-        Assert.ThrowsAsync<TimeoutException>(() =>
+        await Assert.ThrowsAsync<TimeoutException>(() =>
             StartupDatabaseRetry.ExecuteAsync(() =>
             {
                 attempts++;
@@ -36,10 +36,10 @@ public class StartupDatabaseRetryTests
     }
 
     [Test]
-    public void ExecuteAsync_Does_Not_Retry_Pending_Migrations()
+    public async Task ExecuteAsync_Does_Not_Retry_Pending_Migrations()
     {
         var attempts = 0;
-        Assert.ThrowsAsync<InvalidOperationException>(() =>
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
             StartupDatabaseRetry.ExecuteAsync(() =>
             {
                 attempts++;
@@ -50,10 +50,10 @@ public class StartupDatabaseRetryTests
     }
 
     [Test]
-    public void ExecuteAsync_Does_Not_Retry_NonTransient_Postgres_Error()
+    public async Task ExecuteAsync_Does_Not_Retry_NonTransient_Postgres_Error()
     {
         var attempts = 0;
-        Assert.ThrowsAsync<PostgresException>(() =>
+        await Assert.ThrowsAsync<PostgresException>(() =>
             StartupDatabaseRetry.ExecuteAsync(() =>
             {
                 attempts++;

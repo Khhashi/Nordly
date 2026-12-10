@@ -65,7 +65,7 @@ public class NewsletterSignupStoreTests
         var winningVersion = concurrent.UnsubscribeVersion;
         await otherDb.SaveChangesAsync();
 
-        Assert.ThrowsAsync<DbUpdateConcurrencyException>(async () =>
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(async () =>
             await new NewsletterSignupStore(staleDb).SaveAsync(prepared));
         await using var check = new OrderDbContext(options);
         var saved = await check.NewsletterSubscribers.SingleAsync();
@@ -80,7 +80,7 @@ public class NewsletterSignupStoreTests
             .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
         var store = new NewsletterSignupStore(db);
 
-        Assert.ThrowsAsync<ArgumentException>(async () =>
+        await Assert.ThrowsAsync<ArgumentException>(async () =>
             await store.SaveAsync(new PreparedNewsletterSignup(NewsletterSignupStatus.ConsentRequired)));
         Assert.That(await db.NewsletterSubscribers.CountAsync(), Is.Zero);
     }
