@@ -34,4 +34,19 @@ public class DetailsModel : PageModel
         TempData["Success"] = $"{Product.Name} er lagt i handlekurven";
         return RedirectToPage(new { id });
     }
+
+    // Legger varen i kurven og sender kunden rett til betaling.
+    public IActionResult OnPostBuyNow(Guid id, int quantity)
+    {
+        if (!StorefrontCatalog.Products.Any(product => product.Id == id))
+            return NotFound();
+
+        var cart = Cart.Load(HttpContext.Session);
+        // Ligger varen i kurven fra før, økes antallet bare hvis kunden ba om flere enn det.
+        cart.Add(id, Math.Max(quantity, 1) - cart.QuantityOf(id));
+        cart.Save(HttpContext.Session);
+
+        // 307 beholder POST, så betalingen starter i samme trykk.
+        return RedirectToPagePreserveMethod("/Cart", "Checkout");
+    }
 }

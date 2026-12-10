@@ -188,6 +188,7 @@
 	}));
 
 	document.querySelector('#detail-buy-form')?.addEventListener('submit', async event => {
+		if (event.submitter?.classList.contains('buy-now')) return;
 		event.preventDefault();
 		const form = event.currentTarget;
 		const button = form.querySelector('button[type="submit"]');
@@ -339,7 +340,7 @@
 			buyFormObserver.observe(detailBuyForm);
 		}
 
-		stickyAction.querySelector('button')?.addEventListener('click', () => detailBuyForm.requestSubmit());
+		stickyAction.querySelector('button')?.addEventListener('click', () => detailBuyForm.requestSubmit(detailBuyForm.querySelector('.buy-now')));
 	}
 
 	const cards = [...document.querySelectorAll('#collection .product-card')];
