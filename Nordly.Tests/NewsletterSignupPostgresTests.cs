@@ -61,7 +61,7 @@ public class NewsletterSignupPostgresTests
             await using var secondDb = DatabaseMigrationTests.CreateDbContext(connectionString);
 
             await new NewsletterSignupStore(firstDb).SaveAsync(firstSignup);
-            var exception = Assert.ThrowsAsync<DbUpdateException>(async () =>
+            var exception = await Assert.ThrowsAsync<DbUpdateException>(async () =>
                 await new NewsletterSignupStore(secondDb).SaveAsync(secondSignup));
             Assert.That(exception!.InnerException, Is.TypeOf<PostgresException>());
             var postgres = (PostgresException)exception.InnerException!;
@@ -98,7 +98,7 @@ public class NewsletterSignupPostgresTests
             var winningVersion = concurrent.UnsubscribeVersion;
             await otherDb.SaveChangesAsync();
 
-            Assert.ThrowsAsync<DbUpdateConcurrencyException>(async () =>
+            await Assert.ThrowsAsync<DbUpdateConcurrencyException>(async () =>
                 await new NewsletterSignupStore(staleDb).SaveAsync(prepared));
             await using var check = DatabaseMigrationTests.CreateDbContext(connectionString);
             var saved = await check.NewsletterSubscribers.SingleAsync();

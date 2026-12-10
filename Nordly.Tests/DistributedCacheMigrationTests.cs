@@ -84,7 +84,7 @@ public class DistributedCacheMigrationTests
             var entries = await verifyDb.DistributedCacheEntries.ToDictionaryAsync(entry => entry.Key);
 
             foreach (var entry in entries.Values)
-                CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, entry.Value);
+                Assert.That(entry.Value, Is.EqualTo(new byte[] { 1, 2, 3 }));
 
             Assert.Multiple(() =>
             {
