@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Nordly">
+  <rect width="72" height="72" rx="18" fill="#c2efbd"/>
+  <path d="M26 34C25 18 30 10 36 10s11 8 10 24" fill="none" stroke="#8a6238" stroke-width="3" stroke-linecap="round"/>
+  <path d="M13 32h46c-1 13-4 22-9 28a5 5 0 0 1-4 2H26a5 5 0 0 1-4-2c-5-6-8-15-9-28Z" fill="#dcb488"/>
+  <path d="M12 32h48" stroke="#8a6238" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="m20 41 5 4 5-4 6 4 6-4 5 4 5-4M22 50l4 3 5-4 5 4 5-4 5 4 4-3" fill="none" stroke="#b98a58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
