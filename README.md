@@ -2,6 +2,7 @@
 
 # Nordly
 
+[![Release](https://img.shields.io/github/v/release/Khhashi/Nordly)](https://github.com/Khhashi/Nordly/releases)
 [![CI](https://github.com/Khhashi/Nordly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Khhashi/Nordly/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Khhashi/Nordly/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Khhashi/Nordly/actions/workflows/codeql.yml)
 ![.NET 8](https://img.shields.io/badge/.NET_8-512BD4?logo=dotnet&logoColor=white)
@@ -122,5 +123,6 @@ Se [arkitekturdokumentet](docs/ARCHITECTURE.md) for systemdiagrammer, betalingsf
 - **[Utrulling](docs/DEPLOYMENT.md)** – Migreringer og produksjonssetting
 - **[Bidragsguide](CONTRIBUTING.md)** – Hvordan bidra til prosjektet
 - **[Sikkerhetspolicy](SECURITY.md)** – Rapporter sårbarheter
+- **[Endringslogg](CHANGELOG.md)** – Versjonshistorikk
 - **[Lisens](LICENSE)** – MIT
 - **[Bildekilder](docs/IMAGE-SOURCES.md)** – Produktbilder fra Pexels og skrift
