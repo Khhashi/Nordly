@@ -90,8 +90,20 @@
 .support-card p { color: var(--muted); }
 .support-card .primary-btn { margin-top: 1.5rem; }
 
+.storage-list { margin: 2rem 0 0; }
+.storage-list > div { align-items: baseline; border-top: 1px solid var(--line); display: grid; gap: 0.25rem 2rem; grid-template-columns: 1fr 1fr 1.6fr; padding: 1.25rem 0; }
+.storage-list dt { font-weight: 600; }
+.storage-list dd { color: var(--muted); margin: 0; }
+.storage-list .storage-time { color: var(--ink); font-size: clamp(1.5rem, 2.8vw, 2.25rem); letter-spacing: -0.04em; line-height: 1.15; }
+
+.terms-compare { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; }
+.terms-compare section { background: var(--green); border-radius: 28px; padding: clamp(1.75rem, 4vw, 3rem); }
+.terms-compare section + section { background: var(--mist-light); }
+.terms-compare ul { font-size: 1.15rem; list-style: none; margin: 1.75rem 0 0; padding: 0; }
+.terms-compare li { border-top: 1px solid rgb(29 37 32 / 0.14); padding: 0.8rem 0; }
+
 @media (max-width: 800px) {
-  .info-hero, .info-split, .faq-group, .shipping-calculator { grid-template-columns: minmax(0, 1fr); }
+  .info-hero, .info-split, .faq-group, .shipping-calculator, .terms-compare { grid-template-columns: minmax(0, 1fr); }
   .info-hero img { height: 13rem; }
   .info-nav { flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem; }
   .info-nav a { background: var(--mist-light); }
@@ -105,4 +117,6 @@
   .topic-grid img { aspect-ratio: 1; grid-row: span 2; margin: 0; }
   .topic-grid strong { align-self: end; }
   .topic-grid span { align-self: start; }
+  .storage-list > div { grid-template-columns: 1fr auto; }
+  .storage-list dd:last-child { grid-column: 1 / -1; }
 }
