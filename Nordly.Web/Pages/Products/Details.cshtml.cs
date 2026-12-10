@@ -28,6 +28,9 @@ public class DetailsModel : PageModel
         cart.Add(id, Math.Max(quantity, 1));
         cart.Save(HttpContext.Session);
 
+        if (string.Equals(Request.Headers["X-Requested-With"], "XMLHttpRequest", StringComparison.OrdinalIgnoreCase))
+            return new JsonResult(new { success = true, quantity = cart.QuantityOf(id), cartCount = cart.Count, summary = CartSummary.From(cart) });
+
         TempData["Success"] = $"{Product.Name} er lagt i handlekurven";
         return RedirectToPage(new { id });
     }

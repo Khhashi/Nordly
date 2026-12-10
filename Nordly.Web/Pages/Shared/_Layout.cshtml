@@ -24,7 +24,10 @@
 <body>
     <div class="announcement-bar" role="note">Dette er en demo. Ingen ekte salg eller levering. Varer og priser er eksempler. Ikke oppgi reelle person- eller kortopplysninger.</div>
     @{
-        var cartCount = Nordly.Web.Cart.Load(Context.Session).Count;
+        var cart = Nordly.Web.Cart.Load(Context.Session);
+        var cartCount = cart.Count;
+        var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+        var showCartBar = currentPage is not ("/Cart" or "/Checkout/Success");
     }
     <header class="topbar">
         <a class="brand" asp-page="/Index">Nordly</a>
@@ -56,6 +59,8 @@
         <div class="footer-wordmark" aria-hidden="true">Nordly</div>
     </footer>
 
+    @{ ViewData["HideCartBar"] = !showCartBar; }
+    <partial name="_CartBar" model="CartSummary.From(cart)" />
 
     <script src="~/js/site.js" asp-append-version="true"></script>
 

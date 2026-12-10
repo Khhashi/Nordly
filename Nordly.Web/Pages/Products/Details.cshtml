@@ -145,6 +145,12 @@
                                 <h3><a asp-page="/Products/Details" asp-route-id="@relatedProduct.Id">@relatedProduct.Name</a></h3>
                                 <div class="product-buy-row">
                                 <div class="price-stack"><strong>@relatedProduct.Price.ToString("N0") kr</strong></div>
+                                <div class="quantity-control product-card-quantity">
+                                    <form class="cart-quantity-form add-form" method="post" asp-page="/Index" asp-page-handler="AddToCart">
+                                        <input type="hidden" name="productId" value="@relatedProduct.Id" />
+                                        <button class="quantity-btn add-btn" type="submit" aria-label="Legg én @relatedProduct.Name i handlekurven"><span class="product-add-icon" aria-hidden="true">+</span><span class="product-add-label" aria-hidden="true">Legg i kurv</span></button>
+                                    </form>
+                                </div>
                                 </div>
                             </div>
                         </article>

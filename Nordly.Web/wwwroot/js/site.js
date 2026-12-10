@@ -23,6 +23,36 @@
 		transitionImage = null;
 	});
 
+	// Viser hvor varen havner: bildet flyr til kurvlinjen.
+	const flyToCart = image => {
+		if (!canAnimate()) return;
+		const badge = document.querySelector('.cart-bar:not([hidden]) .cart-bar-summary')
+			|| [...document.querySelectorAll('.nav-badge')].find(item => item.offsetParent !== null);
+		if (!badge || !image) return;
+		const from = image.getBoundingClientRect();
+		const to = badge.getBoundingClientRect();
+		const copy = image.cloneNode();
+		copy.removeAttribute('class');
+		copy.alt = '';
+		copy.setAttribute('aria-hidden', 'true');
+		Object.assign(copy.style, {
+			borderRadius: '18px', height: `${from.height}px`, left: `${from.left}px`, objectFit: 'cover', pointerEvents: 'none',
+			position: 'fixed', top: `${from.top}px`, viewTransitionName: 'none', width: `${from.width}px`, zIndex: '50'
+		});
+		document.body.appendChild(copy);
+		const x = to.left + to.width / 2 - (from.left + from.width / 2);
+		const y = to.top + to.height / 2 - (from.top + from.height / 2);
+		const flight = copy.animate([
+			{ transform: 'none', opacity: 1 },
+			{ transform: `translate(${x * 0.55}px, ${y * 0.75}px) scale(0.4)`, opacity: 1, offset: 0.6 },
+			{ transform: `translate(${x}px, ${y}px) scale(0.05)`, opacity: 0.4 }
+		], { duration: 600, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' });
+		flight.finished.catch(() => {}).finally(() => {
+			copy.remove();
+			badge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+		});
+	};
+
 	// På forsiden er menyen gjennomsiktig over toppbildet til man ruller.
 	const topbar = document.querySelector('.topbar');
 	if (topbar && document.querySelector('.store-hero')) {
@@ -99,6 +129,79 @@
 		selectGalleryImage(thumbnails[nextIndex]);
 	});
 
+	const cartBar = document.querySelector('.cart-bar');
+	const updateCart = (result, message) => {
+		document.querySelectorAll('.nav-badge').forEach(badge => badge.textContent = result.cartCount.toString());
+		document.querySelector('.mobile-cart-link')?.setAttribute('aria-label', `Gå til handlekurven, ${result.summary.items} i kurven`);
+		if (!cartBar) return;
+		cartBar.querySelector('[data-cart-items]').textContent = result.summary.items;
+		cartBar.querySelector('[data-cart-total]').textContent = result.summary.total;
+		cartBar.querySelector('[data-cart-total-note]').textContent = result.summary.totalNote;
+		cartBar.querySelector('[data-cart-shipping]').textContent = result.summary.shipping;
+		cartBar.querySelector('[data-cart-progress]').style.width = `${result.summary.freeShippingPercent}%`;
+		cartBar.hidden = result.cartCount === 0;
+		document.querySelector('[data-cart-status]').textContent = `${message} ${result.summary.items}, ${result.summary.total}. ${result.summary.shipping}.`;
+		window.dispatchEvent(new Event('cartchange'));
+	};
+	const setCardQuantity = (control, quantity) => {
+		const quantityValue = control.querySelector('.quantity-value');
+		const removeForm = control.querySelector('.remove-form');
+		if (!quantityValue || !removeForm) return;
+		quantityValue.textContent = quantity.toString();
+		quantityValue.hidden = quantity === 0;
+		removeForm.hidden = quantity === 0;
+		control.classList.toggle('has-quantity', quantity > 0);
+	};
+	// Endringer i kurven sendes én om gangen, så to raske trykk ikke overskriver hverandre i sesjonen.
+	let cartQueue = Promise.resolve();
+	const enqueueCart = task => {
+		const result = cartQueue.then(task);
+		cartQueue = result.catch(() => {});
+		return result;
+	};
+	const postCart = (url, form) => {
+		const body = new FormData(form);
+		return enqueueCart(async () => {
+			const response = await fetch(url, { method: 'POST', body, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+			if (!response.ok) throw new Error('Cart update failed');
+			return response.json();
+		});
+	};
+
+	document.querySelectorAll('.cart-quantity-form').forEach(form => form.addEventListener('submit', async event => {
+		event.preventDefault();
+		const control = form.closest('.quantity-control');
+		const submitButton = form.querySelector('button');
+		const isRemove = form.classList.contains('remove-form');
+		submitButton.disabled = true;
+
+		try {
+			const result = await postCart(form.action, form);
+			setCardQuantity(control, result.quantity);
+			updateCart(result, isRemove ? 'Fjernet fra kurven.' : 'Lagt i kurven.');
+			if (!isRemove) flyToCart(form.closest('.product-card')?.querySelector('.product-image'));
+		} catch {
+			window.location.reload();
+		} finally {
+			submitButton.disabled = false;
+		}
+	}));
+
+	document.querySelector('#detail-buy-form')?.addEventListener('submit', async event => {
+		event.preventDefault();
+		const form = event.currentTarget;
+		const button = form.querySelector('button[type="submit"]');
+		button.disabled = true;
+		try {
+			updateCart(await postCart(form.action, form), 'Lagt i kurven.');
+			flyToCart(document.querySelector('[data-gallery-main]'));
+		} catch {
+			window.location.reload();
+		} finally {
+			button.disabled = false;
+		}
+	});
+
 	// Søk i menyen setter markøren rett i feltet.
 	const focusSearch = () => {
 		if (window.location.hash === '#product-search') document.querySelector('#product-search')?.focus();
@@ -133,11 +236,12 @@
 				stickyAction.style.removeProperty('bottom');
 			}
 			const footerTooClose = footerVisible && footerBounds.top < stickyHeight + 32;
-			stickyAction.hidden = !hasPassedBuyForm || bounds.bottom > 0 || footerTooClose;
+			stickyAction.hidden = (cartBar && !cartBar.hidden) || !hasPassedBuyForm || bounds.bottom > 0 || footerTooClose;
 		};
 		updateStickyAction();
 		window.addEventListener('scroll', updateStickyAction, { passive: true });
 		window.addEventListener('resize', updateStickyAction);
+		window.addEventListener('cartchange', updateStickyAction);
 
 		if ('IntersectionObserver' in window) {
 			const buyFormObserver = new IntersectionObserver(updateStickyAction, { threshold: 0.1 });
@@ -166,19 +270,6 @@
 	const showAllButton = document.querySelector('#product-suggestion-all');
 	const resetCatalogButton = document.querySelector('.reset-catalog');
 	let activeSuggestionIndex = -1;
-	const showCartToast = message => {
-		document.querySelector('.ajax-cart-toast')?.remove();
-		const toast = document.createElement('div');
-		toast.className = 'alert alert-success action-toast ajax-cart-toast';
-		toast.setAttribute('role', 'status');
-		toast.innerHTML = '<span class="feedback-icon" aria-hidden="true">✓</span><span></span><button class="toast-close" type="button" aria-label="Lukk melding">×</button>';
-		toast.querySelector('span:nth-child(2)').textContent = message;
-		document.body.appendChild(toast);
-		const dismiss = () => toast.remove();
-		toast.querySelector('.toast-close')?.addEventListener('click', dismiss);
-		window.setTimeout(dismiss, 3000);
-	};
-
 	let selectedCategory = 'all';
 	let selectedFilter = 'all';
 	let searchHistoryTimer;
@@ -458,50 +549,4 @@
 	window.addEventListener('popstate', restoreUrlState);
 	if (window.location.hash === '#new-arrivals' || window.location.hash === '#offers')
 		catalogHeader?.scrollIntoView();
-
-	document.querySelectorAll('.cart-quantity-form').forEach(form => form.addEventListener('submit', async event => {
-		event.preventDefault();
-		const control = form.closest('.quantity-control');
-		const quantityValue = control?.querySelector('.quantity-value');
-		const removeForm = control?.querySelector('.remove-form');
-		const submitButton = form.querySelector('button');
-		if (!control || !quantityValue || !removeForm || !submitButton) return;
-
-		const isRemove = form.classList.contains('remove-form');
-		const currentQuantity = Number.parseInt(quantityValue.textContent || '0', 10) || 0;
-		submitButton.disabled = true;
-
-		try {
-			const response = await fetch(form.action, {
-				method: 'POST',
-				body: new FormData(form),
-				headers: { 'X-Requested-With': 'XMLHttpRequest' }
-			});
-			if (!response.ok) throw new Error('Cart update failed');
-
-			const result = await response.json();
-			const nextQuantity = Number.isInteger(result.quantity)
-				? result.quantity
-				: Math.max(0, currentQuantity + (isRemove ? -1 : 1));
-			quantityValue.textContent = nextQuantity.toString();
-			quantityValue.hidden = nextQuantity === 0;
-			removeForm.hidden = nextQuantity === 0;
-			control.classList.toggle('has-quantity', nextQuantity > 0);
-			if (Number.isInteger(result.cartCount)) {
-				document.querySelectorAll('.nav-badge').forEach(cartBadge => {
-					cartBadge.textContent = result.cartCount.toString();
-				});
-				const mobileCartLink = document.querySelector('.mobile-cart-link');
-				if (mobileCartLink) {
-					const itemLabel = result.cartCount === 1 ? 'vare' : 'varer';
-					mobileCartLink.setAttribute('aria-label', `Gå til handlekurven, ${result.cartCount} ${itemLabel} i kurven`);
-				}
-			}
-			showCartToast(isRemove ? (nextQuantity === 0 ? 'Produktet er fjernet fra handlekurven.' : 'Antallet er oppdatert.') : 'Produktet er lagt i handlekurven.');
-		} catch {
-			window.location.reload();
-		} finally {
-			submitButton.disabled = false;
-		}
-	}));
 })();
