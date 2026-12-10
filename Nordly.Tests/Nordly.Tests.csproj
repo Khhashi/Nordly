@@ -19,7 +19,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.34" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.23" />
   </ItemGroup>
 
   <ItemGroup>
