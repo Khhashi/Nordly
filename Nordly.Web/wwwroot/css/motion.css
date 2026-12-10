@@ -1,0 +1,67 @@
+/* Bevegelse. Alt ligger bak prefers-reduced-motion. Filtrering, varen som flyr til kurven og kurvpanelet styres fra site.js. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .action-toast { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Ved første visning: bildet faller til ro, så kommer overskriften linje for linje. */
+  .hero-scene img { animation: scene-in 1.4s var(--settle) backwards; transform-origin: 60% 85%; }
+  .hero-copy h1 span, .hero-copy p, .hero-actions { animation: rise-in 0.9s var(--settle) backwards; }
+  .hero-copy h1 span:nth-child(1) { animation-delay: 0.1s; }
+  .hero-copy h1 span:nth-child(2) { animation-delay: 0.2s; }
+  .hero-copy p { animation-delay: 0.32s; }
+  .hero-actions { animation-delay: 0.4s; }
+  .hero-visual, .hero-tag { animation: rise-in 0.8s var(--settle) 0.8s backwards; }
+  .topbar { transition: background-color 0.25s; }
+  .cart-bar-track > span { transition: width 0.7s var(--settle) 0.35s; }
+  .cart-bar { animation: bar-in 0.45s var(--settle); view-transition-name: cart-bar; }
+
+  .category-panels a { transition: flex-grow 0.7s var(--settle); }
+  .category-panels img { transition: transform 1.2s var(--settle); }
+  .category-panels a:hover img { transform: scale(1.04); }
+
+  .cart-drawer[open] { animation: drawer-in 0.45s var(--settle); }
+  .cart-drawer[open]::backdrop { animation: fade-in 0.3s ease-out; }
+  .cart-drawer.is-closing { animation: drawer-out 0.25s ease-in forwards; }
+  .cart-drawer.is-closing::backdrop { animation: fade-in 0.25s ease-in reverse forwards; }
+
+  /* Følger rullingen i nettlesere som støtter det. Uten støtte står alt bare på plass. */
+  @supports (animation-timeline: view()) {
+    .store-hero { animation: hero-frame linear both; animation-timeline: scroll(); animation-range: 0 60vh; }
+    .hero-inner { animation: hero-drift linear both; animation-timeline: scroll(); animation-range: 0 80vh; }
+    .product-image-wrap { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .editorial-image img:last-child { animation: float-up linear both; animation-timeline: view(); animation-range: cover 0% cover 75%; }
+    .footer-wordmark { animation: wordmark linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+
+  .product-image { transition: transform 0.6s var(--settle); }
+  .product-card:hover .product-image { transform: scale(1.04); }
+  .primary-btn, .hero-primary, .category-tab, .filter-tab, .quantity-btn, .quick-add { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+  .primary-btn:active, .hero-primary:active, .category-tab:active, .filter-tab:active, .quick-add:active { transform: scale(0.96); }
+
+  /* Spørsmål åpner seg mykt i nettlesere som støtter det. */
+  .faq-item { interpolate-size: allow-keywords; }
+  .faq-item::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s var(--settle), content-visibility 0.3s allow-discrete; }
+  .faq-item[open]::details-content { block-size: auto; }
+
+  /* Produktbildet glir fra kortet til produktsiden. */
+  @view-transition { navigation: auto; }
+  .topbar { view-transition-name: topbar; }
+  [data-gallery-main] { view-transition-name: product-photo; }
+  ::view-transition-group(product-photo) { animation-duration: 0.45s; animation-timing-function: var(--settle); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
+}
+
+@keyframes hero-frame { to { clip-path: inset(0 0.75rem 0 0.75rem round 0 0 28px 28px); } from { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes hero-drift { to { transform: translateY(5rem); } }
+@keyframes unveil { from { clip-path: inset(14% 5% 0 5% round 28px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+@keyframes float-up { from { transform: translateY(4.5rem); } to { transform: translateY(-1rem); } }
+@keyframes wordmark { from { letter-spacing: 0.02em; opacity: 0.2; } }
+@keyframes drawer-in { from { transform: translateX(calc(100% + 1rem)); } }
+@keyframes drawer-out { to { transform: translateX(calc(100% + 1rem)); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes scene-in { from { opacity: 0; transform: scale(1.08); } }
+@keyframes bar-in { from { opacity: 0; transform: translate(-50%, 120%); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(1.75rem); } }
