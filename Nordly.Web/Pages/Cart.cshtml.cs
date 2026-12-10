@@ -107,7 +107,7 @@ public class CartModel : PageModel
         var options = new SessionCreateOptions
         {
             Mode = "payment",
-            PaymentMethodTypes = new List<string> { "card" },
+            AllowedPaymentMethodTypes = new List<string> { "card" },
             BillingAddressCollection = "required",
             PhoneNumberCollection = new SessionPhoneNumberCollectionOptions
             {
