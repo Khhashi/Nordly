@@ -42,6 +42,13 @@
 		shipping.querySelector('[data-shipping-tool]').hidden = false;
 	}
 
+	// Siste siffer logger inn, så kunden slipper å trykke på knappen. Knappen låses så koden ikke sendes to ganger.
+	const codeForm = document.querySelector('[data-code-form]');
+	codeForm?.addEventListener('submit', () => { codeForm.querySelector('button').disabled = true; });
+	codeForm?.querySelector('.code-input').addEventListener('input', event => {
+		if (/^[0-9]{6}$/.test(event.target.value) && !codeForm.querySelector('button').disabled) codeForm.requestSubmit();
+	});
+
 	const copyButton = document.querySelector('[data-copy]');
 	if (copyButton && navigator.clipboard) {
 		const label = copyButton.firstElementChild;

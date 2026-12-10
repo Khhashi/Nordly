@@ -8,10 +8,6 @@
 .info-content h2 { font-size: 1.35rem; margin: 2rem 0 0.4rem; }
 .info-page > p + form { margin-top: 1.5rem; }
 .info-page > h1 + p:not(.info-lead) { margin-top: 1.25rem; }
-.account-auth-form { display: grid; gap: 0.5rem; margin-top: 1.75rem; max-width: 26rem; }
-.account-auth-form label { font-weight: 600; }
-.account-auth-form input:not([type="hidden"]) { border: 1px solid var(--field-line); border-radius: var(--radius); min-height: 3.25rem; padding: 0 1rem; width: 100%; }
-.field-validation-error { color: var(--accent); }
 .account-orders { display: grid; margin-top: 2rem; }
 .account-order { border-top: 1px solid var(--line); padding: 1.5rem 0; }
 .account-order-heading { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; }
@@ -35,6 +31,24 @@
 .info-hero .info-lead { max-width: 31rem; }
 .info-hero img { height: 100%; object-fit: cover; width: 100%; }
 @media (min-width: 801px) { .info-hero { position: relative; } .info-hero img { inset: 0 0 0 auto; position: absolute; width: 42%; } }
+
+.info-hero.is-tall { margin-bottom: var(--section); min-height: clamp(34rem, 100svh - 8rem, 48rem); }
+.info-hero.is-tall .info-hero-copy { align-self: center; }
+.info-hero-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; }
+.info-hero-actions .primary-btn { background: var(--white); }
+.info-hero-actions .primary-btn:hover { background: var(--mist-light); }
+button.text-link { background: none; border: 0; padding: 0; }
+
+.login-card { background: var(--white); border-radius: var(--radius-photo); margin-top: 2rem; max-width: 29rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.login-card .alert { margin: 0 0 1.25rem; }
+.account-auth-form { display: grid; gap: 0.5rem; }
+.account-auth-form label { font-weight: 600; }
+.account-auth-form input:not([type="hidden"]) { background: var(--white); border: 1px solid var(--field-line); border-radius: var(--radius); min-height: 3.5rem; padding: 0 1rem; width: 100%; }
+.account-auth-form input::placeholder { color: var(--muted); opacity: 1; }
+.account-auth-form .code-input { font-size: 2rem; font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: 0.35em; min-height: 4.5rem; }
+.account-auth-form .primary-btn { margin-top: 0.5rem; }
+.field-validation-error { color: var(--accent); }
+.login-alternatives { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
 
 .info-nav { display: flex; gap: 0.5rem; margin: 0 auto; max-width: var(--shell); padding: 1.25rem var(--gutter); }
 .info-nav a { border-radius: 2rem; color: var(--ink); flex: none; font-weight: 500; padding: 0.65rem 1.15rem; text-decoration: none; }
@@ -105,6 +119,7 @@
 @media (max-width: 800px) {
   .info-hero, .info-split, .faq-group, .shipping-calculator, .terms-compare { grid-template-columns: minmax(0, 1fr); }
   .info-hero img { height: 13rem; }
+  .info-hero.is-tall { min-height: 0; }
   .info-nav { flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem; }
   .info-nav a { background: var(--mist-light); }
   .journey { grid-template-columns: 1fr; }

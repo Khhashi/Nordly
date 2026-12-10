@@ -159,6 +159,18 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Login_Explains_When_Email_Is_Unavailable_And_Stays_On_The_Email_Step()
+    {
+        await Page.GotoAsync($"{_baseUrl}/Account/Login");
+        await Page.Locator("#Email").FillAsync("test@example.com");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Send kode" }).ClickAsync();
+
+        await Expect(Page.Locator(".login-card [role=alert]")).ToContainTextAsync("midlertidig utilgjengelig");
+        await Expect(Page.Locator("#Email")).ToHaveValueAsync("test@example.com");
+        await Expect(Page.Locator("[data-code-form]")).ToHaveCountAsync(0);
+    }
+
+    [Test]
     public async Task Adding_Product_Updates_Cart_And_Persists_Across_Pages()
     {
         await Page.GotoAsync(_baseUrl);
