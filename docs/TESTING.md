@@ -37,9 +37,9 @@ dotnet test Nordly.sln
 ## Hva testes
 
 - **NUnit:** Domeneregler, handlekurv, kurvlinjens total og fraktfremdrift, ordre, betaling, migreringer og PostgreSQL-integrasjon.
-- **Playwright:** Produktsøk og kategori, legge varer i handlekurven, endre antall i kurvpanelet og gjenopprette handlekurven etter Checkout-retur.
+- **Playwright:** Produktsøk og kategori, legge varer i handlekurven, endre antall i kurvpanelet, gjenopprette handlekurven etter Checkout-retur, fraktkalkulatoren, lenkene fra kundeservice og e-poststeget i innloggingen.
 
-Selve overgangen til Stripe testes ikke i nettleseren. Prøv «Kjøp nå» og «Betal» for hånd med en `sk_test_`-nøkkel når de endres.
+Selve overgangen til Stripe testes ikke i nettleseren. Prøv «Kjøp nå» og «Betal» for hånd med en `sk_test_`-nøkkel når de endres. Det samme gjelder kodesteget i innloggingen, som trenger en Brevo-nøkkel for å sende koden.
 
 Playwright starter webappen i Development, kjører migreringene i testdatabasens standardskjema og blokkerer eksterne HTTPS-forespørsler. Ingen ekte betalinger, e-poster eller Stripe-/e-posthemmeligheter brukes.
 
