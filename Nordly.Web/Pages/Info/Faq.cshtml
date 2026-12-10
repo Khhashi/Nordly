@@ -4,53 +4,68 @@
     ViewData["PageMetadata"] = PageMetadataBuilder.Create(Configuration["PublicBaseUrl"], "Vanlige spørsmål – NORDLY demo", "Svar om NORDLY-demoen. Produkter, frakt og retur er eksempler; ingen varer selges eller sendes.", "/Info/Faq");
 }
 
-<div class="info-page faq-page">
-    <h1>Vanlige spørsmål</h1>
-    <p class="info-lead">NORDLY er en demo. Ingen varer selges, sendes eller returneres. Fraktbeløp og vilkår er eksempler. <a asp-page="/Info/Support">Ta kontakt med oss</a> hvis du har spørsmål.</p>
+<header class="info-hero">
+    <div class="info-hero-copy">
+        <h1>Vanlige spørsmål</h1>
+        <p class="info-lead">NORDLY er en demo. Ingen varer selges, sendes eller returneres. Fraktbeløp og vilkår er eksempler.</p>
+    </div>
+    <img src="~/images/products/notebook.jpg" alt="" width="900" height="1100" />
+</header>
+<partial name="_InfoNav" />
 
-    <section class="faq-group" aria-labelledby="faq-delivery-title">
+<div class="info-body">
+    <section class="faq-group" id="delivery" aria-labelledby="faq-delivery-title">
         <h2 id="faq-delivery-title">Levering og retur</h2>
-        <details class="faq-item">
-            <summary>Hvor lang tid tar leveringen?</summary>
-            <p>Vi sender ikke varer. Tidene på <a asp-page="/Info/Delivery">leveringssiden</a> er bare eksempler.</p>
-        </details>
-        <details class="faq-item">
-            <summary>Når får jeg fri frakt?</summary>
-            <p>Handlekurven viser eksempelpriser: 79 kr i frakt eller fri frakt fra 800 kr. Ingen frakt blir belastet.</p>
-        </details>
-        <details class="faq-item">
-            <summary>Hvordan returnerer jeg en vare?</summary>
-            <p>Ingen varer sendes eller tas i retur. Returvilkårene på <a asp-page="/Info/Delivery">leveringssiden</a> er kun et eksempel.</p>
-        </details>
+        <div>
+            <details class="faq-item" name="faq" open>
+                <summary>Hvor lang tid tar leveringen?</summary>
+                <p>Vi sender ikke varer. Tidene på <a asp-page="/Info/Delivery">leveringssiden</a> er bare eksempler.</p>
+            </details>
+            <details class="faq-item" name="faq">
+                <summary>Når får jeg fri frakt?</summary>
+                <p>Handlekurven viser eksempelpriser: 79 kr i frakt eller fri frakt fra 800 kr. Ingen frakt blir belastet.</p>
+            </details>
+            <details class="faq-item" name="faq">
+                <summary>Hvordan returnerer jeg en vare?</summary>
+                <p>Ingen varer sendes eller tas i retur. Returvilkårene på <a asp-page="/Info/Delivery">leveringssiden</a> er kun et eksempel.</p>
+            </details>
+        </div>
     </section>
 
-    <section class="faq-group" aria-labelledby="faq-order-title">
+    <section class="faq-group" id="order" aria-labelledby="faq-order-title">
         <h2 id="faq-order-title">Ordre og betaling</h2>
-        <details class="faq-item">
-            <summary>Hvordan betaler jeg?</summary>
-            <p>Checkout bruker Stripe testmodus. Ingen ekte betalinger gjennomføres. Se <a asp-page="/Info/Terms">vilkårene</a> for mer informasjon.</p>
-        </details>
-        <details class="faq-item">
-            <summary>Hvordan vet jeg at bestillingen er bekreftet?</summary>
-            <p>Bestillingen er bekreftet når betalingen er godkjent. Du får en ordrebekreftelse på e-post med ordrenummer og informasjon om kjøpet.</p>
-        </details>
-        <details class="faq-item">
-            <summary>Jeg har spørsmål om bestillingen min – hvem kontakter jeg?</summary>
-            <p>Send oss en e-post på <a href="mailto:hello@nordly.studio">hello@nordly.studio</a>, så hjelper vi deg. Vi er tilgjengelige mandag–fredag kl. 09:00–16:00.</p>
-        </details>
+        <div>
+            <details class="faq-item" name="faq">
+                <summary>Hvordan betaler jeg?</summary>
+                <p>Checkout bruker Stripe testmodus. Ingen ekte betalinger gjennomføres. Se <a asp-page="/Info/Terms">vilkårene</a> for mer informasjon.</p>
+            </details>
+            <details class="faq-item" name="faq">
+                <summary>Hvordan vet jeg at bestillingen er bekreftet?</summary>
+                <p>Bestillingen er bekreftet når betalingen er godkjent. Du får en ordrebekreftelse på e-post med ordrenummer og informasjon om kjøpet.</p>
+            </details>
+            <details class="faq-item" name="faq">
+                <summary>Jeg har spørsmål om bestillingen min – hvem kontakter jeg?</summary>
+                <p>Send oss en e-post på <a href="mailto:hello@nordly.studio">hello@nordly.studio</a>, så hjelper vi deg. Vi er tilgjengelige mandag–fredag kl. 09:00–16:00.</p>
+            </details>
+        </div>
     </section>
 
-    <section class="faq-group" aria-labelledby="faq-product-title">
+    <section class="faq-group" id="product" aria-labelledby="faq-product-title">
         <h2 id="faq-product-title">Produkter</h2>
-        <details class="faq-item">
-            <summary>Hvor finner jeg mål, materialer og vedlikeholdsråd?</summary>
-            <p>Hvis slike opplysninger er tilgjengelige, finner du dem under produktdetaljene på produktsiden. Spør oss gjerne dersom du trenger mer informasjon før du bestiller.</p>
-        </details>
-        <details class="faq-item">
-            <summary>Hvordan får jeg hjelp til å velge et produkt?</summary>
-            <p>Ta gjerne kontakt med kundeservice. Fortell oss hva du ser etter, så svarer vi så godt vi kan.</p>
-        </details>
+        <div>
+            <details class="faq-item" name="faq">
+                <summary>Hvor finner jeg mål, materialer og vedlikeholdsråd?</summary>
+                <p>Hvis slike opplysninger er tilgjengelige, finner du dem under produktdetaljene på produktsiden. Spør oss gjerne dersom du trenger mer informasjon før du bestiller.</p>
+            </details>
+            <details class="faq-item" name="faq">
+                <summary>Hvordan får jeg hjelp til å velge et produkt?</summary>
+                <p>Ta gjerne kontakt med kundeservice. Fortell oss hva du ser etter, så svarer vi så godt vi kan.</p>
+            </details>
+        </div>
     </section>
 
-    <a class="text-link faq-contact-link" asp-page="/Info/Support">Gå til kundeservice</a>
+    <section class="info-callout">
+        <h2>Fant du ikke svaret?</h2>
+        <a class="primary-btn" asp-page="/Info/Support">Gå til kundeservice</a>
+    </section>
 </div>

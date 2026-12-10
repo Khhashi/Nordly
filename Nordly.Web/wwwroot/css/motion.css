@@ -19,6 +19,8 @@
   .info-hero-copy > :nth-child(2) { animation-delay: 0.08s; }
   .info-hero-copy > :nth-child(n + 3) { animation-delay: 0.16s; }
   .info-nav a, .faq-item summary::after { transition: background-color 0.2s; }
+  .topic-grid img { transition: border-radius 0.5s var(--settle); }
+  .topic-grid a:hover img { border-radius: 48px; }
   .topbar { transition: background-color 0.25s; }
   .cart-bar-track > span { transition: width 0.7s var(--settle) 0.35s; }
   .cart-bar { animation: bar-in 0.45s var(--settle); view-transition-name: cart-bar; }
