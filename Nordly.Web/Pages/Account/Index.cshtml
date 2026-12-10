@@ -4,35 +4,46 @@
     ViewData["Title"] = "Min konto";
 }
 
-<section class="info-page account-page">
-    <h1>Ordrene dine</h1>
-    <div class="info-content">
-        <p class="account-email"><strong>Verifisert e-post:</strong> @Model.VerifiedEmail</p>
-        @if (Model.Orders.Count == 0)
-        {
-            <p>Du har ingen ordre knyttet til e-postadressen din ennå.</p>
-        }
-        else
-        {
-            <div class="account-orders">
-                @foreach (var order in Model.Orders)
-                {
-                    <article class="account-order">
-                        <div class="account-order-heading">
-                            <h2>Ordre @order.Number</h2>
-                            <span>@(order.PaymentStatus == "Paid" ? "Betalt" : order.PaymentStatus)</span>
-                        </div>
-                        <p class="account-order-date">Bestilt @order.CreatedAt.ToString("dd.MM.yyyy")</p>
-                        <ul>
-                            @foreach (var line in order.OrderLines)
-                            {
-                                <li>@line.Product.Name × @line.Quantity</li>
-                            }
-                        </ul>
-                        <p class="account-order-total">Totalt: @order.GetGrandTotal().ToString("N2") kr</p>
-                    </article>
-                }
-            </div>
-        }
+<header class="info-hero">
+    <div class="info-hero-copy">
+        <h1>Ordrene dine</h1>
+        <p class="info-lead">Logget inn som @Model.VerifiedEmail</p>
+        <form class="info-hero-actions" method="post" asp-page="/Account/Login" asp-page-handler="SignOut">
+            <button class="primary-btn" type="submit">Logg ut</button>
+        </form>
     </div>
-</section>
+    <img src="~/images/products/linen-cushion.jpg" alt="" width="900" height="1100" />
+</header>
+
+<div class="info-body">
+    @if (Model.Orders.Count == 0)
+    {
+        <section class="info-callout">
+            <h2>Ingen ordre ennå</h2>
+            <a class="primary-btn" asp-page="/Index">Gå til butikken</a>
+        </section>
+    }
+    else
+    {
+        <div class="account-orders">
+            @foreach (var order in Model.Orders)
+            {
+                <article class="account-order">
+                    <div class="account-order-heading">
+                        <h2>Ordre @order.Number</h2>
+                        <span class="order-status">@(order.PaymentStatus == "Paid" ? "Betalt" : order.PaymentStatus)</span>
+                        <p>Bestilt @order.CreatedAt.ToString("dd.MM.yyyy")</p>
+                    </div>
+                    <ul>
+                        @foreach (var line in order.OrderLines)
+                        {
+                            var image = StorefrontCatalog.Products.FirstOrDefault(product => product.Id == line.ProductId)?.ImageUrl ?? StorefrontCatalog.FallbackImageUrl;
+                            <li><img src="@image" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" /><span>@line.Product.Name</span><span>@line.Quantity stk.</span></li>
+                        }
+                    </ul>
+                    <p class="account-order-total"><span>Totalt</span><strong>@order.GetGrandTotal().ToString("N0") kr</strong></p>
+                </article>
+            }
+        </div>
+    }
+</div>
