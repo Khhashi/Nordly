@@ -149,6 +149,16 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Support_Topic_Opens_The_Matching_Questions()
+    {
+        await Page.GotoAsync($"{_baseUrl}/Info/Support");
+        await Page.Locator(".topic-grid a").Filter(new LocatorFilterOptions { HasText = "Ordre og betaling" }).ClickAsync();
+
+        await Page.WaitForURLAsync("**/Info/Faq#order");
+        await Expect(Page.Locator("#order h2")).ToBeInViewportAsync();
+    }
+
+    [Test]
     public async Task Adding_Product_Updates_Cart_And_Persists_Across_Pages()
     {
         await Page.GotoAsync(_baseUrl);

@@ -4,9 +4,29 @@
     ViewData["PageMetadata"] = PageMetadataBuilder.Create(Configuration["PublicBaseUrl"], "Kundeservice – NORDLY", "Ta kontakt med NORDLY hvis du har spørsmål om produkter, bestilling, betaling, levering eller retur.", "/Info/Support");
 }
 
-<div class="info-page support-page">
-    <h1>Hvordan kan vi hjelpe?</h1>
-    <p class="info-lead">Har du spørsmål om produkter, levering eller retur? Vi svarer så raskt vi kan.</p>
-    <p><a class="text-link" asp-page="/Info/Faq">Se vanlige spørsmål</a></p>
-    <div class="support-card"><strong>hello@nordly.studio</strong><span>Mandag–fredag · 09:00–16:00</span><a class="text-link" href="mailto:hello@nordly.studio">Send oss en e-post</a></div>
+<header class="info-hero">
+    <div class="info-hero-copy">
+        <h1>Hvordan kan vi hjelpe?</h1>
+        <p class="info-lead">Har du spørsmål om produkter, levering eller retur? Vi svarer så raskt vi kan.</p>
+    </div>
+    <img src="~/images/products/alba-ceramic-mug.jpg" alt="" width="900" height="1100" />
+</header>
+<partial name="_InfoNav" />
+
+<div class="info-body">
+    <section aria-labelledby="topics-title">
+        <h2 id="topics-title">Hva gjelder det?</h2>
+        <div class="topic-grid">
+            <a asp-page="/Info/Faq" asp-fragment="delivery"><img src="~/images/products/compact-tote.jpg" alt="" loading="lazy" /><strong>Levering og retur</strong><span>Tid, frakt og retur</span></a>
+            <a asp-page="/Info/Faq" asp-fragment="order"><img src="~/images/products/desk-tray.jpg" alt="" loading="lazy" /><strong>Ordre og betaling</strong><span>Betaling og bekreftelse</span></a>
+            <a asp-page="/Info/Faq" asp-fragment="product"><img src="~/images/demo/kitchen-bowl.jpg" alt="" loading="lazy" /><strong>Produkter</strong><span>Mål, materialer og råd</span></a>
+        </div>
+    </section>
+
+    <section class="support-card" aria-labelledby="mail-title">
+        <h2 id="mail-title">Skriv til oss</h2>
+        <a class="support-mail" href="mailto:hello@nordly.studio">hello@nordly.studio</a>
+        <p>Mandag–fredag, kl. 09:00–16:00</p>
+        <button class="primary-btn" type="button" data-copy="hello@nordly.studio" hidden><span role="status">Kopier adressen</span></button>
+    </section>
 </div>

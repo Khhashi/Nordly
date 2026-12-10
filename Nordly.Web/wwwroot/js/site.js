@@ -42,6 +42,21 @@
 		shipping.querySelector('[data-shipping-tool]').hidden = false;
 	}
 
+	const copyButton = document.querySelector('[data-copy]');
+	if (copyButton && navigator.clipboard) {
+		const label = copyButton.firstElementChild;
+		copyButton.hidden = false;
+		copyButton.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(copyButton.dataset.copy);
+				label.textContent = 'Kopiert';
+			} catch {
+				label.textContent = 'Kunne ikke kopiere';
+			}
+			window.setTimeout(() => { label.textContent = 'Kopier adressen'; }, 2500);
+		});
+	}
+
 	// Viser hvor varen havner: bildet flyr til kurvlinjen.
 	const flyToCart = image => {
 		if (!canAnimate()) return;

@@ -19,20 +19,6 @@
 .account-order-date { color: var(--muted); }
 .account-order ul { margin: 1rem 0; padding-left: 1.1rem; }
 .account-order-total { font-weight: 700; }
-.faq-group { margin-top: 2.5rem; }
-.faq-group h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
-.faq-item { border-top: 1px solid var(--line); }
-.faq-item:last-child { border-bottom: 1px solid var(--line); }
-.faq-item summary { align-items: center; cursor: pointer; display: flex; font-weight: 600; gap: 1rem; justify-content: space-between; list-style: none; padding: 1rem 0; }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { color: var(--ink); content: "+"; font-size: 1.5rem; font-weight: 400; line-height: 1; }
-.faq-item[open] summary::after { content: "−"; }
-.faq-item p { color: var(--muted); padding: 0 2.5rem 1.25rem 0; }
-.faq-contact-link { display: inline-block; margin-top: 2rem; }
-.support-card { background: var(--mist-light); border-radius: var(--radius-photo); display: grid; gap: 0.35rem; justify-items: start; margin-top: 2rem; padding: 1.5rem; }
-.support-card strong { font-size: clamp(1.25rem, 4vw, 1.75rem); letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.support-card span { color: var(--muted); }
-.support-card .text-link { margin-top: 0.75rem; }
 .error-reference { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .error-page-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; }
 .success-mark { background: var(--green); border-radius: 50%; color: var(--ink); display: grid; font-size: 1.75rem; height: 4rem; margin-bottom: 1.5rem; place-items: center; width: 4rem; }
@@ -58,6 +44,9 @@
 
 .info-body { display: grid; gap: var(--section); grid-template-columns: minmax(0, 1fr); margin: 0 auto; max-width: var(--shell); padding: clamp(2rem, 5vw, 4rem) var(--gutter) var(--section); }
 .info-note { color: var(--muted); margin-top: 2rem; }
+.info-split, .faq-group { display: grid; gap: 1.5rem clamp(2rem, 6vw, 5rem); grid-template-columns: 1fr 1.7fr; }
+.info-split .info-content { font-size: 1.1rem; max-width: 42rem; }
+.info-callout { align-items: center; background: var(--mist-light); border-radius: 28px; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; padding: clamp(1.75rem, 4vw, 3rem); }
 
 .shipping-calculator { align-items: center; background: var(--mist-light); border-radius: 28px; display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); grid-template-columns: 1fr 1.3fr; padding: clamp(1.75rem, 5vw, 4rem); }
 .shipping-calculator p { color: var(--muted); font-size: 1.1rem; margin-top: 1rem; }
@@ -77,8 +66,32 @@
 .journey strong { display: block; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.03em; }
 .journey span { color: var(--muted); display: block; margin-top: 0.35rem; max-width: 15rem; }
 
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { align-items: center; cursor: pointer; display: flex; font-size: 1.15rem; font-weight: 500; gap: 1rem; justify-content: space-between; list-style: none; padding: 1.15rem 0; }
+.faq-item:first-child summary { padding-top: 0.4rem; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { background: var(--mist-light); border-radius: 50%; content: "+"; display: grid; flex: none; font-size: 1.4rem; font-weight: 400; height: 2.5rem; line-height: 1; place-items: center; width: 2.5rem; }
+.faq-item summary:hover::after { background: var(--mist); }
+.faq-item[open] summary::after { background: var(--green); content: "−"; }
+.faq-item p { color: var(--muted); max-width: 38rem; padding: 0 3.5rem 1.5rem 0; }
+
+.topic-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+.topic-grid a { color: var(--ink); text-decoration: none; }
+.topic-grid img { aspect-ratio: 4 / 3; border-radius: var(--radius-photo); margin-bottom: 1rem; object-fit: cover; width: 100%; }
+.topic-grid strong, .topic-grid span { display: block; }
+.topic-grid strong { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.03em; }
+.topic-grid a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.topic-grid span { color: var(--muted); }
+
+.support-card { background: var(--mist-light); border-radius: 28px; padding: clamp(1.75rem, 5vw, 4rem); }
+.support-card h2 { font-size: 1.35rem; }
+.support-mail { color: var(--ink); display: block; font-size: clamp(1.75rem, 6.6vw, 5.5rem); font-weight: 500; letter-spacing: -0.055em; line-height: 1.15; margin: 0.5rem 0 1rem; text-decoration: none; }
+.support-mail:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.support-card p { color: var(--muted); }
+.support-card .primary-btn { margin-top: 1.5rem; }
+
 @media (max-width: 800px) {
-  .info-hero, .shipping-calculator { grid-template-columns: minmax(0, 1fr); }
+  .info-hero, .info-split, .faq-group, .shipping-calculator { grid-template-columns: minmax(0, 1fr); }
   .info-hero img { height: 13rem; }
   .info-nav { flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem; }
   .info-nav a { background: var(--mist-light); }
@@ -87,4 +100,9 @@
   .journey li::before { bottom: -0.5rem; height: auto; left: 0.4rem; right: auto; top: 0.5rem; width: 3px; }
   .journey li:last-child::before { display: none; }
   .journey li::after { left: 0; top: 0.2rem; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .topic-grid a { align-items: center; column-gap: 1rem; display: grid; grid-template-columns: 6.5rem 1fr; }
+  .topic-grid img { aspect-ratio: 1; grid-row: span 2; margin: 0; }
+  .topic-grid strong { align-self: end; }
+  .topic-grid span { align-self: start; }
 }
