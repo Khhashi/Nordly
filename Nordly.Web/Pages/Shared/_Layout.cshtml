@@ -61,6 +61,10 @@
 
     @{ ViewData["HideCartBar"] = !showCartBar; }
     <partial name="_CartBar" model="CartSummary.From(cart)" />
+    <dialog class="cart-drawer" aria-label="Handlekurv">
+        <div class="cart-drawer-head"><h2>Handlekurv</h2><button type="button" data-close-drawer aria-label="Lukk handlekurven">×</button></div>
+        <div class="cart-drawer-body" data-drawer-body></div>
+    </dialog>
 
     <script src="~/js/site.js" asp-append-version="true"></script>
 

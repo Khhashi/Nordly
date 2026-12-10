@@ -202,6 +202,97 @@
 		}
 	});
 
+	// Handlekurven glir inn fra siden. Innholdet er det samme som på /Cart, som også virker alene.
+	const cartDrawer = document.querySelector('.cart-drawer');
+	const drawerBody = cartDrawer?.querySelector('[data-drawer-body]');
+	const isCartPage = () => document.querySelector('main .cart-layout, main .empty-cart') !== null;
+	const loadCartPage = async (url, options) => {
+		const response = await fetch(url, options);
+		if (!response.ok) throw new Error('Cart could not be loaded');
+		const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+		page.querySelectorAll('.action-toast').forEach(toast => toast.remove());
+		return page;
+	};
+	const fillDrawer = page => {
+		drawerBody.replaceChildren(...page.querySelectorAll('main .alert-danger, main .free-shipping-progress, main .cart-layout, main .empty-cart'));
+		drawerBody.removeAttribute('aria-busy');
+	};
+	// Holder kurvlinjen, tallet i menyen og varekortene i takt med det som ble endret i handlekurven.
+	const syncWithCartPage = (page, quantities) => {
+		const count = page.querySelector('.nav-badge').textContent;
+		document.querySelectorAll('.nav-badge').forEach(badge => badge.textContent = count);
+		const source = page.querySelector('.cart-bar');
+		if (cartBar && source) {
+			['items', 'total', 'total-note', 'shipping'].forEach(name =>
+				cartBar.querySelector(`[data-cart-${name}]`).textContent = source.querySelector(`[data-cart-${name}]`).textContent);
+			cartBar.querySelector('[data-cart-progress]').style.width = source.querySelector('[data-cart-progress]').style.width;
+			cartBar.hidden = isCartPage() || Number(count) === 0;
+			document.querySelector('[data-cart-status]').textContent = `Kurven er oppdatert. ${source.querySelector('[data-cart-items]').textContent}, ${source.querySelector('[data-cart-total]').textContent}.`;
+		}
+		document.querySelectorAll('#collection .quantity-control').forEach(control =>
+			setCardQuantity(control, quantities.get(control.querySelector('[name="productId"]').value) || 0));
+		window.dispatchEvent(new Event('cartchange'));
+	};
+	const readQuantities = page => new Map([...page.querySelectorAll('.cart-item')].map(item =>
+		[item.querySelector('[name="productId"]').value, Number(item.querySelector('.quantity-stepper > span').textContent)]));
+
+	const openDrawer = async href => {
+		drawerBody.setAttribute('aria-busy', 'true');
+		cartDrawer.showModal();
+		try {
+			fillDrawer(await loadCartPage(href));
+		} catch {
+			window.location.assign(href);
+		}
+	};
+	const closeDrawer = () => {
+		if (!cartDrawer.open) return;
+		if (!canAnimate()) {
+			cartDrawer.close();
+			return;
+		}
+		cartDrawer.classList.add('is-closing');
+		window.setTimeout(() => {
+			cartDrawer.classList.remove('is-closing');
+			cartDrawer.close();
+		}, 240);
+	};
+	document.addEventListener('click', event => {
+		if (event.target === cartDrawer || event.target.closest('[data-close-drawer]')) {
+			closeDrawer();
+			return;
+		}
+		const link = event.target.closest('a[href="/Cart"]');
+		if (!link || !cartDrawer?.showModal || isCartPage() || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		event.preventDefault();
+		openDrawer(link.href);
+	});
+
+	document.addEventListener('submit', async event => {
+		const form = event.target;
+		if (!form.closest('.cart-item')) return;
+		event.preventDefault();
+		const inDrawer = form.closest('.cart-drawer') !== null;
+		const label = event.submitter?.getAttribute('aria-label');
+		const index = [...document.querySelectorAll('.cart-item')].indexOf(form.closest('.cart-item'));
+		const progress = document.querySelector('.free-shipping-fill')?.style.width;
+		try {
+			const body = new FormData(form);
+			const page = await enqueueCart(() => loadCartPage(form.action, { method: 'POST', body }));
+			const quantities = readQuantities(page);
+			if (inDrawer) fillDrawer(page);
+			else document.querySelector('main').replaceWith(page.querySelector('main'));
+			syncWithCartPage(page, quantities);
+			const fill = document.querySelector('.free-shipping-fill');
+			if (fill && progress && canAnimate()) fill.animate([{ width: progress }, { width: fill.style.width }], { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+			const root = inDrawer ? drawerBody : document.querySelector('main');
+			const item = root.querySelectorAll('.cart-item')[index];
+			(label && item?.querySelector(`[aria-label="${label}"]`) || root.querySelector('.primary-btn, .text-link'))?.focus({ preventScroll: true });
+		} catch {
+			window.location.reload();
+		}
+	});
+
 	// Søk i menyen setter markøren rett i feltet.
 	const focusSearch = () => {
 		if (window.location.hash === '#product-search') document.querySelector('#product-search')?.focus();
