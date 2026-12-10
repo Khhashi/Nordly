@@ -4,6 +4,20 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Lagt til
+- Fraktkalkulator på siden om levering
+- Felles meny på sidene om levering, spørsmål, kundeservice, personvern og vilkår
+- Knapp for å kopiere e-postadressen til kundeservice
+- «Logg ut» på siden med egne ordre
+- «Send ny kode» og «Bruk en annen e-post» ved innlogging
+
+### Endret
+- Alle sidene har samme stil, med lysegrønt felt og bilde
+- Innlogging viser ett steg om gangen, og siste siffer i koden logger inn
+- Egne ordre vises med bilder av varene
+- Personvern viser hva som lagres og hvor lenge i en oversikt
+- Testene bruker NUnit 5
+
 ## [1.0.0] - 2026-12-10
 
 Første versjon med eget versjonsnummer.

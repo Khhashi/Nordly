@@ -28,6 +28,14 @@ Nordly er en demo. Ingen varer selges eller sendes, så ikke oppgi ekte person- 
     <td width="50%"><img src="docs/screenshots/readme/cart.jpg" alt="Handlekurven åpnet i et panel fra siden, med fraktlinje og Alba keramikk kopp" width="100%" /><br />Handlekurv fra siden</td>
     <td width="50%"><img src="docs/screenshots/readme/checkout.jpg" alt="Stripe Checkout med ordreoppsummering" width="100%" /><br />Stripe Checkout</td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/readme/login.jpg" alt="Innlogging med felt for e-postadresse på lysegrønn bakgrunn" width="100%" /><br />Innlogging uten passord</td>
+    <td width="50%"><img src="docs/screenshots/readme/orders.jpg" alt="Ordrene dine med bilder av varene, status og totalsum" width="100%" /><br />Egne ordre</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/readme/delivery.jpg" alt="Levering og retur med fraktkalkulator som viser 79 kr i frakt" width="100%" /><br />Levering og frakt</td>
+    <td width="50%"><img src="docs/screenshots/readme/support.jpg" alt="Kundeservice med bilder for levering, ordre og produkter" width="100%" /><br />Kundeservice</td>
+  </tr>
 </table>
 
 ### På mobil
@@ -45,12 +53,13 @@ Demoen kan bruke litt tid på å starte på kvelder og i helger.
 - Åpne handlekurven fra siden og endre antall uten å forlate varene
 - Se total med frakt og hvor mye som gjenstår til gratis levering
 - Betale med ett trykk fra produktsiden
+- Regne ut frakten og finne svar på vanlige spørsmål
 - Få ordrebekreftelse på e-post
 - Melde seg på og av nyhetsbrevet
 
 **Med innlogging**
 - Logge inn med engangskode på e-post, uten passord
-- Se egne ordre
+- Se egne ordre med bilder, status og sum
 
 ## Teknologi
 

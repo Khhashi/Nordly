@@ -108,7 +108,7 @@ Domain kjenner ikke til database, Stripe eller ASP.NET. Derfor kan reglene teste
 
 ### Grensesnittet
 
-Sidene lages på serveren med Razor Pages. `wwwroot/js/site.js` legger på søk, filtrering, kurvpanel og animasjoner. Det finnes ikke noe byggesteg for CSS eller JavaScript.
+Sidene lages på serveren med Razor Pages. `wwwroot/js/site.js` legger på søk, filtrering, kurvpanel, fraktkalkulator og animasjoner. Kalkulatoren får grensen og prisen fra `ShippingPolicy`, så den følger det kunden faktisk betaler. `_InfoNav.cshtml` er den felles menyen på informasjonssidene. Det finnes ikke noe byggesteg for CSS eller JavaScript.
 
 | Fil i `wwwroot/css` | Innhold |
 |---|---|
@@ -116,7 +116,7 @@ Sidene lages på serveren med Razor Pages. `wwwroot/js/site.js` legger på søk,
 | `storefront.css` | Forside, kategorifelt, katalog og varekort |
 | `product.css` | Produktside |
 | `cart.css` | Handlekurv, kurvpanel og kurvlinje |
-| `content.css` | Informasjonssider, konto og kvittering |
+| `content.css` | Informasjonssider, innlogging, egne ordre, kvittering og feilside |
 | `motion.css` | Animasjoner, bak `prefers-reduced-motion` |
 
 Farger og hjørner settes bare som variabler øverst i `base.css`.
