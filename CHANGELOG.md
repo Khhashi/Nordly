@@ -4,6 +4,8 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Lagt til
 - Fraktkalkulator på siden om levering
 - Felles meny på sidene om levering, spørsmål, kundeservice, personvern og vilkår
@@ -49,5 +51,6 @@ Første versjon med eget versjonsnummer.
 ### Drift
 - GitHub Actions kjører alle testene og bygger Docker-imaget på hver pull request
 
-[Unreleased]: https://github.com/Khhashi/Nordly/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Khhashi/Nordly/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Khhashi/Nordly/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Khhashi/Nordly/releases/tag/v1.0.0
