@@ -19,11 +19,11 @@ Katalog, priser og tilbud er illustrative. Ingen varer selges eller sendes, og C
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/readme/homepage.jpg" alt="Forsiden til Nordly" width="100%" /><br />Forside</td>
-    <td width="50%"><img src="docs/screenshots/readme/product.jpg" alt="Produktside for Alba keramikk kopp" width="100%" /><br />Produktside</td>
+    <td width="50%"><img src="docs/screenshots/readme/homepage.jpg" alt="Forsiden til Nordly med flettet veske på lysegrønn bakgrunn" width="100%" /><br />Forside</td>
+    <td width="50%"><img src="docs/screenshots/readme/product.jpg" alt="Produktside for Alba keramikk kopp med Legg i handlekurv og Kjøp nå" width="100%" /><br />Produktside</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/readme/cart.jpg" alt="Handlekurv med Alba keramikk kopp og frakt" width="100%" /><br />Handlekurv</td>
+    <td width="50%"><img src="docs/screenshots/readme/cart.jpg" alt="Handlekurven åpnet i et panel fra siden, med fraktlinje og Alba keramikk kopp" width="100%" /><br />Handlekurv fra siden</td>
     <td width="50%"><img src="docs/screenshots/readme/checkout.jpg" alt="Stripe Checkout med ordreoppsummering" width="100%" /><br />Stripe Checkout</td>
   </tr>
 </table>
@@ -31,14 +31,16 @@ Katalog, priser og tilbud er illustrative. Ingen varer selges eller sendes, og C
 ### Omvisning på mobil
 
 <p align="center">
-  <img src="docs/screenshots/readme/mobil-omvisning.gif" width="240" alt="Nordly på mobil: blar på forsiden, søker etter kopp, filtrerer og sorterer, åpner et produkt, legger to i handlekurven og ser handlekurven" />
+  <img src="docs/screenshots/readme/mobil-omvisning.gif" width="240" alt="Nordly på mobil: blar på forsiden og i kategoriene, søker etter kopp, filtrerer og sorterer, åpner et produkt, legger to i handlekurven og åpner handlekurven fra siden" />
 </p>
 
 ## Funksjoner
 
 **For alle**
 - Se, søke i og filtrere produkter
-- Handlekurv med antallsstyring, maks 10 per produkt
+- Handlekurv som åpnes fra siden, med antallsstyring og maks 10 per produkt
+- Kurvlinje som viser total med frakt og hvor mye som gjenstår til gratis levering
+- «Kjøp nå» på produktsiden og «Betal» i kurvlinjen går rett til Checkout
 - Stripe Checkout i testmodus
 
 **Med konto**
@@ -86,4 +88,4 @@ NUnit dekker domeneregler og integrasjon. Playwright med Chromium tester søk, f
 - **[Arkitektur](docs/ARCHITECTURE.md)** – lagdeling, flyter og datamodell
 - **[Testguide](docs/TESTING.md)** – lokal kjøring og CI
 - **[Utrulling](docs/DEPLOYMENT.md)** – migreringer og produksjonssetting
-- **[Bildekilder](docs/IMAGE-SOURCES.md)** – lokale illustrasjoner og bildekilder
+- **[Bildekilder](docs/IMAGE-SOURCES.md)** – lokale illustrasjoner, bildekilder og skrift
