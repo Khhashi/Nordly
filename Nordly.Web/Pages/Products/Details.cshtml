@@ -11,6 +11,7 @@
 @if (Model.Product is not null)
 {
     var productImages = Model.Product.ImageUrls;
+    var stripeConfigured = !string.IsNullOrWhiteSpace(Configuration["Stripe:SecretKey"]);
     <div class="product-detail-shell">
         <nav class="breadcrumb" aria-label="Brødsmulesti">
             <a asp-page="/Index">Butikk</a><span>/</span><a asp-page="/Index" asp-route-category="@Model.Product.Category">@Model.Product.Category</a><span>/</span><strong>@Model.Product.Name</strong>
@@ -61,7 +62,11 @@
                         <input id="quantity" name="quantity" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Antall" />
                         <button class="quantity-btn add-btn" type="button" data-step="1" aria-label="Flere">+</button>
                     </div>
-                    <button class="primary-btn" type="submit">Legg i handlekurv</button>
+                    <button class="primary-btn @(stripeConfigured ? "is-outline" : "")" type="submit">Legg i handlekurv</button>
+                    @if (stripeConfigured)
+                    {
+                        <button class="primary-btn buy-now" type="submit" asp-page-handler="BuyNow" asp-route-id="@Model.Product.Id">Kjøp nå</button>
+                    }
                 </form>
 
                 <div class="detail-promises">
@@ -108,7 +113,7 @@
 
         <div class="detail-sticky-action" data-sticky-action hidden>
             <button class="primary-btn" type="button" aria-controls="detail-buy-form">
-                Legg i handlekurv
+                @(stripeConfigured ? "Kjøp nå" : "Legg i handlekurv")
                 <span class="detail-sticky-price">@Model.Product.Price.ToString("N0") kr</span>
             </button>
         </div>
