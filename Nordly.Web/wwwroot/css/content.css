@@ -8,18 +8,9 @@
 .info-content h2 { font-size: 1.35rem; margin: 2rem 0 0.4rem; }
 .info-page > p + form { margin-top: 1.5rem; }
 .info-page > h1 + p:not(.info-lead) { margin-top: 1.25rem; }
-.account-orders { display: grid; margin-top: 2rem; }
-.account-order { border-top: 1px solid var(--line); padding: 1.5rem 0; }
-.account-order-heading { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; }
-.account-order-heading h2 { margin: 0; }
-.account-order-date { color: var(--muted); }
-.account-order ul { margin: 1rem 0; padding-left: 1.1rem; }
-.account-order-total { font-weight: 700; }
 .error-reference { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .error-page-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; }
-.success-mark { background: var(--green); border-radius: 50%; color: var(--ink); display: grid; font-size: 1.75rem; height: 4rem; margin-bottom: 1.5rem; place-items: center; width: 4rem; }
 .success-shell p { color: var(--muted); font-size: 1.25rem; margin: 1.25rem 0; }
-.confirmation-code { background: var(--mist-light); border-radius: var(--radius); display: table; font-weight: 600; padding: 0.6rem 0.9rem; }
 
 .info-lead { font-size: 1.25rem; line-height: 1.5; margin-top: 1.25rem; }
 .info-content a, .faq-item a { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; }
@@ -49,6 +40,23 @@ button.text-link { background: none; border: 0; padding: 0; }
 .account-auth-form .primary-btn { margin-top: 0.5rem; }
 .field-validation-error { color: var(--accent); }
 .login-alternatives { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+
+.account-orders { display: grid; gap: 1rem; }
+.account-order { background: var(--mist-light); border-radius: 28px; display: grid; gap: 1.5rem clamp(2rem, 6vw, 5rem); grid-template-columns: 1fr 1.7fr; padding: clamp(1.5rem, 4vw, 3rem); }
+.account-order-heading h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.account-order-heading p { color: var(--muted); margin-top: 0.75rem; }
+.order-status { background: var(--green); border-radius: 2rem; display: inline-block; font-weight: 600; margin-top: 1rem; padding: 0.3rem 0.9rem; }
+.account-order ul { align-content: start; display: grid; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+.account-order li { align-items: center; display: grid; gap: 1rem; grid-template-columns: 4.5rem 1fr auto; }
+.account-order li img { aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; width: 100%; }
+.account-order li span:last-child { color: var(--muted); }
+.account-order-total { align-items: baseline; border-top: 1px solid var(--line-strong); display: flex; grid-column: 2; justify-content: space-between; padding-top: 1rem; }
+.account-order-total strong { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
+
+.success-mark { display: block; margin-bottom: 1.5rem; width: 5rem; }
+.success-mark circle { fill: var(--white); }
+.success-mark path { fill: none; stroke: var(--green-bright); stroke-dasharray: 1; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+.confirmation-code { background: rgb(255 255 255 / 0.6); border-radius: 2rem; display: table; margin-top: 1.5rem; padding: 0.6rem 1.2rem; }
 
 .info-nav { display: flex; gap: 0.5rem; margin: 0 auto; max-width: var(--shell); padding: 1.25rem var(--gutter); }
 .info-nav a { border-radius: 2rem; color: var(--ink); flex: none; font-weight: 500; padding: 0.65rem 1.15rem; text-decoration: none; }
@@ -117,9 +125,10 @@ button.text-link { background: none; border: 0; padding: 0; }
 .terms-compare li { border-top: 1px solid rgb(29 37 32 / 0.14); padding: 0.8rem 0; }
 
 @media (max-width: 800px) {
-  .info-hero, .info-split, .faq-group, .shipping-calculator, .terms-compare { grid-template-columns: minmax(0, 1fr); }
+  .info-hero, .info-split, .faq-group, .shipping-calculator, .terms-compare, .account-order { grid-template-columns: minmax(0, 1fr); }
   .info-hero img { height: 13rem; }
   .info-hero.is-tall { min-height: 0; }
+  .account-order-total { grid-column: 1; }
   .info-nav { flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem; }
   .info-nav a { background: var(--mist-light); }
   .journey { grid-template-columns: 1fr; }

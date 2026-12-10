@@ -4,13 +4,19 @@
     ViewData["Title"] = "Testkjøpet er fullført";
 }
 
-<div class="success-shell">
-    <div class="success-mark">✓</div>
-    <h1>Takk for testkjøpet.</h1>
-    <p>Dette er en demo. Ingen varer selges, pakkes eller sendes.</p>
-    @if (Model.FormattedOrderNumber is string orderNumber)
-    {
-        <span class="confirmation-code">Ordre @orderNumber</span>
-    }
-    <a class="primary-btn" asp-page="/Index">Tilbake til butikken</a>
-</div>
+<section class="info-hero is-tall">
+    <div class="info-hero-copy">
+        <svg class="success-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" /><path d="M20 33l8.5 8.5L45 25" pathLength="1" /></svg>
+        <h1>Takk for testkjøpet.</h1>
+        <p class="info-lead">Dette er en demo. Ingen varer selges, pakkes eller sendes.</p>
+        @if (Model.FormattedOrderNumber is string orderNumber)
+        {
+            <p class="confirmation-code">Ordre <strong>@orderNumber</strong></p>
+        }
+        <div class="info-hero-actions">
+            <a class="primary-btn" asp-page="/Index">Tilbake til butikken</a>
+            <a class="text-link" asp-page="/Account/Index">Se ordrene dine</a>
+        </div>
+    </div>
+    <img src="~/images/products/woven-shoulder-bag.jpg" alt="" width="900" height="1100" />
+</section>
