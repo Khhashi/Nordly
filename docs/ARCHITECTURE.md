@@ -26,6 +26,8 @@ Nordly er en nettbutikk der kunden legger varer i handlekurven, betaler med Stri
 | Funksjonelt | Kunden får ordrebekreftelse på e-post |
 | Funksjonelt | Kunden kan logge inn med en e-postkode og se ordre knyttet til verifisert e-post |
 | Funksjonelt | Fri frakt fra 800 kr, ellers 79 kr |
+| Funksjonelt | Kunden ser total med frakt og beløpet som gjenstår til fri frakt mens hen handler |
+| Funksjonelt | Kunden kan gå rett til betaling fra produktsiden og fra kurvlinjen |
 | Funksjonelt | Kunden kan melde seg på nyhetsbrev med dokumentert samtykke og får én velkomst-e-post med avmeldingslenke |
 | Funksjonelt | Avmelding krever bekreftelse, og en tidligere avmeldt kunde kan melde seg på igjen med nytt samtykke |
 | Ikke-funksjonelt | Idempotent ordreopprettelse (én betaling = én ordre) |
@@ -33,6 +35,7 @@ Nordly er en nettbutikk der kunden legger varer i handlekurven, betaler med Stri
 | Ikke-funksjonelt | Webhooks fra Stripe må være signert og verifisert |
 | Ikke-funksjonelt | `/health` viser om appen når databasen, og `/ping` svarer uten å røre databasen |
 | Ikke-funksjonelt | Containeren kjører uten root, og Docker-imaget bygges i CI |
+| Ikke-funksjonelt | Handlekurv og betaling virker uten JavaScript, og animasjoner følger brukerens valg om redusert bevegelse |
 | Ikke-funksjonelt | Nøklene som krypterer cookies og skjemaer overlever omstart |
 
 ## 3. Systemkontekst
@@ -54,6 +57,7 @@ flowchart TB
     subgraph Web[Nordly.Web]
         Pages[Razor Pages]
         Cart[Cart<br/>handlekurv i sesjonen]
+        Summary[CartSummary<br/>tekst til kurvlinjen]
         Account[Account/Login og Index]
         Login[PasswordlessLoginService]
         LoginEmail[PasswordlessLoginEmailSender]
@@ -73,6 +77,9 @@ flowchart TB
         Identity[ASP.NET Core Identity]
     end
     Pages --> Cart
+    Pages --> Summary
+    Summary --> Cart
+    Summary --> Services
     Account --> Login
     Login --> Identity
     Login --> LoginEmail
@@ -98,7 +105,26 @@ flowchart TB
 
 Domain kjenner ikke til database, Stripe eller ASP.NET. Derfor kan reglene testes isolert. For eksempel validerer `Order` at antall er større enn null, og `ShippingPolicy` regner ut frakt.
 
+### Grensesnittet
+
+Sidene lages på serveren med Razor Pages. `wwwroot/js/site.js` legger på søk, filtrering, kurvpanel og animasjoner. Det finnes ikke noe byggesteg for CSS eller JavaScript.
+
+| Fil i `wwwroot/css` | Innhold |
+|---|---|
+| `base.css` | Skrift, fargevariabler, meny, bunn, knapper og meldinger |
+| `storefront.css` | Forside, kategorifelt, katalog og varekort |
+| `product.css` | Produktside |
+| `cart.css` | Handlekurv, kurvpanel og kurvlinje |
+| `content.css` | Informasjonssider, konto og kvittering |
+| `motion.css` | Animasjoner, bak `prefers-reduced-motion` |
+
+Farger og hjørner settes bare som variabler øverst i `base.css`.
+
+`CartSummary` regner ut antall, total med frakt og fremdrift mot fri frakt. Den brukes både når siden lages og i JSON-svaret når en vare legges i kurven, så tallene er like begge steder. Kurvpanelet henter innholdet fra `/Cart`.
+
 ## 5. Betalingsflyt
+
+Betalingen kan startes fra handlekurven, kurvpanelet, kurvlinjen og «Kjøp nå». Alle bruker `OnPostCheckout` på `/Cart`. «Kjøp nå» legger varen i kurven først og sender kunden videre med 307, slik at forespørselen fortsatt er en POST. Varer som allerede ligger i kurven, blir med i betalingen. Kan ikke Stripe starte, får kunden beskjed i handlekurven.
 
 Kunden kan komme tilbake til Success-siden, og Stripe sender i tillegg en webhook. Begge veiene kan komme i hvilken som helst rekkefølge, eller samtidig. Derfor går begge gjennom samme `CheckoutOrderProcessor`.
 
@@ -297,6 +323,16 @@ Se [testguiden](TESTING.md) for oppsett, kommandoer og testdatabasekrav.
 - *Valg:* ASP.NET Core sine nøkler for å kryptere cookies og skjema-tokens lagres i tabellen `DataProtectionKeys` i Postgres.
 - *Alternativ:* Standard lagring på disk i containeren.
 - *Hvorfor:* Containeren hos Render mister disken ved hver omstart og deploy. Da ble nøklene nye, og skjemaer som var åpne i nettleseren feilet med 400. Med nøklene i databasen overlever de omstart.
+
+**ADR-8: Kurvpanelet bygger på `/Cart`**
+- *Valg:* Panelet henter den vanlige handlekurvsiden og viser innholdet fra den.
+- *Alternativ:* Et eget API og egen visning i JavaScript.
+- *Hvorfor:* Handlekurven finnes bare ett sted i koden. Uten JavaScript, eller hvis hentingen feiler, kommer kunden til `/Cart` i stedet.
+
+**ADR-9: Skriften ligger i prosjektet**
+- *Valg:* Schibsted Grotesk serveres fra `wwwroot/fonts`.
+- *Alternativ:* Google Fonts.
+- *Hvorfor:* Nettleseren slipper å kontakte en ekstern tjeneste for å vise siden, og skriften virker også når eksterne forespørsler er blokkert, som i nettlesertestene.
 
 ## 11. Begrensninger og videre arbeid
 

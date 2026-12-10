@@ -22,6 +22,12 @@ Produktbildene er lokale JPEG-kopier av fotografier fra Pexels. De brukes som il
 | Casa linputt | `Nordly.Web/wwwroot/images/products/linen-cushion.jpg` | [Pexels 6762494](https://www.pexels.com/photo/6762494/) |
 | Raku oppbevaringsboks | `Nordly.Web/wwwroot/images/products/storage-box.jpg` | [Pexels 41028251](https://www.pexels.com/photo/41028251/) |
 
+Toppbildet på forsiden, `Nordly.Web/wwwroot/images/hero/woven-shoulder-bag.webp`, er en frilagt utgave av bildet av Flettet skulderveske (Pexels 8356227). Byttes varen i toppen, må dette bildet byttes også.
+
 Pexels-bildene kan brukes gratis, også kommersielt, uten krav om kreditering. Se [Pexels-lisensen](https://www.pexels.com/license/). Reservebildet `Nordly.Web/wwwroot/images/demo/product-placeholder.svg` beholdes for bilder som ikke kan lastes.
 
-Produktbilder har produktnavnet som alternativ tekst. Bilder som bare pynter opp en lenket kategoriflisk, har tom alternativ tekst fordi flisens synlige tekst beskriver lenken.
+Produktbilder har produktnavnet som alternativ tekst. Bilder i kategorifeltene har tom alternativ tekst fordi den synlige teksten beskriver lenken.
+
+## Skrift
+
+Schibsted Grotesk ligger i `Nordly.Web/wwwroot/fonts` og er lisensiert under SIL Open Font License 1.1. Lisensen ligger i `OFL.txt` i samme mappe.
