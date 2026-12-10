@@ -1,4 +1,36 @@
 ﻿(() => {
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const canAnimate = () => !reducedMotion.matches && typeof Element.prototype.animate === 'function';
+
+	// Bildet man trykker på får samme navn som hovedbildet på produktsiden, så nettleseren lar det gli over.
+	const photoTransitionName = 'product-photo';
+	let transitionImage = null;
+	document.addEventListener('click', event => {
+		const link = event.target.closest('.product-card a, .hero-visual a, .hero-scene');
+		if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		const image = link.closest('.product-card, .hero-visual, .hero-scene')?.querySelector('img');
+		if (!image) return;
+		const mainImage = document.querySelector('[data-gallery-main]');
+		if (mainImage) mainImage.style.viewTransitionName = 'none';
+		if (transitionImage) transitionImage.style.viewTransitionName = '';
+		image.style.viewTransitionName = photoTransitionName;
+		transitionImage = image;
+	});
+	window.addEventListener('pageshow', event => {
+		if (!event.persisted) return;
+		if (transitionImage) transitionImage.style.viewTransitionName = '';
+		document.querySelector('[data-gallery-main]')?.style.removeProperty('view-transition-name');
+		transitionImage = null;
+	});
+
+	// På forsiden er menyen gjennomsiktig over toppbildet til man ruller.
+	const topbar = document.querySelector('.topbar');
+	if (topbar && document.querySelector('.store-hero')) {
+		const syncTopbar = () => topbar.classList.toggle('is-over-hero', window.scrollY < 60);
+		syncTopbar();
+		window.addEventListener('scroll', syncTopbar, { passive: true });
+	}
+
 	const useImageFallback = image => {
 		if (!(image instanceof HTMLImageElement) || !image.dataset.fallbackSrc || image.dataset.imageFallbackApplied === 'true') return;
 		image.dataset.imageFallbackApplied = 'true';
@@ -67,6 +99,18 @@
 		selectGalleryImage(thumbnails[nextIndex]);
 	});
 
+	// Søk i menyen setter markøren rett i feltet.
+	const focusSearch = () => {
+		if (window.location.hash === '#product-search') document.querySelector('#product-search')?.focus();
+	};
+	document.querySelector('.mobile-search-link')?.addEventListener('click', event => {
+		const input = document.querySelector('#product-search');
+		if (!input) return;
+		event.preventDefault();
+		input.focus();
+	});
+	focusSearch();
+
 	const detailBuyForm = document.querySelector('#detail-buy-form');
 	const stickyAction = document.querySelector('[data-sticky-action]');
 	const siteFooter = document.querySelector('.site-footer');
@@ -110,9 +154,9 @@
 	const catalogCount = document.querySelector('.catalog-count');
 	const productGrid = document.querySelector('#collection');
 	const sortSelect = document.querySelector('#product-sort');
-	const filterTitles = { all: 'Utvalgte produkter', new: 'Nyheter', sale: 'Tilbud' };
+	const filterTitles = { all: 'Alle produkter', new: 'Nyheter', sale: 'Tilbud' };
 	const tabs = [...document.querySelectorAll('.category-tab')];
-	const categoryLinks = [...document.querySelectorAll('[data-category-link]')];
+	const filterTabs = [...document.querySelectorAll('.filter-tab')];
 	const productFilterLinks = [...document.querySelectorAll('[data-product-filter]')];
 	const search = document.querySelector('#product-search');
 	const searchWrapper = document.querySelector('#catalog-search');
@@ -168,11 +212,14 @@
 		if (url.href !== window.location.href) window.history[method]({}, '', url);
 	};
 
-	const syncCategoryButtons = () => tabs.forEach(tab => {
-		const selected = tab.dataset.category === selectedCategory;
-		tab.classList.toggle('active', selected);
-		tab.setAttribute('aria-pressed', String(selected));
-	});
+	const setPressed = (button, selected) => {
+		button.classList.toggle('active', selected);
+		button.setAttribute('aria-pressed', String(selected));
+	};
+	const syncCategoryButtons = () => {
+		tabs.forEach(tab => setPressed(tab, selectedFilter === 'all' && tab.dataset.category === selectedCategory));
+		filterTabs.forEach(tab => setPressed(tab, tab.dataset.productFilter === selectedFilter));
+	};
 
 	const restoreUrlState = () => {
 		const state = readUrlState();
@@ -239,7 +286,7 @@
 			const title = document.createElement('strong');
 			title.textContent = card.querySelector('h3')?.textContent.trim() || '';
 			const detail = document.createElement('span');
-			detail.textContent = `${card.dataset.category} · ${card.querySelector('.price-stack strong')?.textContent || ''}`;
+			detail.textContent = `${card.dataset.category} · ${card.querySelector('.price-stack strong')?.textContent.replace('Nåpris', '').trim() || ''}`;
 			option.setAttribute('aria-label', `${title.textContent}, ${detail.textContent}`);
 			option.append(title, detail);
 			option.addEventListener('pointermove', () => setActiveSuggestion(index));
@@ -274,7 +321,26 @@
 		if (!searchWrapper.contains(event.relatedTarget)) closeSuggestions();
 	});
 
+	// Kortene glir til sin nye plass når utvalget endres. Selve endringen skjer med en gang.
+	const measureCards = () => new Map(cards.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()]));
+	const animateCards = before => {
+		cards.forEach(card => card.getAnimations().forEach(animation => animation.cancel()));
+		cards.filter(card => !card.hidden).forEach(card => {
+			const to = card.getBoundingClientRect();
+			if (to.top > window.innerHeight || to.bottom < 0) return;
+			const from = before.get(card);
+			if (!from || Math.abs(from.width - to.width) > 1) {
+				card.animate([{ opacity: 0, transform: 'scale(0.94)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+			} else if (from.left !== to.left || from.top !== to.top) {
+				card.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+			}
+		});
+	};
+	let catalogReady = false;
+
 	const updateProducts = () => {
+		const before = catalogReady && canAnimate() ? measureCards() : null;
+		catalogReady = true;
 		const term = (search?.value || '').trim().toLowerCase();
 		const sortOrder = sortSelect?.value || 'default';
 		const matchingCards = getMatchingCards();
@@ -295,8 +361,11 @@
 		}
 
 		if (emptyState) emptyState.hidden = visible !== 0;
-		if (catalogTitle) catalogTitle.textContent = filterTitles[selectedFilter] || filterTitles.all;
-		if (catalogCount) catalogCount.textContent = `${visible} varer`;
+		// Den store første varen vises bare når hele utvalget ligger i anbefalt rekkefølge.
+		productGrid?.classList.toggle('is-curated', visible === cards.length && sortOrder === 'default');
+		if (catalogTitle) catalogTitle.textContent = selectedCategory !== 'all' ? selectedCategory : filterTitles[selectedFilter] || filterTitles.all;
+		if (catalogCount) catalogCount.textContent = `${visible} ${visible === 1 ? 'vare' : 'varer'}`;
+		if (before) animateCards(before);
 	};
 
 	tabs.forEach(tab => tab.addEventListener('click', () => {
@@ -304,8 +373,17 @@
 		selectedCategory = tab.dataset.category || 'all';
 		syncCategoryButtons();
 		updateProducts();
-		showSuggestions();
+		closeSuggestions();
 		updateUrl();
+	}));
+
+	document.querySelectorAll('[data-category-link]').forEach(link => link.addEventListener('click', event => {
+		const tab = tabs.find(item => item.dataset.category === link.dataset.categoryLink);
+		if (!tab || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		event.preventDefault();
+		if (search) search.value = '';
+		tab.click();
+		catalogHeader?.scrollIntoView({ behavior: canAnimate() ? 'smooth' : 'auto' });
 	}));
 
 	search?.addEventListener('input', updateProducts);
@@ -361,24 +439,18 @@
 	});
 	sortSelect?.addEventListener('change', updateProducts);
 
-	categoryLinks.forEach(link => link.addEventListener('click', () => {
-		selectedFilter = 'all';
-		const tab = tabs.find(item => item.dataset.category === link.dataset.categoryLink);
-		tab?.click();
-	}));
-
 	const applyProductFilter = filter => {
 		selectedFilter = filter || 'all';
 		selectedCategory = 'all';
 		syncCategoryButtons();
 		updateProducts();
-		showSuggestions();
+		closeSuggestions();
 		updateUrl();
 	};
 
 	productFilterLinks.forEach(link => link.addEventListener('click', event => {
 		event.preventDefault();
-		catalogHeader?.scrollIntoView({ behavior: 'smooth' });
+		if (!link.classList.contains('filter-tab')) catalogHeader?.scrollIntoView({ behavior: 'smooth' });
 		applyProductFilter(link.dataset.productFilter);
 	}));
 
