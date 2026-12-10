@@ -68,6 +68,7 @@
 
 .catalog-header { align-items: end; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
 .catalog-title { align-items: baseline; display: flex; gap: 0.75rem; }
+.catalog-title h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.04em; line-height: 1.1; }
 .catalog-count { color: var(--muted); }
 .catalog-tools { align-items: center; display: flex; gap: 0.75rem; }
 .catalog-sort-label { color: var(--muted); margin-left: 0.75rem; }
