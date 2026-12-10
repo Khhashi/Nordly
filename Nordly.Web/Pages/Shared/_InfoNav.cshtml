@@ -1,0 +1,17 @@
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    (string Page, string Label)[] links =
+    [
+        ("/Info/Delivery", "Levering & retur"),
+        ("/Info/Faq", "Vanlige spørsmål"),
+        ("/Info/Support", "Kundeservice"),
+        ("/Privacy", "Personvern"),
+        ("/Info/Terms", "Vilkår")
+    ];
+}
+<nav class="info-nav" aria-label="Hjelp og informasjon">
+    @foreach (var link in links)
+    {
+        <a asp-page="@link.Page" aria-current="@(link.Page == currentPage ? "page" : null)">@link.Label</a>
+    }
+</nav>

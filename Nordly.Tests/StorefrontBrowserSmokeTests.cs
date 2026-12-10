@@ -134,6 +134,21 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Shipping_Calculator_Follows_The_Free_Shipping_Limit()
+    {
+        await Page.GotoAsync($"{_baseUrl}/Info/Delivery");
+        var slider = Page.Locator("#shipping-amount");
+        var result = Page.Locator(".shipping-result");
+
+        await slider.FillAsync("750");
+        await Expect(result).ToContainTextAsync("79 kr");
+        await Expect(result).ToContainTextAsync("50 kr til gratis levering");
+
+        await slider.FillAsync("800");
+        await Expect(result).ToContainTextAsync("Gratis");
+    }
+
+    [Test]
     public async Task Adding_Product_Updates_Cart_And_Persists_Across_Pages()
     {
         await Page.GotoAsync(_baseUrl);

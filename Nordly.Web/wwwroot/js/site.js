@@ -23,6 +23,25 @@
 		transitionImage = null;
 	});
 
+	// Fraktkalkulatoren på siden om levering. Grensen og prisen kommer fra serveren.
+	const shipping = document.querySelector('[data-shipping-calculator]');
+	if (shipping) {
+		const slider = shipping.querySelector('input');
+		const kroner = amount => `${String(amount).replace(/\B(?=(\d{3})+$)/g, '\u00a0')} kr`;
+		const updateShipping = () => {
+			const amount = Number(slider.value);
+			const left = Number(shipping.dataset.threshold) - amount;
+			slider.style.setProperty('--fill', `${(amount - slider.min) / (slider.max - slider.min) * 100}%`);
+			slider.setAttribute('aria-valuetext', kroner(amount));
+			shipping.querySelector('[data-shipping-amount]').textContent = kroner(amount);
+			shipping.querySelector('[data-shipping-cost]').textContent = left > 0 ? kroner(shipping.dataset.cost) : 'Gratis';
+			shipping.querySelector('[data-shipping-left]').textContent = left > 0 ? `${kroner(left)} til gratis levering` : 'Du har nådd grensen';
+		};
+		slider.addEventListener('input', updateShipping);
+		updateShipping();
+		shipping.querySelector('[data-shipping-tool]').hidden = false;
+	}
+
 	// Viser hvor varen havner: bildet flyr til kurvlinjen.
 	const flyToCart = image => {
 		if (!canAnimate()) return;

@@ -1,16 +1,13 @@
-/* Informasjonssider, konto og kvittering */
+/* Alle sidene utenom butikken: grønt toppfelt med bilde, og eget innhold under */
 
+/* Gammel stil, til alle sidene er flyttet over */
 .info-page, .success-shell { margin: 0 auto; max-width: var(--shell); min-height: 60vh; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) var(--section); }
 .info-page > *, .success-shell > * { max-width: 42rem; }
 .info-page > .primary-btn, .success-shell > .primary-btn { margin-top: 2rem; }
-.info-lead { color: var(--muted); font-size: 1.25rem; line-height: 1.5; margin: 1.25rem 0 1.5rem; }
-.info-lead a, .info-content a, .faq-item a { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; }
 .info-page h1 + .info-content { margin-top: 1.75rem; }
 .info-content h2 { font-size: 1.35rem; margin: 2rem 0 0.4rem; }
-.info-content p + p { margin-top: 1rem; }
 .info-page > p + form { margin-top: 1.5rem; }
 .info-page > h1 + p:not(.info-lead) { margin-top: 1.25rem; }
-
 .account-auth-form { display: grid; gap: 0.5rem; margin-top: 1.75rem; max-width: 26rem; }
 .account-auth-form label { font-weight: 600; }
 .account-auth-form input:not([type="hidden"]) { border: 1px solid var(--field-line); border-radius: var(--radius); min-height: 3.25rem; padding: 0 1rem; width: 100%; }
@@ -22,7 +19,6 @@
 .account-order-date { color: var(--muted); }
 .account-order ul { margin: 1rem 0; padding-left: 1.1rem; }
 .account-order-total { font-weight: 700; }
-
 .faq-group { margin-top: 2.5rem; }
 .faq-group h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
 .faq-item { border-top: 1px solid var(--line); }
@@ -33,15 +29,62 @@
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { color: var(--muted); padding: 0 2.5rem 1.25rem 0; }
 .faq-contact-link { display: inline-block; margin-top: 2rem; }
-
 .support-card { background: var(--mist-light); border-radius: var(--radius-photo); display: grid; gap: 0.35rem; justify-items: start; margin-top: 2rem; padding: 1.5rem; }
 .support-card strong { font-size: clamp(1.25rem, 4vw, 1.75rem); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .support-card span { color: var(--muted); }
 .support-card .text-link { margin-top: 0.75rem; }
-
 .error-reference { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .error-page-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; }
-
 .success-mark { background: var(--green); border-radius: 50%; color: var(--ink); display: grid; font-size: 1.75rem; height: 4rem; margin-bottom: 1.5rem; place-items: center; width: 4rem; }
 .success-shell p { color: var(--muted); font-size: 1.25rem; margin: 1.25rem 0; }
 .confirmation-code { background: var(--mist-light); border-radius: var(--radius); display: table; font-weight: 600; padding: 0.6rem 0.9rem; }
+
+.info-lead { font-size: 1.25rem; line-height: 1.5; margin-top: 1.25rem; }
+.info-content a, .faq-item a { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; }
+.info-content p + p { margin-top: 1rem; }
+
+.info-hero { background: var(--green); border-radius: 28px; display: grid; grid-template-columns: 1.35fr 1fr; margin: 0 0.75rem; min-height: clamp(20rem, 34vw, 29rem); overflow: hidden; }
+.info-hero-copy { align-self: end; padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem); }
+.info-hero h1 { font-size: clamp(2.5rem, 5.6vw, 5rem); letter-spacing: -0.055em; line-height: 1; }
+.info-hero .info-lead { max-width: 31rem; }
+.info-hero img { height: 100%; object-fit: cover; width: 100%; }
+@media (min-width: 801px) { .info-hero { position: relative; } .info-hero img { inset: 0 0 0 auto; position: absolute; width: 42%; } }
+
+.info-nav { display: flex; gap: 0.5rem; margin: 0 auto; max-width: var(--shell); padding: 1.25rem var(--gutter); }
+.info-nav a { border-radius: 2rem; color: var(--ink); flex: none; font-weight: 500; padding: 0.65rem 1.15rem; text-decoration: none; }
+.info-nav a:hover { background: var(--mist-light); }
+.info-nav a[aria-current] { background: var(--green); }
+.info-nav a:focus-visible { outline-offset: -2px; }
+
+.info-body { display: grid; gap: var(--section); grid-template-columns: minmax(0, 1fr); margin: 0 auto; max-width: var(--shell); padding: clamp(2rem, 5vw, 4rem) var(--gutter) var(--section); }
+.info-note { color: var(--muted); margin-top: 2rem; }
+
+.shipping-calculator { align-items: center; background: var(--mist-light); border-radius: 28px; display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); grid-template-columns: 1fr 1.3fr; padding: clamp(1.75rem, 5vw, 4rem); }
+.shipping-calculator p { color: var(--muted); font-size: 1.1rem; margin-top: 1rem; }
+.shipping-tool input { --fill: 0%; appearance: none; background: linear-gradient(to right, var(--green-bright) var(--fill), var(--mist) var(--fill)); border-radius: 1rem; cursor: grab; height: 0.75rem; margin: 1.5rem 0; width: 100%; }
+.shipping-tool input:active { cursor: grabbing; }
+.shipping-tool input::-webkit-slider-thumb { appearance: none; background: var(--white); border: 3px solid var(--green-bright); border-radius: 50%; height: 2.25rem; width: 2.25rem; }
+.shipping-tool input::-moz-range-thumb { background: var(--white); border: 3px solid var(--green-bright); border-radius: 50%; box-sizing: border-box; height: 2.25rem; width: 2.25rem; }
+.shipping-result { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.shipping-result strong { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1.1; }
+.shipping-result span { color: var(--muted); }
+
+.journey { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.journey li { padding: 2.25rem 1.5rem 0 0; position: relative; }
+.journey li::before { background: var(--green-strong); content: ""; height: 3px; left: 0; position: absolute; right: 0; top: 0.6rem; }
+.journey li:last-child::before { right: auto; width: 0; }
+.journey li::after { background: var(--green-bright); border: 4px solid var(--white); border-radius: 50%; content: ""; height: 1.5rem; left: -4px; position: absolute; top: 0; width: 1.5rem; }
+.journey strong { display: block; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.03em; }
+.journey span { color: var(--muted); display: block; margin-top: 0.35rem; max-width: 15rem; }
+
+@media (max-width: 800px) {
+  .info-hero, .shipping-calculator { grid-template-columns: minmax(0, 1fr); }
+  .info-hero img { height: 13rem; }
+  .info-nav { flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem; }
+  .info-nav a { background: var(--mist-light); }
+  .journey { grid-template-columns: 1fr; }
+  .journey li { padding: 0 0 2rem 2.25rem; }
+  .journey li::before { bottom: -0.5rem; height: auto; left: 0.4rem; right: auto; top: 0.5rem; width: 3px; }
+  .journey li:last-child::before { display: none; }
+  .journey li::after { left: 0; top: 0.2rem; }
+}

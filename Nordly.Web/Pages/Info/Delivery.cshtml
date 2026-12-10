@@ -1,18 +1,40 @@
 @page
+@using Nordly.Domain.Services
 @{
     ViewData["Title"] = "Levering og retur";
     ViewData["PageMetadata"] = PageMetadataBuilder.Create(Configuration["PublicBaseUrl"], "Levering og retur – NORDLY demo", "Eksempler på frakt og retur i NORDLY-demoen. Ingen varer selges, sendes eller returneres.", "/Info/Delivery");
 }
 
-<div class="info-page">
-    <h1>Levering & retur</h1>
-    <p class="info-lead" role="note">Dette er en demo. Ingen varer selges, sendes eller returneres. Tidene og beløpene under er kun eksempler.</p>
-    <div class="info-content">
-        <h2>Eksempel på levering</h2>
-        <p>Demoen viser levering innen én virkedag og normal leveringstid på 2–4 virkedager. Vi sender ikke varer.</p>
-        <h2>Eksempel på frakt</h2>
-        <p>Handlekurven viser fri frakt fra 800 kr og standard frakt på 79 kr. Beløpene er bare eksempler.</p>
-        <h2>Retur</h2>
-        <p>14 dagers retur er kun et eksempel på en butikkpolicy. Varer fra demoen kan ikke returneres.</p>
+<header class="info-hero">
+    <div class="info-hero-copy">
+        <h1>Levering &amp; retur</h1>
+        <p class="info-lead" role="note">Dette er en demo. Ingen varer selges, sendes eller returneres. Tidene og beløpene under er kun eksempler.</p>
     </div>
+    <img src="~/images/products/storage-box.jpg" alt="" width="900" height="1100" />
+</header>
+<partial name="_InfoNav" />
+
+<div class="info-body">
+    <section class="shipping-calculator" data-shipping-calculator data-threshold="@ShippingPolicy.FreeShippingThreshold.ToString("0")" data-cost="@ShippingPolicy.StandardShippingCost.ToString("0")" aria-labelledby="shipping-title">
+        <div>
+            <h2 id="shipping-title">Hva koster frakten?</h2>
+            <p>@ShippingPolicy.StandardShippingCost.ToString("N0") kr, og gratis når du handler for @ShippingPolicy.FreeShippingThreshold.ToString("N0") kr eller mer.</p>
+        </div>
+        <div class="shipping-tool" data-shipping-tool hidden>
+            <label for="shipping-amount">Du handler for <strong data-shipping-amount></strong></label>
+            <input id="shipping-amount" type="range" min="50" max="1200" step="50" value="450" />
+            <output class="shipping-result" for="shipping-amount"><strong data-shipping-cost></strong><span data-shipping-left></span></output>
+        </div>
+    </section>
+
+    <section aria-labelledby="journey-title">
+        <h2 id="journey-title">Fra kurven til døra</h2>
+        <ol class="journey">
+            <li><strong>I dag</strong><span>Du bestiller og får bekreftelse på e-post.</span></li>
+            <li><strong>Innen 1 virkedag</strong><span>Pakken blir gjort klar og sendt.</span></li>
+            <li><strong>2–4 virkedager</strong><span>Pakken kommer fram til deg.</span></li>
+            <li><strong>14 dager</strong><span>Så lenge kan du ombestemme deg og returnere.</span></li>
+        </ol>
+        <p class="info-note">Slik ville det vært i en ekte butikk. Varer fra demoen sendes ikke og kan ikke returneres.</p>
+    </section>
 </div>
