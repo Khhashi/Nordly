@@ -1,20 +1,21 @@
-﻿@page
+@page
 @model ErrorModel
 @{
     ViewData["Title"] = "Noe gikk galt";
 }
 
-<div class="info-page error-page">
-    <h1>Noe gikk galt</h1>
-    <p class="info-lead">Vi klarte ikke å fullføre forespørselen akkurat nå. Prøv igjen om litt, eller ta kontakt med oss hvis problemet fortsetter.</p>
-
-    @if (Model.ShowRequestId)
-    {
-        <p class="error-reference">Referanse: <code>@Model.RequestId</code></p>
-    }
-
-    <div class="error-page-actions">
-        <a class="primary-btn" asp-page="/Index">Tilbake til butikken</a>
-        <a class="text-link" asp-page="/Info/Support">Kontakt kundeservice</a>
+<section class="info-hero is-tall">
+    <div class="info-hero-copy">
+        <h1>Noe gikk galt</h1>
+        <p class="info-lead">Vi klarte ikke å fullføre forespørselen akkurat nå. Prøv igjen om litt, eller ta kontakt med oss hvis problemet fortsetter.</p>
+        <div class="info-hero-actions">
+            <a class="primary-btn" asp-page="/Index">Tilbake til butikken</a>
+            <a class="text-link" asp-page="/Info/Support">Kontakt kundeservice</a>
+        </div>
+        @if (Model.ShowRequestId)
+        {
+            <p class="error-reference">Referanse: <code>@Model.RequestId</code></p>
+        }
     </div>
-</div>
+    <img src="~/images/demo/kitchen-bowl.jpg" alt="" width="900" height="1100" />
+</section>
