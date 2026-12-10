@@ -47,9 +47,11 @@ public sealed class Cart
         if (quantity <= 0)
             return;
 
+        // Begrenses før summen regnes ut, så et ekstremt stort antall ikke gir et negativt resultat.
+        quantity = Math.Min(quantity, MaxQuantityPerProduct);
         var item = _items.FirstOrDefault(cartItem => cartItem.ProductId == productId);
         if (item == null)
-            _items.Add(new CartItem(productId, Math.Min(quantity, MaxQuantityPerProduct)));
+            _items.Add(new CartItem(productId, quantity));
         else
             item.Quantity = Math.Min(item.Quantity + quantity, MaxQuantityPerProduct);
     }

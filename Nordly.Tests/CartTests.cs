@@ -56,6 +56,17 @@ public class CartTests
     }
 
     [Test]
+    public void Adding_A_Huge_Quantity_To_An_Existing_Item_Stops_At_The_Limit()
+    {
+        var cart = Cart.Empty();
+        cart.Add(ProductId);
+
+        cart.Add(ProductId, int.MaxValue);
+
+        Assert.That(cart.QuantityOf(ProductId), Is.EqualTo(Cart.MaxQuantityPerProduct));
+    }
+
+    [Test]
     public void Corrupt_Session_Data_Gives_Empty_Cart()
     {
         var session = new FakeSession();
