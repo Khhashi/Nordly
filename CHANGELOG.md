@@ -4,6 +4,12 @@ Viktige endringer i Nordly samles her. Formatet bygger på [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
+### Endret
+- Nordly kjører på .NET 10, som får sikkerhetsoppdateringer til november 2028
+- EF Core, ASP.NET Core-pakkene og Npgsql er løftet til versjon 10
+
 ## [1.1.0] - 2026-12-10
 
 ### Lagt til
@@ -51,6 +57,7 @@ Første versjon med eget versjonsnummer.
 ### Drift
 - GitHub Actions kjører alle testene og bygger Docker-imaget på hver pull request
 
-[Unreleased]: https://github.com/Khhashi/Nordly/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Khhashi/Nordly/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Khhashi/Nordly/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Khhashi/Nordly/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Khhashi/Nordly/releases/tag/v1.0.0

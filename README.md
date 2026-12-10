@@ -5,13 +5,13 @@
 [![Release](https://img.shields.io/github/v/release/Khhashi/Nordly)](https://github.com/Khhashi/Nordly/releases)
 [![CI](https://github.com/Khhashi/Nordly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Khhashi/Nordly/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Khhashi/Nordly/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Khhashi/Nordly/actions/workflows/codeql.yml)
-![.NET 8](https://img.shields.io/badge/.NET_8-512BD4?logo=dotnet&logoColor=white)
+![.NET 10](https://img.shields.io/badge/.NET_10-512BD4?logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-Nettbutikk der du finner varer, legger dem i handlekurven og betaler med Stripe i testmodus. Bygget med .NET 8, Razor Pages og PostgreSQL. Jeg laget den for å lære lagdelt arkitektur og sikre at én betaling gir nøyaktig én ordre.
+Nettbutikk der du finner varer, legger dem i handlekurven og betaler med Stripe i testmodus. Bygget med .NET 10, Razor Pages og PostgreSQL. Jeg laget den for å lære lagdelt arkitektur og sikre at én betaling gir nøyaktig én ordre.
 
 **[Live demo ↗](https://ordermanager-8ym2.onrender.com)** | **[Arkitektur](docs/ARCHITECTURE.md)** | **[Tester](docs/TESTING.md)** | **[Utrulling](docs/DEPLOYMENT.md)** | **[Bidrag](CONTRIBUTING.md)**
 
@@ -63,11 +63,11 @@ Demoen kan bruke litt tid på å starte på kvelder og i helger.
 
 ## Teknologi
 
-C#, .NET 8, Razor Pages · PostgreSQL, Entity Framework Core · Stripe Checkout · ASP.NET Core Identity · Brevo · NUnit, Playwright · GitHub Actions, CodeQL, Dependabot · Docker, Render, Neon
+C#, .NET 10, Razor Pages · PostgreSQL, Entity Framework Core · Stripe Checkout · ASP.NET Core Identity · Brevo · NUnit, Playwright · GitHub Actions, CodeQL, Dependabot · Docker, Render, Neon
 
 ## Kjør lokalt
 
-Krever .NET 8 SDK og Docker.
+Krever .NET 10 SDK og Docker.
 
 ### Start butikken
 
@@ -81,7 +81,7 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Po
 Opprett tabellene:
 
 ```bash
-dotnet tool install --global dotnet-ef --version 8.0.32
+dotnet tool install --global dotnet-ef --version 10.0.16
 ConnectionStrings__DefaultConnection="Host=localhost;Port=5432;Database=nordly;Username=postgres;Password=postgres" dotnet ef database update --project Nordly.Infrastructure --startup-project Nordly.Web
 ```
 

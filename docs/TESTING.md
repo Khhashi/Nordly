@@ -6,7 +6,7 @@ Denne guiden beskriver hvordan du kjører enhets-, PostgreSQL- og nettleserteste
 
 ## Forutsetninger
 
-- .NET 8 SDK
+- .NET 10 SDK
 - PostgreSQL for integrasjons- og nettlesertestene
 - PowerShell 7 (`pwsh`) for å installere Chromium til Playwright
 
@@ -23,7 +23,7 @@ Bygg testprosjektet og installer Chromium:
 
 ```bash
 dotnet build Nordly.sln
-pwsh Nordly.Tests/bin/Debug/net8.0/playwright.ps1 install chromium
+pwsh Nordly.Tests/bin/Debug/net10.0/playwright.ps1 install chromium
 ```
 
 Kjør testene med testdatabasen:
