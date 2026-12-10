@@ -13,31 +13,33 @@
     }
     <title>@metadata.Title</title>
     @PageMetadataBuilder.RenderTags(metadata)
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Fraunces:ital,wght@0,400;1,400&display=swap" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="preload" href="~/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/product.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/content.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="announcement-bar" role="note">DEMO · Ingen ekte salg eller levering. Varer og priser er eksempler. Ikke oppgi reelle person- eller kortopplysninger.</div>
+    <div class="announcement-bar" role="note">Dette er en demo. Ingen ekte salg eller levering. Varer og priser er eksempler. Ikke oppgi reelle person- eller kortopplysninger.</div>
     @{
         var cartCount = Nordly.Web.Cart.Load(Context.Session).Count;
     }
     <header class="topbar">
-        <a class="brand" asp-page="/Index">NORDLY <span>STUDIO</span></a>
+        <a class="brand" asp-page="/Index">Nordly</a>
         <nav class="nav-links" aria-label="Hovedmeny" id="main-navigation">
             <a class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")" asp-page="/Index">Butikk</a>
-            <a class="nav-optional" href="/#collection" data-product-filter="all">Kolleksjon</a>
-            <a class="nav-optional" href="/#new-arrivals" data-product-filter="new">Nyheter</a>
-            <a class="nav-optional" href="/#offers" data-product-filter="sale">Tilbud</a>
+            <a href="/#new-arrivals" data-product-filter="new">Nyheter</a>
+            <a href="/#offers" data-product-filter="sale">Tilbud</a>
             <a class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Cart" ? "active" : "")" asp-page="/Cart">Handlekurv <span class="nav-badge">@cartCount</span></a>
             <a class="@(ViewContext.RouteData.Values["page"]?.ToString()?.StartsWith("/Account", StringComparison.Ordinal) == true ? "active" : "")" asp-page="@(User.Identity?.IsAuthenticated == true ? "/Account/Index" : "/Account/Login")">@(User.Identity?.IsAuthenticated == true ? "Konto" : "Logg inn")</a>
         </nav>
         <div class="mobile-nav-actions">
-            <a class="mobile-search-link" href="/#product-search" aria-label="Søk i produktene"><span aria-hidden="true">⌕</span><span>Søk</span></a>
+            <a class="mobile-search-link" href="/#product-search" aria-label="Søk i produktene">Søk</a>
             <a class="mobile-account-link" asp-page="@(User.Identity?.IsAuthenticated == true ? "/Account/Index" : "/Account/Login")">@(User.Identity?.IsAuthenticated == true ? "Konto" : "Logg inn")</a>
             <a class="mobile-cart-link" asp-page="/Cart" aria-label="Gå til handlekurven, @cartCount varer i kurven">
-            <span class="mobile-cart-icon" aria-hidden="true">Kurv</span>
+            <span aria-hidden="true">Kurv</span>
             <span class="nav-badge">@cartCount</span>
             </a>
         </div>
@@ -48,10 +50,12 @@
     </main>
 
     <footer class="site-footer">
-        <div class="footer-brand"><strong>NORDLY</strong><span>Ting for hverdagen.</span></div>
+        <div class="footer-brand"><span>Ting for hverdagen.</span></div>
         <div class="footer-links"><a asp-page="/Info/Delivery">Levering & retur</a><a asp-page="/Info/Faq">Vanlige spørsmål</a><a asp-page="/Info/Support">Kundeservice</a><a asp-page="/Privacy">Personvern</a><a asp-page="/Info/Terms">Vilkår</a></div>
         <div class="footer-payment"><span>Kun testkjøp</span><strong>Stripe testmodus</strong></div>
+        <div class="footer-wordmark" aria-hidden="true">Nordly</div>
     </footer>
+
 
     <script src="~/js/site.js" asp-append-version="true"></script>
 

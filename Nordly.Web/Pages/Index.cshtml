@@ -3,72 +3,67 @@
 @{
 	ViewData["Title"] = "Butikk";
 	var hero = Model.Products[0];
-	string TileImage(string category) => Model.Products.First(product => product.Category == category).ImageUrl;
+	// Toppbildet er en frilagt utgave av produktbildet. Byttes varen, må bildet byttes også.
+	var scene = Model.Products.FirstOrDefault(product => product.Name == "Flettet skulderveske") ?? hero;
+	// Bildet som viser hver kategori best. Mangler varen, brukes den første i kategorien.
+	string[] categoryFaces = ["Sora serveringsskål (demo)", "Kompakt handlenett", "Kiyo røkelsesholder", "Noma skrivebordsbrett", "Forma ullteppe"];
+	var categories = Model.Products
+		.GroupBy(product => product.Category)
+		.Select(group => (Name: group.Key, Count: group.Count(), Face: group.FirstOrDefault(product => categoryFaces.Contains(product.Name)) ?? group.First()))
+		.ToArray();
 	ViewData["PageMetadata"] = PageMetadataBuilder.CreateStorefront(
 		Configuration["PublicBaseUrl"], Model.Products,
 		ViewContext.HttpContext.Request.Query["category"].ToString(),
 		ViewContext.HttpContext.Request.Query["filter"].ToString());
 }
 
-<div class="store-shell">
-	<section class="store-hero">
-		<div>
-			<span class="eyebrow">Norsk design til hverdagen</span>
-			<h1>Færre ting.<br /><em>Mer kvalitet.</em></h1>
+<section class="store-hero">
+	<a class="hero-scene" asp-page="/Products/Details" asp-route-id="@scene.Id">
+		<img src="/images/hero/woven-shoulder-bag.webp" alt="@scene.Name" width="900" height="1100" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" fetchpriority="high" />
+		<span class="hero-tag"><strong>@scene.Name</strong> @scene.Price.ToString("N0") kr</span>
+	</a>
+	<div class="hero-inner">
+		<div class="hero-copy">
+			<h1><span>Færre ting.</span> <span>Mer kvalitet.</span></h1>
 			<p>Praktiske, vakre produkter som gjør det enklere å bo, jobbe og leve godt.</p>
 			<div class="hero-actions">
-				<a class="hero-primary" href="#collection" data-product-filter="all">Se kolleksjonen <span aria-hidden="true">→</span></a>
-				<a class="hero-secondary" href="#new-arrivals" data-product-filter="new">Nyheter</a>
+				<a class="hero-primary" href="#collection" data-product-filter="all">Se alle produkter</a>
+				<a class="hero-secondary" href="#new-arrivals" data-product-filter="new">Se nyheter</a>
 			</div>
 		</div>
 		<figure class="hero-visual">
-			<img src="@hero.ImageUrl" alt="@hero.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" fetchpriority="high" />
-			<a class="hero-product" asp-page="/Products/Details" asp-route-id="@hero.Id">
-				<span>Ukens favoritt</span>
-				<strong>@hero.Name · @hero.Price.ToString("N0") kr <span aria-hidden="true">→</span></strong>
+			<a asp-page="/Products/Details" asp-route-id="@hero.Id">
+				<img src="@hero.ImageUrl" alt="@hero.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" />
+				<span><strong>@hero.Name</strong> @hero.Price.ToString("N0") kr</span>
 			</a>
 		</figure>
-	</section>
+	</div>
+</section>
 
-	<section id="offers" class="category-showcase" aria-label="Handle etter kategori">
-		<div class="section-intro">
-			<h2>Handle etter kategori</h2>
-		</div>
-		<div class="category-tiles">
-			<a class="category-tile" href="#collection" data-category-link="Kjøkken">
-				<img src="@TileImage("Kjøkken")" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" />
-				<span class="tile-label">Kjøkken</span>
-				<strong>For rolige morgener</strong>
-				<span class="tile-arrow" aria-hidden="true">↗</span>
-			</a>
-			<a class="category-tile" href="#collection" data-category-link="Kontor">
-				<img src="@TileImage("Kontor")" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" />
-				<span class="tile-label">Arbeidsplass</span>
-				<strong>Mer ro, mer fokus</strong>
-				<span class="tile-arrow" aria-hidden="true">↗</span>
-			</a>
-			<a class="category-tile" href="#collection" data-category-link="Hjem">
-				<img src="/images/products/linen-cushion.jpg" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" />
-				<span class="tile-label">Hjem</span>
-				<strong>Et lunere hjem</strong>
-				<span class="tile-arrow" aria-hidden="true">↗</span>
-			</a>
-		</div>
-	</section>
+<nav class="category-panels" aria-label="Kategorier">
+	@foreach (var category in categories)
+	{
+		<a href="/?category=@Uri.EscapeDataString(category.Name)" data-category-link="@category.Name">
+			<img src="@category.Face.ImageUrl" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" />
+			<span><strong>@category.Name</strong> @category.Count @(category.Count == 1 ? "vare" : "varer")</span>
+		</a>
+	}
+</nav>
 
+<div class="store-shell" id="offers">
 	@if (TempData["Success"] is string success)
 	{
-		<div class="alert alert-success action-toast" role="status"><span class="feedback-icon" aria-hidden="true">✓</span><span>@success</span><button class="toast-close" type="button" aria-label="Lukk melding">×</button></div>
+		<div class="alert alert-success action-toast" role="status"><span>@success</span><button class="toast-close" type="button" aria-label="Lukk melding">×</button></div>
 	}
 
 	<div id="new-arrivals" class="catalog-header">
-		<div>
-			<span class="section-kicker">Utvalgt for deg</span>
-			<h2>Utvalgte produkter</h2>
+		<div class="catalog-title">
+			<h2>Alle produkter</h2>
+			<span class="catalog-count" role="status">@Model.Products.Count varer</span>
 		</div>
 		<div class="catalog-tools">
 			<div class="search-field-wrap" id="catalog-search">
-				<label class="search-field"><span aria-hidden="true">⌕</span><input id="product-search" type="search" role="combobox" aria-haspopup="listbox" placeholder="Søk i sortimentet" aria-label="Søk i produkter" autocomplete="off" aria-autocomplete="list" aria-controls="product-suggestions" aria-expanded="false" /></label>
+				<label class="search-field"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg><input id="product-search" type="search" role="combobox" aria-haspopup="listbox" placeholder="Søk i sortimentet" aria-label="Søk i produkter" autocomplete="off" aria-autocomplete="list" aria-controls="product-suggestions" aria-expanded="false" /></label>
 				<div id="product-suggestion-panel" class="product-suggestion-panel" hidden>
 					<ul id="product-suggestions" class="product-suggestions" role="listbox" aria-label="Produktforslag"></ul>
 					<button id="product-suggestion-all" class="product-suggestion-all" type="button" hidden></button>
@@ -80,14 +75,13 @@
 				<option value="price-ascending">Pris: lav til høy</option>
 				<option value="price-descending">Pris: høy til lav</option>
 			</select>
-			<span class="catalog-count">@Model.Products.Count varer</span>
 		</div>
 	</div>
 	<div class="category-tabs" role="group" aria-label="Filtrer produkter etter kategori">
 		<button class="category-tab active" type="button" data-category="all" aria-pressed="true">Alle</button>
-		@foreach (var category in Model.Products.Select(product => product.Category).Distinct())
+		@foreach (var category in categories)
 		{
-			<button class="category-tab" type="button" data-category="@category" aria-pressed="false">@category</button>
+			<button class="category-tab" type="button" data-category="@category.Name" aria-pressed="false">@category.Name</button>
 		}
 	</div>
 
@@ -97,7 +91,6 @@
 			<article class="product-card" data-price="@product.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-category="@product.Category" data-badge="@product.Badge" data-sale="@(product.OriginalPrice is not null ? "true" : "false")" data-search="@product.Name @product.Description">
 				<div class="product-image-wrap">
 					<a asp-page="/Products/Details" asp-route-id="@product.Id" aria-label="Se detaljer for @product.Name"><img class="product-image" src="@product.ImageUrl" alt="@product.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" /></a>
-					<span class="product-category">@product.Category</span>
 					@if (product.IsOnSale)
 					{
 						<span class="product-badge is-sale">−@product.SavingsPercentage %</span>
@@ -108,27 +101,23 @@
 					}
 				</div>
 				<div class="product-info">
-					<div>
-						<h3><a asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a></h3>
-						<p>@product.Description</p>
-						<a class="product-detail-link" asp-page="/Products/Details" asp-route-id="@product.Id">Se produkt <span aria-hidden="true">→</span></a>
-					</div>
+					<h3><a asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a></h3>
 					<div class="product-buy-row">
-						<div class="price-stack" role="group" aria-label="@(product.OriginalPrice is not null ? $"Nåpris {product.Price:N0} kroner, førpris {product.OriginalPrice.Value:N0} kroner" : $"Pris {product.Price:N0} kroner")"><strong><span class="visually-hidden">Nåpris </span>@product.Price.ToString("N0") kr</strong>@if (product.OriginalPrice is not null) { <del><span class="visually-hidden">Førpris </span>@product.OriginalPrice.Value.ToString("N0") kr</del> }</div>
-						@{
-							var quantity = Model.ProductQuantities.GetValueOrDefault(product.Id);
-						}
-						<div class="quantity-control product-card-quantity @(quantity > 0 ? "has-quantity" : "")" aria-label="Antall @product.Name">
-							<form class="cart-quantity-form remove-form" method="post" asp-page-handler="RemoveFromCart" hidden="@(quantity == 0 ? "hidden" : null)">
-								<input type="hidden" name="productId" value="@product.Id" />
-								<button class="quantity-btn remove-btn" type="submit" aria-label="Fjern én @product.Name">−</button>
-							</form>
-							<span class="quantity-value" aria-live="polite" hidden="@(quantity == 0 ? "hidden" : null)">@quantity</span>
-							<form class="cart-quantity-form add-form" method="post" asp-page-handler="AddToCart">
-								<input type="hidden" name="productId" value="@product.Id" />
-								<button class="quantity-btn add-btn" type="submit" aria-label="Legg én @product.Name i handlekurven"><span class="product-add-icon" aria-hidden="true">+</span><span class="product-add-label" aria-hidden="true">Legg i kurv</span></button>
-							</form>
-						</div>
+					<div class="price-stack" role="group" aria-label="@(product.OriginalPrice is not null ? $"Nåpris {product.Price:N0} kroner, førpris {product.OriginalPrice.Value:N0} kroner" : $"Pris {product.Price:N0} kroner")"><strong><span class="visually-hidden">Nåpris </span>@product.Price.ToString("N0") kr</strong>@if (product.OriginalPrice is not null) { <del><span class="visually-hidden">Førpris </span>@product.OriginalPrice.Value.ToString("N0") kr</del> }</div>
+					@{
+						var quantity = Model.ProductQuantities.GetValueOrDefault(product.Id);
+					}
+					<div class="quantity-control product-card-quantity @(quantity > 0 ? "has-quantity" : "")" aria-label="Antall @product.Name">
+						<form class="cart-quantity-form remove-form" method="post" asp-page-handler="RemoveFromCart" hidden="@(quantity == 0 ? "hidden" : null)">
+							<input type="hidden" name="productId" value="@product.Id" />
+							<button class="quantity-btn remove-btn" type="submit" aria-label="Fjern én @product.Name">−</button>
+						</form>
+						<span class="quantity-value" aria-live="polite" hidden="@(quantity == 0 ? "hidden" : null)">@quantity</span>
+						<form class="cart-quantity-form add-form" method="post" asp-page-handler="AddToCart">
+							<input type="hidden" name="productId" value="@product.Id" />
+							<button class="quantity-btn add-btn" type="submit" aria-label="Legg én @product.Name i handlekurven"><span class="product-add-icon" aria-hidden="true">+</span><span class="product-add-label" aria-hidden="true">Legg i kurv</span></button>
+						</form>
+					</div>
 					</div>
 				</div>
 			</article>
@@ -140,25 +129,27 @@
 	</div>
 
 	<section class="service-grid" aria-label="NORDLY tjenester">
-		<div class="service-card"><span class="service-icon">✦</span><h3>Frakt i demoen</h3><p>Fraktbeløp og fri-fraktgrense vises bare som eksempler.</p></div>
-		<div class="service-card"><span class="service-icon">↺</span><h3>Ingen ekte retur</h3><p>Ingen varer selges, sendes eller tas i retur.</p></div>
-		<div class="service-card"><span class="service-icon">♡</span><h3>Hjelp fra mennesker</h3><p>Spør oss om produkter, gaver eller hva som passer deg.</p></div>
+		<div class="service-card"><h3>Frakt i demoen</h3><p>Fraktbeløp og fri-fraktgrense vises bare som eksempler.</p></div>
+		<div class="service-card"><h3>Ingen ekte retur</h3><p>Ingen varer selges, sendes eller tas i retur.</p></div>
+		<div class="service-card"><h3>Hjelp fra mennesker</h3><p>Spør oss om produkter, gaver eller hva som passer deg.</p></div>
 	</section>
 
 	<section class="editorial-panel">
-		<div class="editorial-image"></div>
+		<div class="editorial-image"><img src="/images/products/reading-lamp.jpg" alt="" loading="lazy" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" /><img src="/images/products/linen-cushion.jpg" alt="" loading="lazy" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" /></div>
 		<div class="editorial-copy">
-			<span class="eyebrow">Om oss</span>
 			<h2>Vi velger ting som blir brukt.</h2>
 			<p>Vi samler produkter vi selv vil ha i hjemmet: praktiske, rolige og godt designede ting som gjør hverdagen litt enklere.</p>
-			<a class="text-link" asp-page="/About">Les mer her <span aria-hidden="true">→</span></a>
+			<a class="text-link" asp-page="/About">Les mer om Nordly</a>
 		</div>
 	</section>
 
-	<section id="newsletter" class="newsletter-panel">
-		<div><span class="section-kicker">Nyhetsbrev</span><h2>Gode ting, sendt<br />med omtanke.</h2></div>
+</div>
+
+<section id="newsletter" class="newsletter-panel">
+	<div class="newsletter-inner">
+		<h2>Få nyheter fra Nordly på e-post</h2>
 		<div>
-			<p>Få nyheter om nye produkter, gode tips og utvalgte favoritter.</p>
+			<p>Nye produkter, gode tips og utvalgte favoritter.</p>
 			<form class="newsletter-form" method="post" asp-page-handler="SubscribeNewsletter">
 				<div class="newsletter-fields">
 					<input type="email" name="email" placeholder="Din e-postadresse" aria-label="Din e-postadresse" autocomplete="email" required />
@@ -182,5 +173,5 @@
 				<small>Ingen spam. Bare det vi faktisk vil dele.</small>
 			}
 		</div>
-	</section>
-</div>
+	</div>
+</section>

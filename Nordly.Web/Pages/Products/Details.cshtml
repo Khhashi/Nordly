@@ -13,19 +13,18 @@
     var productImages = Model.Product.ImageUrls;
     <div class="product-detail-shell">
         <nav class="breadcrumb" aria-label="Brødsmulesti">
-            <a asp-page="/Index">Butikk</a><span>/</span><span>@Model.Product.Category</span><span>/</span><strong>@Model.Product.Name</strong>
+            <a asp-page="/Index">Butikk</a><span>/</span><a asp-page="/Index" asp-route-category="@Model.Product.Category">@Model.Product.Category</a><span>/</span><strong>@Model.Product.Name</strong>
         </nav>
 
         @if (TempData["Success"] is string success)
         {
-            <div class="alert alert-success action-toast" role="status"><span class="feedback-icon" aria-hidden="true">✓</span><span>@success</span><button class="toast-close" type="button" aria-label="Lukk melding">×</button></div>
+            <div class="alert alert-success action-toast" role="status"><span>@success</span><a asp-page="/Cart">Se handlekurven</a><button class="toast-close" type="button" aria-label="Lukk melding">×</button></div>
         }
 
         <section class="product-detail-grid">
             <div class="detail-gallery-column" data-product-gallery>
                 <div class="detail-image-panel">
                     <img id="product-main-image" data-gallery-main src="@productImages[0]" alt="@Model.Product.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" />
-                    <span class="detail-image-label">Studio collection / @Model.Product.Category</span>
                 </div>
                 @if (productImages.Count > 1)
                 {
@@ -41,7 +40,6 @@
                 }
             </div>
             <div class="product-detail-copy">
-                <span class="eyebrow">@Model.Product.Category · Studio collection</span>
                 <h1>@Model.Product.Name</h1>
                 @if (Model.Product.IsOnSale)
                 {
@@ -63,13 +61,13 @@
                         <input id="quantity" name="quantity" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Antall" />
                         <button class="quantity-btn add-btn" type="button" data-step="1" aria-label="Flere">+</button>
                     </div>
-                    <button class="primary-btn" type="submit">Legg i handlekurv <span aria-hidden="true">→</span></button>
+                    <button class="primary-btn" type="submit">Legg i handlekurv</button>
                 </form>
 
                 <div class="detail-promises">
-                    <div><span>◇</span><p><strong>Demoprodukt</strong><br />Ikke en faktisk vare for salg</p></div>
-                    <div><span>◇</span><p><strong>Illustrativ pris</strong><br />Kun for demonstrasjon</p></div>
-                    <div><span>◇</span><p><strong>Stripe testmodus</strong><br />Ingen ekte betalinger</p></div>
+                    <div><p><strong>Demoprodukt</strong><br />Ikke en faktisk vare for salg</p></div>
+                    <div><p><strong>Illustrativ pris</strong><br />Kun for demonstrasjon</p></div>
+                    <div><p><strong>Stripe testmodus</strong><br />Ingen ekte betalinger</p></div>
                 </div>
             </div>
         </section>
@@ -78,7 +76,6 @@
         {
             <section class="product-specifications" aria-labelledby="product-specifications-title">
                 <div>
-                    <span class="section-kicker">Produktinformasjon</span>
                     <h2 id="product-specifications-title">Produktdetaljer</h2>
                 </div>
                 <div class="product-specifications-content">
@@ -111,13 +108,13 @@
 
         <div class="detail-sticky-action" data-sticky-action hidden>
             <button class="primary-btn" type="button" aria-controls="detail-buy-form">
-                Legg i handlekurv <span aria-hidden="true">→</span>
+                Legg i handlekurv
                 <span class="detail-sticky-price">@Model.Product.Price.ToString("N0") kr</span>
             </button>
         </div>
 
         <section class="detail-story">
-            <div><span class="section-kicker">Hvorfor vi valgte den</span><h2>Designet for å bli brukt.</h2></div>
+            <div><h2>Designet for å bli brukt.</h2></div>
             <p>Vi tror gode produkter skal gjøre hverdagen litt bedre uten å kreve oppmerksomhet. Derfor velger vi materialer, former og detaljer som tåler å brukes igjen og igjen.</p>
         </section>
 
@@ -125,7 +122,6 @@
         {
             <section class="related-products" aria-labelledby="related-products-title">
                 <div class="section-intro">
-                    <span class="section-kicker">Mer å utforske · @Model.Product.Category</span>
                     <h2 id="related-products-title">Du liker kanskje også</h2>
                 </div>
                 <div class="product-grid related-product-grid">
@@ -136,7 +132,6 @@
                                 <a asp-page="/Products/Details" asp-route-id="@relatedProduct.Id" aria-label="Se detaljer for @relatedProduct.Name">
                                     <img class="product-image" src="@relatedProduct.ImageUrl" alt="@relatedProduct.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" />
                                 </a>
-                                <span class="product-category">@relatedProduct.Category</span>
                                 @if (relatedProduct.IsOnSale)
                                 {
                                     <span class="product-badge is-sale">−@relatedProduct.SavingsPercentage %</span>
@@ -148,10 +143,8 @@
                             </div>
                             <div class="product-info">
                                 <h3><a asp-page="/Products/Details" asp-route-id="@relatedProduct.Id">@relatedProduct.Name</a></h3>
-                                <p>@relatedProduct.Description</p>
                                 <div class="product-buy-row">
-                                    <strong>@relatedProduct.Price.ToString("N0") kr</strong>
-                                    <a class="text-link" asp-page="/Products/Details" asp-route-id="@relatedProduct.Id">Se produkt <span aria-hidden="true">→</span></a>
+                                <div class="price-stack"><strong>@relatedProduct.Price.ToString("N0") kr</strong></div>
                                 </div>
                             </div>
                         </article>

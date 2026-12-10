@@ -6,12 +6,11 @@
 
 <div class="success-shell">
     <div class="success-mark">✓</div>
-    <span class="eyebrow">Testbetaling fullført</span>
     <h1>Takk for testkjøpet.</h1>
     <p>Dette er en demo. Ingen varer selges, pakkes eller sendes.</p>
     @if (Model.FormattedOrderNumber is string orderNumber)
     {
         <span class="confirmation-code">Ordre @orderNumber</span>
     }
-    <a class="primary-btn" asp-page="/Index">Tilbake til butikken <span aria-hidden="true">→</span></a>
+    <a class="primary-btn" asp-page="/Index">Tilbake til butikken</a>
 </div>

@@ -7,10 +7,9 @@
 <div class="store-shell">
     <div class="store-heading compact-heading">
         <div>
-            <span class="eyebrow">Ditt utvalg</span>
             <h1>Handlekurv</h1>
         </div>
-        <a class="text-link" asp-page="/Index">Fortsett å handle <span aria-hidden="true">→</span></a>
+        <a class="text-link" asp-page="/Index">Fortsett å handle</a>
     </div>
 
     @if (TempData["Error"] is string error)
@@ -25,20 +24,19 @@
 
     @if (TempData["Success"] is string success)
     {
-        <div class="alert alert-success action-toast" role="status"><span class="feedback-icon" aria-hidden="true">✓</span><span>@success</span><button class="toast-close" type="button" aria-label="Lukk melding">×</button></div>
+        <div class="alert alert-success action-toast" role="status"><span>@success</span><button class="toast-close" type="button" aria-label="Lukk melding">×</button></div>
     }
 
     @if (!Model.Items.Any())
     {
         <section class="empty-cart">
-            <span class="empty-mark">＋</span>
+            <span class="empty-mark" aria-hidden="true">+</span>
             <h2>Handlekurven er tom</h2>
             <p>Finn noe du liker og legg det til her.</p>
-            <a class="primary-btn" asp-page="/Index">Se produkter <span aria-hidden="true">→</span></a>
+            <a class="primary-btn" asp-page="/Index">Se produkter</a>
         </section>
         <section class="empty-cart-recommendations" aria-labelledby="empty-cart-recommendations-title">
             <div class="section-intro">
-                <span class="section-kicker">Utvalgt for deg</span>
                 <h2 id="empty-cart-recommendations-title">Kanskje du liker disse</h2>
             </div>
             <div class="product-grid empty-cart-product-grid">
@@ -49,17 +47,15 @@
                             <a asp-page="/Products/Details" asp-route-id="@product.Id" aria-label="Se detaljer for @product.Name">
                                 <img class="product-image" src="@product.ImageUrl" alt="@product.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" />
                             </a>
-                            <span class="product-category">@product.Category</span>
                         </div>
                         <div class="product-info">
                             <h3><a asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a></h3>
-                            <p>@product.Description</p>
                             <div class="product-buy-row">
-                                <strong>@product.Price.ToString("N0") kr</strong>
-                                <form method="post" asp-page-handler="AddSuggestedProduct">
-                                    <input type="hidden" name="productId" value="@product.Id" />
-                                    <button class="empty-cart-add" type="submit" aria-label="Legg @product.Name i handlekurven">Legg i kurv</button>
-                                </form>
+                            <div class="price-stack"><strong>@product.Price.ToString("N0") kr</strong></div>
+                            <form class="quick-add-form" method="post" asp-page-handler="AddSuggestedProduct">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <button class="quick-add" type="submit" aria-label="Legg @product.Name i handlekurven"><span class="product-add-icon" aria-hidden="true">+</span><span class="product-add-label" aria-hidden="true">Legg i kurv</span></button>
+                            </form>
                             </div>
                         </div>
                     </article>
@@ -91,8 +87,8 @@
                     <article class="cart-item">
                         <img src="@item.Product.ImageUrl" alt="@item.Product.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" />
                         <div class="cart-item-copy">
-                            <span class="section-kicker">@item.Product.Category</span>
-                            <h2>@item.Product.Name</h2>
+                            <span class="cart-item-category">@item.Product.Category</span>
+                            <h2><a asp-page="/Products/Details" asp-route-id="@item.Product.Id">@item.Product.Name</a></h2>
                             @if (item.Product.IsOnSale)
                             {
                                 <div class="cart-price-stack" role="group" aria-label="Nåpris @item.Product.Price.ToString("N0") kroner per stykk, førpris @item.Product.OriginalPrice!.Value.ToString("N0") kroner per stykk">
@@ -117,7 +113,6 @@
                 }
             </section>
             <aside class="checkout-panel">
-                <span class="section-kicker">Oppsummering</span>
                 <h2>Din ordre</h2>
                 <div class="summary-row"><span>Produkter</span><span>@Model.Items.Sum(item => item.Quantity)</span></div>
                 <div class="summary-row"><span>@Model.ShippingLabel</span><span>@(Model.ShippingCost == 0 ? "Gratis" : $"{Model.ShippingCost:N0} kr")</span></div>
@@ -125,14 +120,13 @@
                 @if (Model.StripeConfigured)
                 {
                     <form method="post" asp-page-handler="Checkout">
-                        <button class="primary-btn" type="submit">Betal trygt med Stripe <span aria-hidden="true">→</span></button>
+                        <button class="primary-btn" type="submit">Betal trygt med Stripe</button>
                     </form>
                     <small class="secure-note">Kortinformasjonen behandles sikkert av Stripe.</small>
                 }
                 else
                 {
                     <div class="checkout-coming-soon">
-                        <span class="checkout-status-dot"></span>
                         <div><strong>Betaling kommer snart</strong><small>Vi gjør klar sikker kortbetaling for deg.</small></div>
                     </div>
                     <small class="secure-note">Ordren kan forhåndsvises nå. Stripe aktiveres i produksjonsmiljøet.</small>
