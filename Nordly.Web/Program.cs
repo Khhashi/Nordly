@@ -10,7 +10,14 @@ using Nordly.Infrastructure.Data;
 using Nordly.Infrastructure.Repositories;
 using Nordly.Web;
 using Nordly.Web.Services;
+using System.Globalization;
 using System.Threading.RateLimiting;
+
+// Norsk tusenskille (1 227 kr). Resten av formateringen er uendret, så dette virker også uten språkdata i containeren.
+var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+culture.NumberFormat.NumberGroupSeparator = "\u00a0";
+CultureInfo.DefaultThreadCurrentCulture = culture;
+CultureInfo.CurrentCulture = culture;
 
 var builder = WebApplication.CreateBuilder(args);
 

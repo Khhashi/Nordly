@@ -137,7 +137,11 @@
                                     <img class="product-image" src="@relatedProduct.ImageUrl" alt="@relatedProduct.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" />
                                 </a>
                                 <span class="product-category">@relatedProduct.Category</span>
-                                @if (relatedProduct.Badge is not null)
+                                @if (relatedProduct.IsOnSale)
+                                {
+                                    <span class="product-badge is-sale">−@relatedProduct.SavingsPercentage %</span>
+                                }
+                                else if (relatedProduct.Badge is not null)
                                 {
                                     <span class="product-badge">@relatedProduct.Badge</span>
                                 }
