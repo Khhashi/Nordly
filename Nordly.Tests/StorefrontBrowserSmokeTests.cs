@@ -32,7 +32,7 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
         var configuration = Directory.GetParent(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))?.Name
             ?? throw new InvalidOperationException("Could not determine the test build configuration.");
         var webProjectDirectory = Path.Combine(repositoryRoot, "Nordly.Web");
-        var webAssemblyPath = Path.Combine(webProjectDirectory, "bin", configuration, "net8.0", "Nordly.Web.dll");
+        var webAssemblyPath = Path.Combine(webProjectDirectory, "bin", configuration, "net10.0", "Nordly.Web.dll");
         if (!File.Exists(webAssemblyPath))
             throw new FileNotFoundException("Build Nordly.Web before running browser smoke tests.", webAssemblyPath);
 
