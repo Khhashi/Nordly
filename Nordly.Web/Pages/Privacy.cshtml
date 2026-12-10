@@ -1,16 +1,38 @@
-﻿@page
+@page
 @model PrivacyModel
 @{
     ViewData["Title"] = "Personvern";
     ViewData["PageMetadata"] = PageMetadataBuilder.Create(Configuration["PublicBaseUrl"], "Personvern – NORDLY demo", "Informasjon om testdata som behandles i NORDLYs portefølje- og testdemo.", "/Privacy");
 }
 
-<div class="info-page">
-    <h1>Hvordan vi håndterer dine opplysninger</h1>
-    <div class="info-content">
-        <p><strong>NORDLY er en portefølje- og testdemo, ikke en faktisk nettbutikk.</strong> Ingen varer selges eller sendes, og Stripe Checkout er låst til testmodus. Ikke oppgi reelle person- eller kortopplysninger.</p>
-        <p>For å demonstrere funksjonene lagres e-post for kontoer, hasher av engangskoder, testordre med navn, e-post, telefon, leveringsadresse og ordrelinjer, samt eventuelle nyhetsbrevopplysninger med samtykke. Handlekurv og sesjon lagres i en PostgreSQL-basert cache og utløper etter to timers inaktivitet. Den hostede demoen kjører på Render med PostgreSQL hos Neon.</p>
-        <p>Engangskoder utløper etter 10 minutter og slettes av en periodisk opprydding. Brevo brukes til e-post når det er konfigurert; Stripe Checkout er låst til testmodus og håndterer kortopplysninger. Nordly lagrer ikke kortnummer.</p>
-        <p>Kontoer, ordre og nyhetsbrevopplysninger i demoens PostgreSQL-database slettes automatisk når de er eldre enn 30 dager. Denne perioden gjelder ikke kopier eller logger som Stripe, Brevo, Render eller Neon eventuelt oppbevarer etter sine egne vilkår. Demoen skal ikke brukes med ekte kundeopplysninger.</p>
+<header class="info-hero">
+    <div class="info-hero-copy">
+        <h1>Hvordan vi håndterer dine opplysninger</h1>
+        <p class="info-lead">NORDLY er en portefølje- og testdemo, ikke en faktisk nettbutikk. Ikke oppgi reelle person- eller kortopplysninger.</p>
     </div>
+    <img src="~/images/products/linen-cushion.jpg" alt="" width="900" height="1100" />
+</header>
+<partial name="_InfoNav" />
+
+<div class="info-body">
+    <section aria-labelledby="stored-title">
+        <h2 id="stored-title">Dette lagrer vi, og så lenge</h2>
+        <dl class="storage-list">
+            <div><dt>Engangskoder</dt><dd class="storage-time">10 minutter</dd><dd>Bare en hash av koden lagres. Utløpte koder slettes av en periodisk opprydding.</dd></div>
+            <div><dt>Handlekurv og sesjon</dt><dd class="storage-time">2 timer</dd><dd>Utløper etter to timer uten aktivitet.</dd></div>
+            <div><dt>Konto</dt><dd class="storage-time">30 dager</dd><dd>E-postadressen din, så du kan logge inn.</dd></div>
+            <div><dt>Testordre</dt><dd class="storage-time">30 dager</dd><dd>Navn, e-post, telefon, leveringsadresse og varene i ordren.</dd></div>
+            <div><dt>Nyhetsbrev</dt><dd class="storage-time">30 dager</dd><dd>Opplysningene du melder deg på med, og samtykket ditt.</dd></div>
+            <div><dt>Kortnummer</dt><dd class="storage-time">Aldri</dd><dd>Stripe håndterer kortopplysningene. Nordly lagrer dem ikke.</dd></div>
+        </dl>
+    </section>
+
+    <section class="info-split" aria-labelledby="partners-title">
+        <h2 id="partners-title">Hvem som hjelper oss</h2>
+        <div class="info-content">
+            <p><strong>Stripe</strong> tar betalingen og er låst til testmodus. <strong>Brevo</strong> sender e-post når det er satt opp. <strong>Render</strong> kjører nettsiden, og <strong>Neon</strong> har PostgreSQL-databasen.</p>
+            <p>Kontoer, ordre og nyhetsbrevopplysninger i databasen slettes automatisk når de er eldre enn 30 dager. Det gjelder ikke kopier eller logger som Stripe, Brevo, Render eller Neon eventuelt oppbevarer etter sine egne vilkår.</p>
+            <p>Demoen skal ikke brukes med ekte kundeopplysninger.</p>
+        </div>
+    </section>
 </div>

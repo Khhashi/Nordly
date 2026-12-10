@@ -4,10 +4,47 @@
     ViewData["PageMetadata"] = PageMetadataBuilder.Create(Configuration["PublicBaseUrl"], "Demonstrasjon – NORDLY", "NORDLY er en portefølje- og testdemo, ikke en faktisk nettbutikk.", "/Info/Terms");
 }
 
-<div class="info-page">
-    <h1>Kun en demonstrasjon</h1>
-    <div class="info-content">
-        <p>NORDLY er en portefølje- og testdemo, ikke en faktisk nettbutikk. Produktnavn, beskrivelser, priser, tilbud, leveringsopplysninger og returtekster er eksempler og utgjør ikke et tilbud om kjøp.</p>
-        <p>Checkout bruker kun Stripe testmodus. Ingen ekte betalinger gjennomføres, varer sendes ikke, og det skal ikke oppgis reelle person- eller kortopplysninger.</p>
+<header class="info-hero">
+    <div class="info-hero-copy">
+        <h1>Kun en demonstrasjon</h1>
+        <p class="info-lead">NORDLY er en portefølje- og testdemo, ikke en faktisk nettbutikk.</p>
     </div>
+    <img src="~/images/products/desk-tray.jpg" alt="" width="900" height="1100" />
+</header>
+<partial name="_InfoNav" />
+
+<div class="info-body">
+    <div class="terms-compare">
+        <section aria-labelledby="works-title">
+            <h2 id="works-title">Dette kan du prøve</h2>
+            <ul>
+                <li>Legge varer i handlekurven</li>
+                <li>Betale med testkort hos Stripe</li>
+                <li>Logge inn med engangskode</li>
+                <li>Se testordrene dine på kontoen</li>
+            </ul>
+        </section>
+        <section aria-labelledby="examples-title">
+            <h2 id="examples-title">Dette er bare eksempler</h2>
+            <ul>
+                <li>Produktnavn og beskrivelser</li>
+                <li>Priser og tilbud</li>
+                <li>Levering og frakt</li>
+                <li>Returvilkår</li>
+            </ul>
+        </section>
+    </div>
+
+    <section class="info-split" aria-labelledby="terms-title">
+        <h2 id="terms-title">Det viktigste</h2>
+        <div class="info-content">
+            <p>Innholdet på siden utgjør ikke et tilbud om kjøp. Checkout bruker kun Stripe testmodus, så ingen ekte betalinger gjennomføres, og varer sendes ikke.</p>
+            <p>Det skal ikke oppgis reelle person- eller kortopplysninger. Les mer om <a asp-page="/Privacy">personvern</a>.</p>
+        </div>
+    </section>
+
+    <section class="info-callout">
+        <h2>Klar for et testkjøp?</h2>
+        <a class="primary-btn" asp-page="/Index">Gå til butikken</a>
+    </section>
 </div>
