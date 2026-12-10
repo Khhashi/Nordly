@@ -111,6 +111,8 @@ Tester som trenger database eller nettleser, hoppes over uten egen testdatabase.
 - **Kort lagringstid** – Kontoer, ordre og nyhetsbrevdata slettes etter 30 dager
 - **Automatiske sjekker** – CodeQL leter etter sårbarheter i koden, og sårbare pakker stopper i CI
 
+Les mer i [sikkerhetspolicyen](SECURITY.md).
+
 Se [arkitekturdokumentet](docs/ARCHITECTURE.md) for systemdiagrammer, betalingsflyt og designvalg.
 
 ## Ressurser
@@ -118,4 +120,6 @@ Se [arkitekturdokumentet](docs/ARCHITECTURE.md) for systemdiagrammer, betalingsf
 - **[Arkitektur](docs/ARCHITECTURE.md)** – Lagdeling, betalingsflyt og datamodell
 - **[Testguide](docs/TESTING.md)** – Lokal kjøring og CI
 - **[Utrulling](docs/DEPLOYMENT.md)** – Migreringer og produksjonssetting
+- **[Sikkerhetspolicy](SECURITY.md)** – Rapporter sårbarheter
+- **[Lisens](LICENSE)** – MIT
 - **[Bildekilder](docs/IMAGE-SOURCES.md)** – Produktbilder fra Pexels og skrift
