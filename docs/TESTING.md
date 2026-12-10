@@ -2,7 +2,7 @@
 
 **[README](../README.md)** | **[Arkitektur](ARCHITECTURE.md)** | **[Utrulling](DEPLOYMENT.md)**
 
-Denne guiden beskriver hvordan du kjører enhets-, PostgreSQL- og nettlesertestene lokalt.
+Denne guiden beskriver hvordan du kjører enhets-, PostgreSQL- og nettlesertestene lokalt. GitHub Actions bruker samme oppsett for pull requests.
 
 ## Forutsetninger
 
@@ -49,3 +49,13 @@ Bruk bare en dedikert testdatabase, aldri produksjon:
 - `NORDLY_BROWSER_TEST_CONNECTION` brukes av Playwright. Appen kjører migreringene i databasens standardskjema; denne testen deler derfor ikke database med utvikling eller produksjon.
 
 Variablene kan peke på samme `nordly_test`-database. PostgreSQL-integrasjonstestene bruker egne skjemaer, mens nettlesertesten bruker standardskjemaet.
+
+## GitHub Actions
+
+`.github/workflows/ci.yml` kjører på hver pull request og på `main`:
+
+- NUnit- og nettlesertestene med PostgreSQL 17 og Chromium
+- Kontroll av NuGet-pakker. Jobben feiler ved kjente sårbarheter med alvorlighet høy eller kritisk
+- Bygging av Docker-imaget
+
+Nettleser- og PostgreSQL-testene hoppes over lokalt hvis tilhørende databasevariabel ikke er satt.
