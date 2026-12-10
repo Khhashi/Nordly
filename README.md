@@ -73,6 +73,7 @@ Legg hemmeligheter i User Secrets eller miljøvariabler, aldri i repoet. Betalin
 ## Sikkerhet og arkitektur
 
 - **Betaling:** Signert Stripe-webhook og unik Checkout-ID hindrer doble ordre.
+- **Nettleser:** Content Security Policy slipper bare til egne skript og hindrer at butikken vises i en ramme.
 - **Konto:** Ordre vises bare til innlogget kunde med bekreftet e-postadresse.
 - **Personvern:** Demoens konto-, ordre- og nyhetsbrevdata slettes etter 30 dager.
 - **Drift:** Databeskyttelsesnøkler lagres i PostgreSQL og overlever omstarter.

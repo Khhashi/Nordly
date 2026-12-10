@@ -172,6 +172,26 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Storefront_Sends_Security_Headers_Without_Blocking_Its_Own_Files()
+    {
+        var blocked = new List<string>();
+        Page.Console += (_, message) =>
+        {
+            if (message.Text.Contains("Content Security Policy", StringComparison.OrdinalIgnoreCase))
+                blocked.Add(message.Text);
+        };
+
+        var response = await Page.GotoAsync(_baseUrl);
+        var headers = response!.Headers;
+
+        Assert.That(headers["content-security-policy"], Does.Contain("frame-ancestors 'none'"));
+        Assert.That(headers["x-content-type-options"], Is.EqualTo("nosniff"));
+        await Page.Locator("#product-search").FillAsync("Mori");
+        await Expect(Page.Locator("#collection .product-card:visible")).ToHaveCountAsync(1);
+        Assert.That(blocked, Is.Empty);
+    }
+
+    [Test]
     public async Task Cancelled_Checkout_Return_Snapshot_Restores_The_Cart()
     {
         var product = StorefrontCatalog.Products.Single(item => item.Name == "Mori notatbok");
