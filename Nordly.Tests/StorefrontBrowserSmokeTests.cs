@@ -149,6 +149,29 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
     }
 
     [Test]
+    public async Task Cart_Panel_Keeps_Every_Quick_Change_And_Stays_On_The_Page()
+    {
+        await Page.GotoAsync(_baseUrl);
+        var product = Page.Locator("#collection .product-card")
+            .Filter(new LocatorFilterOptions { HasText = "Alba keramikk kopp" });
+        await product.Locator(".add-btn").ClickAsync();
+        await Expect(product.Locator(".quantity-value")).ToHaveTextAsync("1");
+        await Page.Locator(".nav-links a[href='/Cart']").ClickAsync();
+
+        var panel = Page.Locator(".cart-drawer");
+        await Expect(panel.Locator(".quantity-stepper > span")).ToHaveTextAsync("1");
+        await panel.GetByLabel("Øk antall").EvaluateAsync("button => { button.click(); button.click(); }");
+
+        await Expect(panel.Locator(".quantity-stepper > span")).ToHaveTextAsync("3");
+        await Expect(product.Locator(".quantity-value")).ToHaveTextAsync("3");
+        await Expect(Page.Locator(".nav-badge").First).ToHaveTextAsync("3");
+        Assert.That(Page.Url, Does.Not.Contain("/Cart"));
+
+        await panel.GetByLabel("Lukk handlekurven").ClickAsync();
+        await Expect(panel).ToBeHiddenAsync();
+    }
+
+    [Test]
     public async Task Cancelled_Checkout_Return_Snapshot_Restores_The_Cart()
     {
         var product = StorefrontCatalog.Products.Single(item => item.Name == "Mori notatbok");
