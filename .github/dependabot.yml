@@ -8,7 +8,7 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
-    # Disse følger .NET-versjonen og må løftes samlet når Nordly bytter fra .NET 8.
+    # Disse følger .NET-versjonen og må løftes samlet når Nordly bytter fra .NET 10.
     ignore:
       - dependency-name: "Microsoft.EntityFrameworkCore*"
         update-types: ["version-update:semver-major"]
