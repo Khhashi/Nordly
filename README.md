@@ -19,30 +19,15 @@ Nordly er en demo. Ingen varer selges eller sendes, så ikke oppgi ekte person- 
 
 ## Grensesnitt
 
+Se butikken på nett og mobil. Mobilvisningen spiller av automatisk. Klikk på en visning for å åpne demoen.
+
 <table>
+  <tr><th width="50%">Nett</th><th width="50%">Mobil</th></tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/readme/homepage.jpg" alt="Forsiden til Nordly med flettet veske på lysegrønn bakgrunn" width="100%" /><br />Forside</td>
-    <td width="50%"><img src="docs/screenshots/readme/product.jpg" alt="Produktside for Alba keramikk kopp med Legg i handlekurv og Kjøp nå" width="100%" /><br />Produktside</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/readme/cart.jpg" alt="Handlekurven åpnet i et panel fra siden, med fraktlinje og Alba keramikk kopp" width="100%" /><br />Handlekurv fra siden</td>
-    <td width="50%"><img src="docs/screenshots/readme/checkout.jpg" alt="Stripe Checkout med ordreoppsummering" width="100%" /><br />Stripe Checkout</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/readme/login.jpg" alt="Innlogging med felt for e-postadresse på lysegrønn bakgrunn" width="100%" /><br />Innlogging uten passord</td>
-    <td width="50%"><img src="docs/screenshots/readme/orders.jpg" alt="Ordrene dine med bilder av varene, status og totalsum" width="100%" /><br />Egne ordre</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/readme/delivery.jpg" alt="Levering og retur med fraktkalkulator som viser 79 kr i frakt" width="100%" /><br />Levering og frakt</td>
-    <td width="50%"><img src="docs/screenshots/readme/support.jpg" alt="Kundeservice med bilder for levering, ordre og produkter" width="100%" /><br />Kundeservice</td>
+    <td align="center"><a href="https://ordermanager-8ym2.onrender.com"><img src="docs/screenshots/readme/homepage.jpg" alt="Forsiden til Nordly på stor skjerm. Klikk for å åpne nettbutikken" width="100%" /></a></td>
+    <td align="center"><a href="https://ordermanager-8ym2.onrender.com"><img src="docs/screenshots/readme/mobil-omvisning.gif" alt="Animasjon av Nordly på mobil: blar i varer, søker, filtrerer, åpner et produkt og bruker handlekurven" width="240" /></a></td>
   </tr>
 </table>
-
-### På mobil
-
-<p align="center">
-  <img src="docs/screenshots/readme/mobil-omvisning.gif" width="280" alt="Nordly på mobil: blar på forsiden og i kategoriene, søker etter kopp, filtrerer og sorterer, åpner et produkt, legger to i handlekurven og åpner handlekurven fra siden" />
-</p>
 
 Demoen kan bruke litt tid på å starte på kvelder og i helger.
 
