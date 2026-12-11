@@ -98,13 +98,6 @@
 
 .product-grid { display: grid; gap: 2.75rem 1.25rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .product-grid:focus { outline: 0; }
-/* Første vare er stor, så 17 varer fyller fem hele rader. */
-.is-curated > .product-card:first-child { grid-column: span 2; grid-row: span 2; }
-.is-curated > .product-card:first-child .product-image-wrap { flex: 1; }
-.is-curated > .product-card:first-child .product-image-wrap a { inset: 0; position: absolute; }
-.is-curated > .product-card:first-child .product-image { aspect-ratio: auto; height: 100%; }
-.is-curated > .product-card:first-child .product-info { flex: none; }
-.is-curated > .product-card:first-child h3 { font-size: 1.5rem; letter-spacing: -0.025em; }
 .product-card { display: flex; flex-direction: column; }
 .product-image-wrap { background: var(--mist); border-radius: var(--radius-photo); overflow: hidden; position: relative; }
 .product-image { aspect-ratio: 9 / 11; object-fit: cover; width: 100%; }
@@ -166,14 +159,9 @@
 @media (max-width: 560px) {
   .product-grid { gap: 2rem 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-info h3 { font-size: 1rem; }
-  .is-curated > .product-card:first-child { grid-row: auto; }
-  .is-curated > .product-card:first-child .product-image-wrap { aspect-ratio: 1; flex: none; }
-  .is-curated > .product-card:first-child h3 { font-size: 1.25rem; }
-  .is-curated > .product-card:first-child .product-buy-row { align-items: center; flex-direction: row; }
   .product-buy-row { align-items: stretch; flex-direction: column; }
   .product-card-quantity { justify-content: space-between; }
   .product-card-quantity:not(.has-quantity) .add-form { flex: 1; }
   .product-card-quantity:not(.has-quantity) .add-btn, .quick-add { width: 100%; }
-  .is-curated > .product-card:first-child .add-form { flex: none; }
   .newsletter-fields { flex-direction: column; }
 }

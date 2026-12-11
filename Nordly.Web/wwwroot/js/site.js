@@ -585,8 +585,6 @@
 		}
 
 		if (emptyState) emptyState.hidden = visible !== 0;
-		// Den store første varen vises bare når hele utvalget ligger i anbefalt rekkefølge.
-		productGrid?.classList.toggle('is-curated', visible === cards.length && sortOrder === 'default');
 		if (catalogTitle) catalogTitle.textContent = selectedCategory !== 'all' ? selectedCategory : filterTitles[selectedFilter] || filterTitles.all;
 		if (catalogCount) catalogCount.textContent = `${visible} ${visible === 1 ? 'vare' : 'varer'}`;
 		if (before) animateCards(before);
