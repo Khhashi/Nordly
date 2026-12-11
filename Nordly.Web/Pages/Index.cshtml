@@ -87,7 +87,7 @@
 		}
 	</div>
 
-	<section id="collection" class="product-grid is-curated" aria-label="Produktkatalog" tabindex="-1">
+	<section id="collection" class="product-grid" aria-label="Produktkatalog" tabindex="-1">
 		@foreach (var product in Model.Products)
 		{
 			<article class="product-card" data-price="@product.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-category="@product.Category" data-badge="@product.Badge" data-sale="@(product.OriginalPrice is not null ? "true" : "false")" data-search="@product.Name @product.Description">
