@@ -1,10 +1,10 @@
-# Nordly – Arkitektur
+# Hvordan Nordly er bygget
 
-Dette dokumentet beskriver hvordan Nordly er bygget, og hvorfor. Det er ment for utviklere som vil forstå systemet før de leser koden.
+Dette dokumentet viser appens deler og hvordan de jobber sammen. Det tar også for seg betaling, data, tester og ting som fortsatt mangler.
 
 **[README](../README.md)** | **[Testguide](TESTING.md)** | **[Utrulling](DEPLOYMENT.md)**
 
-## 1. Kontekst og mål
+## 1. Hva appen skal løse
 
 Nordly er en nettbutikk der kunden legger varer i handlekurven, betaler med Stripe og får en ordrebekreftelse på e-post.
 
@@ -17,7 +17,7 @@ Nordly er en nettbutikk der kunden legger varer i handlekurven, betaler med Stri
 - Ekte betaling. Stripe kjører i testmodus.
 - Admin-panel og lagerstyring.
 
-## 2. Krav
+## 2. Dette skal appen kunne gjøre
 
 | Type | Krav |
 |---|---|
@@ -31,16 +31,16 @@ Nordly er en nettbutikk der kunden legger varer i handlekurven, betaler med Stri
 | Funksjonelt | Kunden kan gå rett til betaling fra produktsiden og fra kurvlinjen |
 | Funksjonelt | Kunden kan melde seg på nyhetsbrev med dokumentert samtykke og får én velkomst-e-post med avmeldingslenke |
 | Funksjonelt | Avmelding krever bekreftelse, og en tidligere avmeldt kunde kan melde seg på igjen med nytt samtykke |
-| Ikke-funksjonelt | Idempotent ordreopprettelse (én betaling = én ordre) |
-| Ikke-funksjonelt | Ingen hemmeligheter i koden, kun miljøvariabler |
-| Ikke-funksjonelt | Webhooks fra Stripe må være signert og verifisert |
-| Ikke-funksjonelt | Nettleseren får bare laste skript og stilark fra Nordly, og butikken kan ikke vises i en ramme på andre nettsteder |
-| Ikke-funksjonelt | `/health` viser om appen når databasen, og `/ping` svarer uten å røre databasen |
-| Ikke-funksjonelt | Containeren kjører uten root, og Docker-imaget bygges i CI |
-| Ikke-funksjonelt | Handlekurv og betaling virker uten JavaScript, og animasjoner følger brukerens valg om redusert bevegelse |
-| Ikke-funksjonelt | Nøklene som krypterer cookies og skjemaer overlever omstart |
+| Teknisk krav | Samme betaling skal aldri lage mer enn én ordre |
+| Teknisk krav | Ingen hemmeligheter i koden, kun miljøvariabler |
+| Teknisk krav | Webhooks fra Stripe må være signert og verifisert |
+| Teknisk krav | Nettleseren får bare laste skript og stilark fra Nordly, og butikken kan ikke vises i en ramme på andre nettsteder |
+| Teknisk krav | `/health` viser om appen når databasen, og `/ping` svarer uten å røre databasen |
+| Teknisk krav | Containeren kjører uten root, og Docker-imaget bygges i CI |
+| Teknisk krav | Handlekurv og betaling virker uten JavaScript, og animasjoner følger brukerens valg om redusert bevegelse |
+| Teknisk krav | Nøklene som krypterer cookies og skjemaer overlever omstart |
 
-## 3. Systemkontekst
+## 3. Appen og tjenestene rundt den
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ flowchart LR
     Cron[cron-job.org] -->|GET /ping| Nordly
 ```
 
-## 4. Komponenter og lag
+## 4. Delene i appen
 
 ```mermaid
 flowchart TB
@@ -124,7 +124,7 @@ Farger og hjørner settes bare som variabler øverst i `base.css`.
 
 `CartSummary` regner ut antall, total med frakt og fremdrift mot fri frakt. Den brukes både når siden lages og i JSON-svaret når en vare legges i kurven, så tallene er like begge steder. Kurvpanelet henter innholdet fra `/Cart`. Når kunden velger «Se alle produkter», viser `site.js` hele sortimentet i samme panel. Søkefeltet filtrerer på navn, kategori og beskrivelse, og kategorifilteret virker sammen med søket. Etter at en vare legges til, lastes kurvinnholdet på nytt mens søket, kategorien og den åpne produktlisten beholdes. Dette utvidede produktutvalget krever JavaScript; den vanlige handlekurvsiden på `/Cart` er fortsatt tilgjengelig uten JavaScript.
 
-## 5. Betalingsflyt
+## 5. Slik går en betaling
 
 Betalingen kan startes fra handlekurven, kurvpanelet, kurvlinjen og «Kjøp nå». Alle bruker `OnPostCheckout` på `/Cart`. «Kjøp nå» legger varen i kurven først og sender kunden videre med 307, slik at forespørselen fortsatt er en POST. Varer som allerede ligger i kurven, blir med i betalingen. Kan ikke Stripe starte, får kunden beskjed i handlekurven.
 
@@ -170,7 +170,7 @@ sequenceDiagram
 Webhooken håndterer `checkout.session.completed` og `checkout.session.async_payment_succeeded`.
 Fordi Nordly er en demo, avviser appen Stripe-hemmeligheter uten `sk_test_`-prefiks i alle miljøer. Utenfor Development må både testnøkkel og webhook-hemmelighet være konfigurert.
 
-## 6. Passordfri innlogging og kundeordre
+## 6. Innlogging uten passord og kundens ordre
 
 Kunden ber om en innloggingskode ved å oppgi e-postadressen sin. `PasswordlessLoginService` normaliserer adressen, lagrer en hashet engangskode i `PasswordlessLoginChallenges` og sender koden gjennom Brevo sitt API. Koden utløper etter 10 minutter, kan sendes på nytt etter ett minutt og godtas maksimalt fem ganger. En IP-basert rate-limit-policy tillater opptil 10 forespørsler per 15 minutter. En bakgrunnstjeneste rydder utløpte utfordringer omtrent hver time.
 
@@ -197,7 +197,7 @@ sequenceDiagram
     DB-->>Kunde: Kundens ordre
 ```
 
-## 7. Datamodell
+## 7. Data som lagres
 
 ```mermaid
 erDiagram
@@ -256,7 +256,7 @@ erDiagram
 
 Identity bruker i tillegg ASP.NET Core Identity-tabeller for brukere og tilhørende autentiseringsdata. Ordrehistorikk ligger fortsatt i ordre-tabellene og knyttes til kontoen gjennom den bekreftede e-postadressen; ordre inneholder ikke en Identity-bruker-ID.
 
-## 8. Nyhetsbrevflyt
+## 8. Slik virker nyhetsbrevet
 
 Påmeldingsskjemaet krever aktivt samtykke. E-postadressen normaliseres før lagring, og databasen håndhever at hver adresse bare finnes én gang. Ved ny påmelding eller reaktivering lagres tidspunktet og teksten for samtykket, og det opprettes en ny abonnementsversjon.
 
@@ -281,7 +281,7 @@ sequenceDiagram
 
 Tokenet beskyttes med ASP.NET Core Data Protection. Avmeldingssiden endrer ikke abonnementet ved GET; kunden må bekrefte med POST. Tokenet kan bare brukes mens abonnenten er aktiv og versjonen fortsatt stemmer. En ny påmelding får en ny versjon, slik at eldre lenker ikke kan melde av det nye abonnementet. Hvis velkomst-e-posten ikke kan sendes, deaktiveres påmeldingen slik at kunden kan prøve igjen.
 
-## 9. Testing
+## 9. Slik testes appen
 
 - **NUnit:** Tester domeneregler, handlekurv, ordrebehandling og PostgreSQL-integrasjon. PostgreSQL-testene isolerer databasetilstanden i egne skjemaer.
 - **Playwright:** Chromium tester produktsøk og filtrering, handlekurv gjennom navigasjon og gjenoppretting fra Checkout-retur-URL. Testappen kjører i Development mot en dedikert testdatabase uten Stripe- eller e-posthemmeligheter.
@@ -289,7 +289,7 @@ Tokenet beskyttes med ASP.NET Core Data Protection. Avmeldingssiden endrer ikke 
 
 Se [testguiden](TESTING.md) for oppsett, kommandoer og testdatabasekrav.
 
-## 10. Designbeslutninger
+## 10. Hvorfor appen er bygget slik
 
 **ADR-1: Lagdelt arkitektur (Web, Domain, Infrastructure)**
 - *Valg:* Tre prosjekter der Domain ikke avhenger av noe.
@@ -336,7 +336,7 @@ Se [testguiden](TESTING.md) for oppsett, kommandoer og testdatabasekrav.
 - *Alternativ:* Google Fonts.
 - *Hvorfor:* Nettleseren slipper å kontakte en ekstern tjeneste for å vise siden, og skriften virker også når eksterne forespørsler er blokkert, som i nettlesertestene.
 
-## 11. Begrensninger og videre arbeid
+## 11. Dette mangler eller kan bli bedre
 
 - **Kaldstart:** Gratisplanen kan fortsatt gi kaldstart hvis ping-jobben feiler, tjenesten restartes eller gratisrammen er brukt opp.
 - **Databaseskjema:** Skjemaet versjoneres med EF Core-migreringer. Se [utrullingsguiden](DEPLOYMENT.md) før du starter appinstanser med nye migreringer.
