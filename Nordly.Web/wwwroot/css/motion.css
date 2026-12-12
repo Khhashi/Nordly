@@ -26,9 +26,8 @@
   .cart-bar-track > span { transition: width 0.7s var(--settle) 0.35s; }
   .cart-bar { animation: bar-in 0.45s var(--settle); view-transition-name: cart-bar; }
 
-  .category-panels a { transition: flex-grow 0.7s var(--settle); }
   .category-panels img { transition: transform 1.2s var(--settle); }
-  .category-panels a:hover img { transform: scale(1.04); }
+  .category-panels a:hover img, .category-panels a:focus-visible img { transform: scale(1.025); }
 
   .cart-drawer[open] { animation: drawer-in 0.45s var(--settle); }
   .cart-drawer[open]::backdrop { animation: fade-in 0.3s ease-out; }
