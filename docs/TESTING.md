@@ -1,18 +1,18 @@
-# Nordly – Testguide
+# Test Nordly
 
 **[README](../README.md)** | **[Arkitektur](ARCHITECTURE.md)** | **[Utrulling](DEPLOYMENT.md)**
 
-Denne guiden beskriver hvordan du kjører enhets-, PostgreSQL- og nettlesertestene lokalt. GitHub Actions bruker samme oppsett for pull requests.
+Denne guiden viser hvordan du kjører testene på din maskin. GitHub Actions kjører de samme testene når du åpner en pull request.
 
-## Forutsetninger
+## Du trenger
 
 - .NET 10 SDK
-- PostgreSQL for integrasjons- og nettlesertestene
+- PostgreSQL for database- og nettlesertestene
 - PowerShell 7 (`pwsh`) for å installere Chromium til Playwright
 
-## Kjør lokalt
+## Kjør testene lokalt
 
-Start PostgreSQL og opprett en egen testdatabase én gang:
+Start PostgreSQL og lag en egen testdatabase. Dette gjør du én gang:
 
 ```bash
 docker compose up -d
@@ -34,32 +34,28 @@ NORDLY_BROWSER_TEST_CONNECTION="Host=localhost;Port=5432;Database=nordly_test;Us
 dotnet test Nordly.sln
 ```
 
-## Hva testes
+## Hva testene sjekker
 
-- **NUnit:** Domeneregler, handlekurv, kurvlinjens total og fraktfremdrift, ordre, betaling, migreringer og PostgreSQL-integrasjon.
-- **Playwright:** Produktsøk og kategori, legge varer i handlekurven, endre antall i kurvpanelet, gjenopprette handlekurven etter Checkout-retur, fraktkalkulatoren, lenkene fra kundeservice og e-poststeget i innloggingen.
+- **NUnit:** Regler for varer og ordre, handlekurv, frakt, betaling, migreringer og PostgreSQL.
+- **Playwright:** Produktsøk, filter, handlekurv, endring av antall, retur fra betaling, fraktkalkulator, kundeservice-lenker og innlogging.
 
-Selve overgangen til Stripe testes ikke i nettleseren. Prøv «Kjøp nå» og «Betal» for hånd med en `sk_test_`-nøkkel når de endres. Det samme gjelder kodesteget i innloggingen, som trenger en Brevo-nøkkel for å sende koden.
+Nettlesertestene gjennomfører ikke en Stripe-betaling. Når du endrer «Kjøp nå» eller «Betal», må du prøve dem for hånd med en Stripe-testnøkkel som starter med `sk_test_`. Innloggingens e-postkode må også prøves for hånd. Det krever en Brevo-nøkkel.
 
-Playwright starter webappen i Development, kjører migreringene i testdatabasens standardskjema og blokkerer eksterne HTTPS-forespørsler. Ingen ekte betalinger, e-poster eller Stripe-/e-posthemmeligheter brukes.
+Playwright starter appen i Development-modus og bruker en egen testdatabase. Testene blokkerer eksterne HTTPS-kall. De bruker ikke ekte betalinger, sender ikke e-post og trenger ikke Stripe- eller e-postnøkler.
 
-## Databaseisolering
+## Bruk en egen testdatabase
 
-Bruk bare en dedikert testdatabase, aldri produksjon:
+Bruk bare en database som er laget for testing. Bruk aldri produksjonsdatabasen.
 
-- `NORDLY_TEST_MIGRATION_CONNECTION` brukes av PostgreSQL-integrasjonstestene. Hver test oppretter og sletter sitt eget tilfeldige skjema.
-- `NORDLY_BROWSER_TEST_CONNECTION` brukes av Playwright. Appen kjører migreringene i databasens standardskjema; denne testen deler derfor ikke database med utvikling eller produksjon.
+- `NORDLY_TEST_MIGRATION_CONNECTION` brukes av PostgreSQL-testene. Hver test får sitt eget midlertidige skjema.
+- `NORDLY_BROWSER_TEST_CONNECTION` brukes av Playwright. Den bruker databasens vanlige skjema.
 
-Variablene kan peke på samme `nordly_test`-database. PostgreSQL-integrasjonstestene bruker egne skjemaer, mens nettlesertesten bruker standardskjemaet.
+Begge verdiene kan peke på `nordly_test`. PostgreSQL-testene bruker egne skjemaer. Nettlesertestene bruker standardskjemaet.
 
 ## GitHub Actions
 
-`.github/workflows/ci.yml` kjører på hver pull request og på `main`:
+`.github/workflows/ci.yml` kjører på hver pull request og på `main`. Den kjører NUnit- og nettlesertestene med PostgreSQL 17 og Chromium, sjekker NuGet-pakker og bygger Docker-imaget. Bygget stopper hvis en pakke har en kjent sårbarhet med høy eller kritisk risiko.
 
-- NUnit- og nettlesertestene med PostgreSQL 17 og Chromium
-- Kontroll av NuGet-pakker. Jobben feiler ved kjente sårbarheter med alvorlighet høy eller kritisk
-- Bygging av Docker-imaget
+`.github/workflows/codeql.yml` ser etter sikkerhetsfeil i C#, JavaScript og workflowene. Dependabot foreslår oppdateringer av NuGet-pakker hver uke og av GitHub Actions hver måned.
 
-`.github/workflows/codeql.yml` leter etter sikkerhetsfeil i C#, JavaScript og workflowene. Dependabot foreslår oppdateringer av NuGet-pakker hver uke og av actions hver måned.
-
-Nettleser- og PostgreSQL-testene hoppes over lokalt hvis tilhørende databasevariabel ikke er satt.
+Hvis du ikke har satt opp en testdatabase, hoppes database- og nettlesertestene over.
