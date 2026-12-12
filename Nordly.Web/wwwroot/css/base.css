@@ -19,9 +19,9 @@
 /* Grunnlag */
 
 :root {
-  --green: #c2efbd;       /* knapper, valgt filter, toppfeltet */
-  --green-strong: #a3e39c; /* når man holder over */
-  --green-bright: #43b757; /* fraktlinjen */
+  --green: #dcefd8;       /* knapper, valgt filter, toppfeltet */
+  --green-strong: #c5e3bf; /* når man holder over */
+  --green-bright: #4d9560; /* fraktlinjen */
   --accent: #d63a17;      /* bare tilbud og feil */
   --ink: #1d2520;
   --muted: #5c665f;
@@ -112,7 +112,7 @@ p { margin: 0; text-wrap: pretty; }
 .footer-links a { color: inherit; padding: 0.3rem 0; text-decoration: none; }
 .footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 .footer-payment span, .footer-payment strong { display: block; }
-.footer-wordmark { color: var(--green); font-size: min(30vw, 26.5rem); font-weight: 600; grid-column: 1 / -1; height: 0.72em; letter-spacing: -0.07em; line-height: 0.82; margin: 1rem 0 -3.5rem -0.06em; overflow: hidden; user-select: none; }
+.footer-wordmark { color: var(--green); font-size: clamp(4rem, 16vw, 13rem); font-weight: 600; grid-column: 1 / -1; letter-spacing: -0.07em; line-height: 0.9; margin: 0.5rem 0 -2rem -0.06em; overflow: hidden; user-select: none; }
 .footer-payment strong { color: var(--ink); font-weight: 600; }
 
 /* Knapper og felt */
