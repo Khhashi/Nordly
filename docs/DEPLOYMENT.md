@@ -1,18 +1,20 @@
-# Nordly – Utrulling
+# Sett Nordly i drift
 
 **[README](../README.md)** | **[Arkitektur](ARCHITECTURE.md)** | **[Testguide](TESTING.md)**
 
-## Databaseskjema
+## Oppdater databasen
 
-EF Core-migreringene ligger i `Nordly.Infrastructure/Migrations`. Appen kjører ikke migreringer ved oppstart og stopper hvis databasen har ventende endringer. Migrer databasen før appversjonen startes.
+Databasemigreringene ligger i `Nordly.Infrastructure/Migrations`. Appen kjører ikke migreringer når den starter. Hvis databasen ikke er oppdatert, stopper appen.
 
-Den første migreringen er en additiv baseline. Den oppretter manglende tabeller og kolonner uten å slette eksisterende data, og kan brukes både på en tom database og på databasen som tidligere ble opprettet med `EnsureCreated` og oppstarts-SQL.
+Kjør migreringene før du starter den nye appversjonen.
 
-## Produksjonssetting
+Den første migreringen legger til tabeller og kolonner som mangler. Den sletter ikke data. Den virker både på en tom database og på en database som ble laget med `EnsureCreated` eller oppstarts-SQL.
 
-1. Kjør GitHub Actions-workflowen [Production database migrations](../.github/workflows/production-migrations.yml) fra `main`.
-2. Bekreft produksjonsmigreringen og legg `NORDLY_PRODUCTION_CONNECTION_STRING` i GitHub-miljøet `production`. Obligatorisk godkjenning anbefales.
-3. Workflowen bygger valgt `main`-commit og kjører migreringene. Den ruller ikke ut appen.
-4. Når migreringene er fullført, rull ut den samme commiten i Render.
+## Publiser en ny versjon
 
-For første oppsett kjøres workflowen mot en tom database. Ikke legg tilkoblingsstrengen i repoet, byggelogger eller chat.
+1. Kjør [workflowen for produksjonsmigreringer](../.github/workflows/production-migrations.yml) fra `main`.
+2. Bekreft migreringen. Legg `NORDLY_PRODUCTION_CONNECTION_STRING` i GitHub-miljøet `production`. Vi anbefaler at noen godkjenner dette steget.
+3. Workflowen bygger valgt commit fra `main` og oppdaterer databasen. Den publiserer ikke appen.
+4. Når migreringen er ferdig, publiser samme commit i Render.
+
+Ved første oppsett kjører du workflowen mot en tom database. Ikke legg databasetilkoblingen i repoet, byggelogger eller chat.
