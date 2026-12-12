@@ -341,17 +341,87 @@
 		openDrawer(link.href);
 	});
 
-	document.addEventListener('submit', async event => {
+	const updateCartCatalog = root => {
+        const catalog = root?.querySelector('[data-cart-catalog]');
+        if (!catalog) return;
+        const search = catalog.querySelector('[data-cart-catalog-search]');
+        const category = catalog.querySelector('[data-cart-catalog-category]');
+        const term = (search?.value || '').trim().toLocaleLowerCase('no');
+        const selectedCategory = category?.value || 'all';
+        const items = [...catalog.querySelectorAll('[data-cart-catalog-item]')];
+        let visible = 0;
+
+        items.forEach(item => {
+            const matches = (!term || item.dataset.search.includes(term))
+                && (selectedCategory === 'all' || item.dataset.category === selectedCategory);
+            item.hidden = !matches;
+            if (matches) visible += 1;
+        });
+
+        const count = catalog.querySelector('[data-cart-catalog-count]');
+        const empty = catalog.querySelector('[data-cart-catalog-empty]');
+        if (count) count.textContent = visible === 1 ? '1 produkt' : `${visible} produkter`;
+        if (empty) empty.hidden = visible !== 0;
+    };
+
+    document.addEventListener('click', event => {
+        const openButton = event.target.closest('[data-show-cart-catalog]');
+        const backButton = event.target.closest('[data-show-cart-suggestions]');
+        const root = event.target.closest('.cart-addons');
+        if (!root) return;
+
+        const suggestions = root.querySelector('[data-cart-suggestions]');
+        const catalog = root.querySelector('[data-cart-catalog]');
+        if (openButton && catalog && suggestions) {
+            suggestions.hidden = true;
+            catalog.hidden = false;
+            openButton.setAttribute('aria-expanded', 'true');
+            updateCartCatalog(root);
+            catalog.querySelector('[data-cart-catalog-search]')?.focus({ preventScroll: true });
+        } else if (backButton && catalog && suggestions) {
+            catalog.hidden = true;
+            suggestions.hidden = false;
+            root.querySelector('[data-show-cart-catalog]')?.setAttribute('aria-expanded', 'false');
+            root.querySelector('[data-show-cart-catalog]')?.focus({ preventScroll: true });
+        }
+    });
+
+    document.addEventListener('input', event => {
+        if (event.target.matches('[data-cart-catalog-search]')) updateCartCatalog(event.target.closest('.cart-addons'));
+    });
+    document.addEventListener('change', event => {
+        if (event.target.matches('[data-cart-catalog-category]')) updateCartCatalog(event.target.closest('.cart-addons'));
+    });
+
+    document.addEventListener('submit', async event => {
 		const form = event.target;
 		if (form.matches('.cart-suggestion-form')) {
 			event.preventDefault();
 			const inDrawer = form.closest('.cart-drawer') !== null;
+            const catalogState = form.closest('[data-cart-catalog]') ? {
+                search: form.closest('[data-cart-catalog]').querySelector('[data-cart-catalog-search]')?.value || '',
+                category: form.closest('[data-cart-catalog]').querySelector('[data-cart-catalog-category]')?.value || 'all'
+            } : null;
 			try {
 				const body = new FormData(form);
 				const page = await enqueueCart(() => loadCartPage(form.action, { method: 'POST', body }));
 				const quantities = readQuantities(page);
 				if (inDrawer) fillDrawer(page);
 				else document.querySelector('main').replaceWith(page.querySelector('main'));
+                if (catalogState) {
+                    const root = (inDrawer ? drawerBody : document.querySelector('main'))?.querySelector('.cart-addons');
+                    const suggestions = root?.querySelector('[data-cart-suggestions]');
+                    const catalog = root?.querySelector('[data-cart-catalog]');
+                    if (suggestions && catalog) {
+                        suggestions.hidden = true;
+                        catalog.hidden = false;
+                        const search = catalog.querySelector('[data-cart-catalog-search]');
+                        const category = catalog.querySelector('[data-cart-catalog-category]');
+                        if (search) search.value = catalogState.search;
+                        if (category) category.value = catalogState.category;
+                        updateCartCatalog(root);
+                    }
+                }
 				syncWithCartPage(page, quantities);
 			} catch {
 				window.location.reload();

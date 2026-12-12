@@ -114,31 +114,75 @@
                 @if (Model.SuggestedProducts.Any())
                 {
                     <section class="cart-addons" aria-labelledby="cart-addons-title">
-                        <div class="cart-addons-heading">
-                            <div>
-                                <span class="cart-addons-eyebrow">Passer godt sammen</span>
-                                <h2 id="cart-addons-title">Gjør kjøpet komplett</h2>
+                        <div data-cart-suggestions>
+                            <div class="cart-addons-heading">
+                                <div>
+                                    <span class="cart-addons-eyebrow">Passer godt sammen</span>
+                                    <h2 id="cart-addons-title">Gjør kjøpet komplett</h2>
+                                </div>
+                                <button class="cart-catalog-toggle" type="button" data-show-cart-catalog aria-expanded="false" aria-controls="cart-catalog">Se alle produkter</button>
                             </div>
-                            <a asp-page="/Index" asp-fragment="collection">Se alle produkter</a>
+                            <div class="cart-addons-list">
+                                @foreach (var product in Model.SuggestedProducts)
+                                {
+                                    <article class="cart-addon-card">
+                                        <a class="cart-addon-image" asp-page="/Products/Details" asp-route-id="@product.Id" aria-label="Se @product.Name">
+                                            <img src="@product.ImageUrl" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" />
+                                        </a>
+                                        <div class="cart-addon-info">
+                                            <a class="cart-addon-name" asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a>
+                                            <strong>@product.Price.ToString("N0") kr</strong>
+                                        </div>
+                                        <form class="cart-suggestion-form" method="post" asp-page-handler="AddSuggestedProduct">
+                                            <input type="hidden" name="productId" value="@product.Id" />
+                                            <button type="submit" aria-label="Legg @product.Name i handlekurven">Legg til <span aria-hidden="true">+</span></button>
+                                        </form>
+                                    </article>
+                                }
+                            </div>
                         </div>
-                        <div class="cart-addons-list">
-                            @foreach (var product in Model.SuggestedProducts)
-                            {
-                                <article class="cart-addon-card">
-                                    <a class="cart-addon-image" asp-page="/Products/Details" asp-route-id="@product.Id" aria-label="Se @product.Name">
-                                        <img src="@product.ImageUrl" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" />
-                                    </a>
-                                    <div class="cart-addon-info">
-                                        <a class="cart-addon-name" asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a>
-                                        <strong>@product.Price.ToString("N0") kr</strong>
-                                    </div>
-                                    <form class="cart-suggestion-form" method="post" asp-page-handler="AddSuggestedProduct">
-                                        <input type="hidden" name="productId" value="@product.Id" />
-                                        <button type="submit" aria-label="Legg @product.Name i handlekurven">Legg til <span aria-hidden="true">+</span></button>
-                                    </form>
-                                </article>
-                            }
-                        </div>
+                        <section class="cart-catalog" id="cart-catalog" data-cart-catalog aria-labelledby="cart-catalog-title" hidden>
+                            <div class="cart-catalog-heading">
+                                <div>
+                                    <span class="cart-addons-eyebrow">Nordlys utvalg</span>
+                                    <h2 id="cart-catalog-title">Alle produkter</h2>
+                                </div>
+                                <button class="cart-catalog-back" type="button" data-show-cart-suggestions>Til forslagene</button>
+                            </div>
+                            <div class="cart-catalog-filters">
+                                <label class="visually-hidden" for="cart-catalog-search">Søk i alle produkter</label>
+                                <input id="cart-catalog-search" type="search" placeholder="Søk etter produkt" autocomplete="off" data-cart-catalog-search />
+                                <label class="visually-hidden" for="cart-catalog-category">Filtrer på kategori</label>
+                                <select id="cart-catalog-category" data-cart-catalog-category>
+                                    <option value="all">Alle kategorier</option>
+                                    @foreach (var category in StorefrontCatalog.Products.Select(product => product.Category).Distinct().OrderBy(category => category))
+                                    {
+                                        <option value="@category">@category</option>
+                                    }
+                                </select>
+                            </div>
+                            <p class="cart-catalog-count" data-cart-catalog-count aria-live="polite">@StorefrontCatalog.Products.Count produkter</p>
+                            <div class="cart-catalog-list" data-cart-catalog-list>
+                                @foreach (var product in StorefrontCatalog.Products)
+                                {
+                                    <article class="cart-catalog-item" data-cart-catalog-item data-category="@product.Category" data-search="@($"{product.Name} {product.Category} {product.Description}".ToLowerInvariant())">
+                                        <a class="cart-addon-image" asp-page="/Products/Details" asp-route-id="@product.Id" aria-label="Se @product.Name">
+                                            <img src="@product.ImageUrl" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" />
+                                        </a>
+                                        <div class="cart-addon-info">
+                                            <span class="cart-item-category">@product.Category</span>
+                                            <a class="cart-addon-name" asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a>
+                                            <strong>@product.Price.ToString("N0") kr</strong>
+                                        </div>
+                                        <form class="cart-suggestion-form" method="post" asp-page-handler="AddSuggestedProduct">
+                                            <input type="hidden" name="productId" value="@product.Id" />
+                                            <button type="submit" aria-label="Legg @product.Name i handlekurven">Legg til <span aria-hidden="true">+</span></button>
+                                        </form>
+                                    </article>
+                                }
+                            </div>
+                            <p class="cart-catalog-empty" data-cart-catalog-empty hidden>Ingen produkter passer til søket.</p>
+                        </section>
                     </section>
                 }
             </section>
