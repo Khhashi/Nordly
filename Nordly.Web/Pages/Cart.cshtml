@@ -111,6 +111,36 @@
                         <form method="post" asp-page-handler="Remove"><input type="hidden" name="productId" value="@item.Product.Id" /><button class="remove-item" type="submit">Fjern</button></form>
                     </article>
                 }
+                @if (Model.SuggestedProducts.Any())
+                {
+                    <section class="cart-addons" aria-labelledby="cart-addons-title">
+                        <div class="cart-addons-heading">
+                            <div>
+                                <span class="cart-addons-eyebrow">Passer godt sammen</span>
+                                <h2 id="cart-addons-title">Gjør kjøpet komplett</h2>
+                            </div>
+                            <a asp-page="/Index">Se alle</a>
+                        </div>
+                        <div class="cart-addons-list">
+                            @foreach (var product in Model.SuggestedProducts)
+                            {
+                                <article class="cart-addon-card">
+                                    <a class="cart-addon-image" asp-page="/Products/Details" asp-route-id="@product.Id" aria-label="Se @product.Name">
+                                        <img src="@product.ImageUrl" alt="" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" loading="lazy" decoding="async" />
+                                    </a>
+                                    <div class="cart-addon-info">
+                                        <a class="cart-addon-name" asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a>
+                                        <strong>@product.Price.ToString("N0") kr</strong>
+                                        <form class="cart-suggestion-form" method="post" asp-page-handler="AddSuggestedProduct">
+                                            <input type="hidden" name="productId" value="@product.Id" />
+                                            <button type="submit" aria-label="Legg @product.Name i handlekurven">Legg til <span aria-hidden="true">+</span></button>
+                                        </form>
+                                    </div>
+                                </article>
+                            }
+                        </div>
+                    </section>
+                }
             </section>
             <aside class="checkout-panel">
                 <h2>Din ordre</h2>

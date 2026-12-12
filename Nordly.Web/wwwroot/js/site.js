@@ -312,6 +312,21 @@
 
 	document.addEventListener('submit', async event => {
 		const form = event.target;
+		if (form.matches('.cart-suggestion-form')) {
+			event.preventDefault();
+			const inDrawer = form.closest('.cart-drawer') !== null;
+			try {
+				const body = new FormData(form);
+				const page = await enqueueCart(() => loadCartPage(form.action, { method: 'POST', body }));
+				const quantities = readQuantities(page);
+				if (inDrawer) fillDrawer(page);
+				else document.querySelector('main').replaceWith(page.querySelector('main'));
+				syncWithCartPage(page, quantities);
+			} catch {
+				window.location.reload();
+			}
+			return;
+		}
 		if (!form.closest('.cart-item')) return;
 		event.preventDefault();
 		const inDrawer = form.closest('.cart-drawer') !== null;

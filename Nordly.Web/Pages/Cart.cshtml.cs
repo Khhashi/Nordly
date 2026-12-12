@@ -19,7 +19,20 @@ public class CartModel : PageModel
     }
 
     public List<CartViewItem> Items { get; private set; } = new();
-    public IReadOnlyList<StoreProduct> SuggestedProducts => StorefrontCatalog.Products.Take(4).ToArray();
+    public IReadOnlyList<StoreProduct> SuggestedProducts
+    {
+        get
+        {
+            var inCart = Items.Select(item => item.Product.Id).ToHashSet();
+            var categories = Items.Select(item => item.Product.Category).ToHashSet(StringComparer.Ordinal);
+
+            return StorefrontCatalog.Products
+                .Where(product => !inCart.Contains(product.Id))
+                .OrderByDescending(product => categories.Contains(product.Category))
+                .Take(4)
+                .ToArray();
+        }
+    }
     public decimal Total => Items.Sum(item => item.Product.Price * item.Quantity);
     public decimal FreeShippingThreshold => ShippingPolicy.FreeShippingThreshold;
     public decimal FreeShippingProgressValue => ShippingPolicy.CalculateFreeShippingProgressValue(Total);
