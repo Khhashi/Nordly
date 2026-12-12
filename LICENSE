@@ -1,21 +1,11 @@
-MIT License
+MIT-lisens
 
-Copyright (c) 2026 Khalid Hashi
+Copyright © 2026 Khalid Hashi
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Dette er den norske teksten til MIT-lisensen. Den engelske originalen er tilgjengelig i [LICENSE.en.md](LICENSE.en.md).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Tillatelse gis herved kostnadsfritt til enhver som mottar en kopi av denne programvaren og tilhørende dokumentasjonsfiler («Programvaren»), til å bruke, kopiere, endre, slå sammen, publisere, distribuere, viderelisensiere og/eller selge kopier av Programvaren, og til å tillate personer som Programvaren leveres til, å gjøre det samme, på følgende vilkår:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Opphavsrettsmerknaden ovenfor og denne tillatelsesmerknaden skal følge med alle kopier eller vesentlige deler av Programvaren.
+
+PROGRAMVAREN LEVERES «SOM DEN ER», UTEN GARANTI AV NOE SLAG, UTTRYKKELIG ELLER UNDERFORSTÅTT, INKLUDERT, MEN IKKE BEGRENSET TIL, GARANTIER OM SALGBARHET, EGNETHET FOR ET BESTEMT FORMÅL OG IKKE-KRENKELSE. FORFATTERNE ELLER RETTIGHETSHAVERNE ER IKKE I NOE TILFELLE ANSVARLIGE FOR KRAV, SKADER ELLER ANNET ANSVAR, ENTEN I KONTRAKT, ERSTATNINGSRETT ELLER PÅ ANNEN MÅTE, SOM OPPSTÅR AV, SOM FØLGE AV ELLER I FORBINDELSE MED PROGRAMVAREN ELLER BRUKEN AV PROGRAMVAREN.
