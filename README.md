@@ -19,12 +19,12 @@ Nordly er en demo. Ingen varer selges eller sendes, så ikke oppgi ekte person- 
 
 ## Grensesnitt
 
-Skjermbilder fra den nyeste versjonen av butikken. Klikk på et bilde for å åpne live-demoen.
+Klikk på nettbildet for å se videoen i full kvalitet. Mobilbildet åpner live-demoen.
 
 <table>
   <tr><th width="50%">Nett</th><th width="50%">Mobil</th></tr>
   <tr>
-    <td align="center"><a href="https://ordermanager-8ym2.onrender.com"><img src="docs/screenshots/readme/nett-ny.jpg" alt="Den oppdaterte Nordly-forsiden på bred skjerm" width="100%" /></a></td>
+    <td align="center"><a href="docs/screenshots/readme/nett-omvisning.mp4"><img src="docs/screenshots/readme/nett-ny.jpg" alt="Den oppdaterte Nordly-forsiden på bred skjerm" width="100%" /></a></td>
     <td align="center"><a href="https://ordermanager-8ym2.onrender.com"><img src="docs/screenshots/readme/mobil-ny.jpg" alt="Den oppdaterte Nordly-forsiden på mobil" width="240" /></a></td>
   </tr>
 </table>
