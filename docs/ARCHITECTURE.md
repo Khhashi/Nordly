@@ -27,6 +27,7 @@ Nordly er en nettbutikk der kunden legger varer i handlekurven, betaler med Stri
 | Funksjonelt | Kunden kan logge inn med en e-postkode og se ordre knyttet til verifisert e-post |
 | Funksjonelt | Fri frakt fra 800 kr, ellers 79 kr |
 | Funksjonelt | Kunden ser total med frakt og beløpet som gjenstår til fri frakt mens hen handler |
+| Funksjonelt | Kunden kan åpne hele produktutvalget i sidekurven og søke eller filtrere på kategori uten å forlate siden |
 | Funksjonelt | Kunden kan gå rett til betaling fra produktsiden og fra kurvlinjen |
 | Funksjonelt | Kunden kan melde seg på nyhetsbrev med dokumentert samtykke og får én velkomst-e-post med avmeldingslenke |
 | Funksjonelt | Avmelding krever bekreftelse, og en tidligere avmeldt kunde kan melde seg på igjen med nytt samtykke |
@@ -121,7 +122,7 @@ Sidene lages på serveren med Razor Pages. `wwwroot/js/site.js` legger på søk,
 
 Farger og hjørner settes bare som variabler øverst i `base.css`.
 
-`CartSummary` regner ut antall, total med frakt og fremdrift mot fri frakt. Den brukes både når siden lages og i JSON-svaret når en vare legges i kurven, så tallene er like begge steder. Kurvpanelet henter innholdet fra `/Cart`.
+`CartSummary` regner ut antall, total med frakt og fremdrift mot fri frakt. Den brukes både når siden lages og i JSON-svaret når en vare legges i kurven, så tallene er like begge steder. Kurvpanelet henter innholdet fra `/Cart`. Når kunden velger «Se alle produkter», viser `site.js` hele sortimentet i samme panel. Søkefeltet filtrerer på navn, kategori og beskrivelse, og kategorifilteret virker sammen med søket. Etter at en vare legges til, lastes kurvinnholdet på nytt mens søket, kategorien og den åpne produktlisten beholdes. Dette utvidede produktutvalget krever JavaScript; den vanlige handlekurvsiden på `/Cart` er fortsatt tilgjengelig uten JavaScript.
 
 ## 5. Betalingsflyt
 
@@ -326,9 +327,9 @@ Se [testguiden](TESTING.md) for oppsett, kommandoer og testdatabasekrav.
 - *Hvorfor:* Containeren hos Render mister disken ved hver omstart og deploy. Da ble nøklene nye, og skjemaer som var åpne i nettleseren feilet med 400. Med nøklene i databasen overlever de omstart.
 
 **ADR-8: Kurvpanelet bygger på `/Cart`**
-- *Valg:* Panelet henter den vanlige handlekurvsiden og viser innholdet fra den.
-- *Alternativ:* Et eget API og egen visning i JavaScript.
-- *Hvorfor:* Handlekurven finnes bare ett sted i koden. Uten JavaScript, eller hvis hentingen feiler, kommer kunden til `/Cart` i stedet.
+- *Valg:* Panelet henter den vanlige handlekurvsiden og viser innholdet fra den. JavaScript håndterer åpning av hele produktutvalget, søk og kategorifilter i panelet.
+- *Alternativ:* Et eget API og en separat handlekurvvisning i JavaScript.
+- *Hvorfor:* Handlekurvdata og visning finnes bare ett sted i koden. Hvis hentingen feiler, kan kunden fortsatt bruke `/Cart`. Den vanlige handlekurven og betalingen virker uten JavaScript; den utvidede produktlisten i panelet krever JavaScript.
 
 **ADR-9: Skriften ligger i prosjektet**
 - *Valg:* Schibsted Grotesk serveres fra `wwwroot/fonts`.
