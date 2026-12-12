@@ -6,9 +6,9 @@
 	const photoTransitionName = 'product-photo';
 	let transitionImage = null;
 	document.addEventListener('click', event => {
-		const link = event.target.closest('.product-card a, .hero-visual a, .hero-scene');
+		const link = event.target.closest('.product-card a, .hero-scene');
 		if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return;
-		const image = link.closest('.product-card, .hero-visual, .hero-scene')?.querySelector('img');
+		const image = link.closest('.product-card, .hero-scene')?.querySelector('img');
 		if (!image) return;
 		const mainImage = document.querySelector('[data-gallery-main]');
 		if (mainImage) mainImage.style.viewTransitionName = 'none';
@@ -50,18 +50,49 @@
 	});
 
 	const copyButton = document.querySelector('[data-copy]');
-	if (copyButton && navigator.clipboard) {
-		const label = copyButton.firstElementChild;
+	if (copyButton) {
+		const label = copyButton.querySelector('[data-copy-label]');
+		const status = document.querySelector('[data-copy-status]');
+		let resetTimer;
 		copyButton.hidden = false;
 		copyButton.addEventListener('click', async () => {
+			copyButton.disabled = true;
+			window.clearTimeout(resetTimer);
 			try {
-				await navigator.clipboard.writeText(copyButton.dataset.copy);
+				if (navigator.clipboard?.writeText) {
+					try {
+						await navigator.clipboard.writeText(copyButton.dataset.copy);
+					} catch {
+						copyWithSelection(copyButton.dataset.copy);
+					}
+				} else {
+					copyWithSelection(copyButton.dataset.copy);
+				}
 				label.textContent = 'Kopiert';
+				status.textContent = 'E-postadressen er kopiert.';
 			} catch {
-				label.textContent = 'Kunne ikke kopiere';
+				label.textContent = 'Prøv igjen';
+				status.textContent = 'Kunne ikke kopiere adressen. Du kan markere og kopiere e-postadressen over.';
+			} finally {
+				copyButton.disabled = false;
+				resetTimer = window.setTimeout(() => {
+					label.textContent = 'Kopier adressen';
+					status.textContent = '';
+				}, 2500);
 			}
-			window.setTimeout(() => { label.textContent = 'Kopier adressen'; }, 2500);
 		});
+	}
+
+	function copyWithSelection(value) {
+		const field = document.createElement('textarea');
+		field.value = value;
+		field.setAttribute('readonly', '');
+		field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+		document.body.appendChild(field);
+		field.select();
+		const copied = document.execCommand('copy');
+		field.remove();
+		if (!copied) throw new Error('Kopiering støttes ikke i denne nettleseren.');
 	}
 
 	// Viser hvor varen havner: bildet flyr til kurvlinjen.
