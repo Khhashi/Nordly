@@ -131,11 +131,11 @@
                                     <div class="cart-addon-info">
                                         <a class="cart-addon-name" asp-page="/Products/Details" asp-route-id="@product.Id">@product.Name</a>
                                         <strong>@product.Price.ToString("N0") kr</strong>
-                                        <form class="cart-suggestion-form" method="post" asp-page-handler="AddSuggestedProduct">
-                                            <input type="hidden" name="productId" value="@product.Id" />
-                                            <button type="submit" aria-label="Legg @product.Name i handlekurven">Legg til <span aria-hidden="true">+</span></button>
-                                        </form>
                                     </div>
+                                    <form class="cart-suggestion-form" method="post" asp-page-handler="AddSuggestedProduct">
+                                        <input type="hidden" name="productId" value="@product.Id" />
+                                        <button type="submit" aria-label="Legg @product.Name i handlekurven">Legg til <span aria-hidden="true">+</span></button>
+                                    </form>
                                 </article>
                             }
                         </div>
