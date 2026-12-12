@@ -1,8 +1,8 @@
-# Bildekilder
+# Bilder og skrifttype
 
-Produktbildene er lokale JPEG-kopier av fotografier fra Pexels. De brukes som illustrasjoner i butikkdemoen, ikke som dokumentasjon av varer som faktisk selges. Demoproduktene beholder derfor demo-merking og informasjon om at de ikke er til salgs.
+Produktbildene er JPEG-kopier av bilder fra Pexels. De er illustrasjoner i en butikkdemo. De viser ikke varer som faktisk selges. Varer som bare er til demo, er merket i appen.
 
-| Produkt | Lokal fil | Kilde |
+| Produkt | Fil i prosjektet | Bildekilde |
 |---|---|---|
 | Alba keramikk kopp | `Nordly.Web/wwwroot/images/products/alba-ceramic-mug.jpg` | [Pexels 6312177](https://www.pexels.com/photo/6312177/) |
 | Sora serveringsskål (demo) | `Nordly.Web/wwwroot/images/demo/kitchen-bowl.jpg` | [Pexels 3847437](https://www.pexels.com/photo/3847437/) |
@@ -22,12 +22,12 @@ Produktbildene er lokale JPEG-kopier av fotografier fra Pexels. De brukes som il
 | Casa linputt | `Nordly.Web/wwwroot/images/products/linen-cushion.jpg` | [Pexels 6762494](https://www.pexels.com/photo/6762494/) |
 | Raku oppbevaringsboks | `Nordly.Web/wwwroot/images/products/storage-box.jpg` | [Pexels 41028251](https://www.pexels.com/photo/41028251/) |
 
-Toppbildet på forsiden, `Nordly.Web/wwwroot/images/hero/woven-shoulder-bag.webp`, er en frilagt utgave av bildet av Flettet skulderveske (Pexels 8356227). Byttes varen i toppen, må dette bildet byttes også.
+Toppbildet på forsiden, `Nordly.Web/wwwroot/images/hero/woven-shoulder-bag.webp`, er laget fra bildet av Flettet skulderveske (Pexels 8356227). Bytter du varen øverst, må du også bytte dette bildet.
 
-Pexels-bildene kan brukes gratis, også kommersielt, uten krav om kreditering. Se [Pexels-lisensen](https://www.pexels.com/license/). Reservebildet `Nordly.Web/wwwroot/images/demo/product-placeholder.svg` beholdes for bilder som ikke kan lastes.
+Du kan bruke Pexels-bildene gratis, også i kommersielle prosjekter. Du trenger ikke oppgi kilden. Les [Pexels-lisensen](https://www.pexels.com/license/).
 
-Produktbilder har produktnavnet som alternativ tekst. Bilder i kategorifeltene har tom alternativ tekst fordi den synlige teksten beskriver lenken.
+Reservebildet `Nordly.Web/wwwroot/images/demo/product-placeholder.svg` brukes hvis et produktbilde ikke kan lastes. Produktbilder har produktnavnet som alternativ tekst. Kategoribilder har tom alternativ tekst fordi teksten ved bildet allerede beskriver lenken.
 
-## Skrift
+## Skrifttype
 
-Schibsted Grotesk ligger i `Nordly.Web/wwwroot/fonts` og er lisensiert under SIL Open Font License 1.1. Lisensen ligger i `OFL.txt` i samme mappe.
+Schibsted Grotesk ligger i `Nordly.Web/wwwroot/fonts`. Skrifttypen bruker SIL Open Font License 1.1. Lisensen ligger i `OFL.txt` i samme mappe.
