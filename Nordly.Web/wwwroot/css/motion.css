@@ -13,7 +13,7 @@
   .hero-copy h1 span:nth-child(2) { animation-delay: 0.2s; }
   .hero-copy p { animation-delay: 0.32s; }
   .hero-actions { animation-delay: 0.4s; }
-  .hero-visual, .hero-tag { animation: rise-in 0.8s var(--settle) 0.8s backwards; }
+  .hero-tag { animation: rise-in 0.8s var(--settle) 0.8s backwards; }
   .info-hero img { animation: scene-in 1.2s var(--settle) backwards; }
   .info-hero-copy > * { animation: rise-in 0.8s var(--settle) backwards; }
   .info-hero-copy > :nth-child(2) { animation-delay: 0.08s; }
@@ -26,9 +26,8 @@
   .cart-bar-track > span { transition: width 0.7s var(--settle) 0.35s; }
   .cart-bar { animation: bar-in 0.45s var(--settle); view-transition-name: cart-bar; }
 
-  .category-panels a { transition: flex-grow 0.7s var(--settle); }
   .category-panels img { transition: transform 1.2s var(--settle); }
-  .category-panels a:hover img { transform: scale(1.04); }
+  .category-panels a:hover img, .category-panels a:focus-visible img { transform: scale(1.025); }
 
   .cart-drawer[open] { animation: drawer-in 0.45s var(--settle); }
   .cart-drawer[open]::backdrop { animation: fade-in 0.3s ease-out; }
