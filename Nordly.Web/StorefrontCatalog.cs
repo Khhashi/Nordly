@@ -63,7 +63,7 @@ public static class StorefrontCatalog
         StoreProduct.Create("Mori notatbok", "Kontor", "En taktil notatbok for lister, skisser og løse idéer.", 179, "/images/products/notebook.jpg", "Ny"),
         StoreProduct.Create("Sora lykt", "Hjem", "Et varmt, dempet lys til lange kvelder.", 329, "/images/products/lantern.jpg", "Bestselger"),
         StoreProduct.Create("Milo reisekrus", "Kjøkken", "Et balansert, lekkasjekontrollert krus for morgenen på farten.", 349, "/images/products/travel-mug.jpg"),
-        StoreProduct.Create("Milo reisekrus – skoggrønn", "Kjøkken", "Samme gode reisekrus i en dyp grønn tone, klart for morgenen på farten.", 369, "/images/products/travel-mug.jpg", "Ny"),
+        StoreProduct.Create("Milo reisekrus – skoggrønn", "Tilbehør", "Samme gode reisekrus i en dyp grønn tone, klart for morgenen på farten.", 369, "/images/products/milo-travel-mug-forest.jpg", "Ny"),
         StoreProduct.Create("Arco leselampe", "Kontor", "Et fokusert lys for sider, skisser og sen arbeidstid.", 799, "/images/products/reading-lamp.jpg", "Ny"),
         StoreProduct.Create("Casa linputt", "Hjem", "Vasket lintekstur i en rolig, hverdagsskapende form.", 299, "/images/products/linen-cushion.jpg", "-15%", 349),
         StoreProduct.Create("Raku oppbevaringsboks", "Objekter", "En liten eikeboks for det som er verdt å ha nærme.", 449, "/images/products/storage-box.jpg")
