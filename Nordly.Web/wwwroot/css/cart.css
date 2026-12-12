@@ -49,6 +49,7 @@ main:has(.cart-layout) { background: var(--mist-light); }
 .cart-items > .cart-addons { grid-column: 1 / -1; }
 .cart-items > .cart-addons .cart-addons-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cart-items > .cart-addons .cart-addon-card { grid-template-columns: 4rem minmax(0, 1fr); }
+.cart-drawer .cart-items > .cart-addons .cart-addons-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cart-item { align-items: center; background: var(--white); border-radius: var(--radius-photo); display: grid; gap: 1.25rem; grid-template-columns: 7rem minmax(0, 1fr) auto 5rem auto; padding: 0.75rem 1.5rem 0.75rem 0.75rem; }
 .cart-item > img { aspect-ratio: 1; border-radius: var(--radius); object-fit: cover; width: 100%; }
 .cart-item-category { color: var(--muted); font-size: 0.875rem; }
