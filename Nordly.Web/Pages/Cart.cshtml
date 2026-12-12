@@ -119,7 +119,7 @@
                                 <span class="cart-addons-eyebrow">Passer godt sammen</span>
                                 <h2 id="cart-addons-title">Gjør kjøpet komplett</h2>
                             </div>
-                            <a asp-page="/Index">Se alle</a>
+                            <a asp-page="/Index" asp-fragment="collection">Se alle produkter</a>
                         </div>
                         <div class="cart-addons-list">
                             @foreach (var product in Model.SuggestedProducts)
