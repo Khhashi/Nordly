@@ -116,7 +116,8 @@ Se [arkitekturdokumentet](docs/ARCHITECTURE.md) for systemdiagrammer, betalingsf
 - **[Testguide](docs/TESTING.md)** – Lokal kjøring og CI
 - **[Utrulling](docs/DEPLOYMENT.md)** – Migreringer og produksjonssetting
 - **[Bidragsguide](CONTRIBUTING.md)** – Hvordan bidra til prosjektet
+- **[Retningslinjer for god oppførsel](CODE_OF_CONDUCT.md)** – Regler for fellesskapet
 - **[Sikkerhetspolicy](SECURITY.md)** – Rapporter sårbarheter
 - **[Endringslogg](CHANGELOG.md)** – Versjonshistorikk
-- **[Lisens](LICENSE)** – MIT
+- **[MIT-lisens på norsk](LICENSE)** ([engelsk original](LICENSE.en.md))
 - **[Bildekilder](docs/IMAGE-SOURCES.md)** – Produktbilder fra Pexels og skrift
