@@ -2,9 +2,8 @@
 @model IndexModel
 @{
 	ViewData["Title"] = "Butikk";
-	var hero = Model.Products[0];
 	// Toppbildet er en frilagt utgave av produktbildet. Byttes varen, må bildet byttes også.
-	var scene = Model.Products.FirstOrDefault(product => product.Name == "Flettet skulderveske") ?? hero;
+	var scene = Model.Products.FirstOrDefault(product => product.Name == "Flettet skulderveske") ?? Model.Products[0];
 	// Bildet som viser hver kategori best. Mangler varen, brukes den første i kategorien.
 	string[] categoryFaces = ["Sora serveringsskål (demo)", "Kompakt handlenett", "Kiyo røkelsesholder", "Noma skrivebordsbrett", "Forma ullteppe"];
 	var categories = Model.Products
@@ -31,12 +30,6 @@
 				<a class="hero-secondary" href="#new-arrivals" data-product-filter="new">Se nyheter</a>
 			</div>
 		</div>
-		<figure class="hero-visual">
-			<a asp-page="/Products/Details" asp-route-id="@hero.Id">
-				<img src="@hero.ImageUrl" alt="@hero.Name" data-fallback-src="@StorefrontCatalog.FallbackImageUrl" />
-				<span><strong>@hero.Name</strong> @hero.Price.ToString("N0") kr</span>
-			</a>
-		</figure>
 	</div>
 </section>
 

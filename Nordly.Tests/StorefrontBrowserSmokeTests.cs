@@ -114,7 +114,8 @@ public sealed class StorefrontBrowserSmokeTests : PageTest
         await Page.RouteAsync($"**{product.ImageUrl}", route => route.AbortAsync());
         await Page.GotoAsync(_baseUrl);
 
-        var image = Page.Locator(".hero-visual img");
+        var image = Page.Locator("#collection .product-card:first-child img");
+        await image.ScrollIntoViewIfNeededAsync();
         await Expect(image).ToHaveAttributeAsync("src", StorefrontCatalog.FallbackImageUrl);
         await Expect(image).ToHaveAttributeAsync("alt", product.Name);
         Assert.That(await image.EvaluateAsync<int>("image => image.naturalWidth"), Is.GreaterThan(0));
