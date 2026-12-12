@@ -98,7 +98,7 @@
 .category-tab:hover, .filter-tab:hover { background: var(--mist); }
 .category-tab.active, .filter-tab.active { background: var(--green); color: var(--ink); }
 
-.product-grid { display: grid; gap: 2.75rem 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-grid { display: grid; gap: 2.5rem 1.25rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .product-grid:focus { outline: 0; }
 .product-card { display: flex; flex-direction: column; }
 .product-image-wrap { background: var(--mist); border-radius: var(--radius-photo); overflow: hidden; position: relative; }
@@ -147,6 +147,7 @@
   .hero-actions { margin-top: 1.25rem; }
   .category-panels { height: auto; overflow-x: auto; padding: 0.75rem var(--gutter) 0; scroll-padding-inline: var(--gutter); scroll-snap-type: x mandatory; scrollbar-width: none; }
   .category-panels a, .category-panels a:hover, .category-panels a:focus-visible { aspect-ratio: 4 / 5; flex: 0 0 62vw; max-width: 18rem; scroll-snap-align: start; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog-header { align-items: stretch; flex-direction: column; }
   .search-field-wrap { flex: 1; min-width: 0; }
   .search-field input { width: 100%; }
