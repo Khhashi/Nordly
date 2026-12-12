@@ -19,9 +19,9 @@
 /* Grunnlag */
 
 :root {
-  --green: #c2efbd;       /* knapper, valgt filter, toppfeltet */
-  --green-strong: #a3e39c; /* når man holder over */
-  --green-bright: #43b757; /* fraktlinjen */
+  --green: #dcefd8;       /* knapper, valgt filter, toppfeltet */
+  --green-strong: #c5e3bf; /* når man holder over */
+  --green-bright: #4d9560; /* fraktlinjen */
   --accent: #d63a17;      /* bare tilbud og feil */
   --ink: #1d2520;
   --muted: #5c665f;
