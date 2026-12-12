@@ -1,6 +1,6 @@
 # Bidra til Nordly
 
-Takk for at du vil bidra! Her er det du trenger for å komme i gang.
+Takk for at du vil bidra. Slik kommer du i gang.
 
 ## Kom i gang
 
@@ -12,45 +12,40 @@ Takk for at du vil bidra! Her er det du trenger for å komme i gang.
    cd Nordly
    ```
 
-3. Følg [Kjør lokalt](README.md#kjør-lokalt) i README.
+3. Følg [veiledningen for å kjøre appen lokalt](README.md#kjør-nordly-på-din-maskin).
 
-## Slik jobber vi
+## Slik jobber du
 
-1. Finn eller opprett en issue som beskriver hva som skal endres.
+1. Finn en issue som beskriver oppgaven, eller lag en ny.
 2. Lag en egen gren:
 
    ```bash
    git checkout -b feature/kort-beskrivelse
    ```
 
-3. Gjør endringen, og legg til tester for ny funksjonalitet.
-4. Kjør testene. Se [testguiden](docs/TESTING.md) for testdatabase og nettleser:
-
-   ```bash
-   dotnet test
-   ```
-
-5. Åpne en pull request som lukker issuen.
+3. Gjør endringen. Legg til tester for ny funksjonalitet.
+4. Kjør testene med `dotnet test`. Se [testguiden](docs/TESTING.md) for oppsett av database og nettlesertester.
+5. Åpne en pull request som viser til issuen.
 
 ## Pull requests
 
-- Én issue per pull request
-- Hold endringen liten, helst under 300 linjer
-- Skriv hva som er endret og hvorfor
-- Oppdater dokumentasjonen når noe endrer seg
-- Alle sjekkene i GitHub Actions må være grønne
+- Hold hver pull request til én issue når det passer.
+- Hold endringen liten, helst under 300 linjer.
+- Skriv hva du endret og hvorfor.
+- Oppdater dokumentasjonen når det trengs.
+- Sørg for at GitHub Actions-sjekkene består.
 
 ## Kode
 
-- Forretningsregler hører hjemme i `Nordly.Domain`, uten database eller nettverk
-- Farger og hjørner settes som variabler i `base.css`
-- Handlekurv og betaling skal virke uten JavaScript
-- Animasjoner skal være av for brukere som har valgt redusert bevegelse
-- Forklar det som ikke er opplagt, ikke det koden allerede sier
+- Regler for ordre og frakt hører hjemme i `Nordly.Domain`. Denne delen skal ikke bruke database eller nettverk.
+- Farger og hjørner settes i `base.css`.
+- Handlekurv og betaling skal virke uten JavaScript.
+- Slå av animasjoner for brukere som har valgt mindre bevegelse.
+- Kommenter bare kode som trenger ekstra forklaring.
 
-## Commits
+## Commit-meldinger
 
-Skriv korte meldinger på norsk som sier hva endringen gjør:
+Skriv korte meldinger på norsk som forklarer endringen:
 
 ```
 Legg til Kjøp nå på produktsiden
@@ -59,4 +54,6 @@ Hindre negativt antall i handlekurven
 
 ## Feil og forslag
 
-Sjekk om det finnes en issue fra før. Ta med hva som skjedde, hva du ventet og hvordan feilen gjenskapes. Sårbarheter meldes etter [sikkerhetspolicyen](SECURITY.md), ikke i en offentlig issue.
+Søk etter en eksisterende issue før du lager en ny. Skriv hva som skjedde, hva du ventet skulle skje og hvordan feilen kan gjenskapes.
+
+Meld sikkerhetsfeil etter [sikkerhetspolicyen](SECURITY.md). Ikke legg slike detaljer i en offentlig issue.

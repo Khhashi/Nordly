@@ -1,12 +1,12 @@
-## Hva er endret
+## Hva er endret?
 
-## Hvorfor
+## Hvorfor?
 
-Closes #
+Lukker #
 
 ## Sjekkliste
 
-- [ ] Testene går gjennom, og ny funksjonalitet har tester
-- [ ] Prøvd på mobil og PC
-- [ ] Ingen hemmeligheter eller personopplysninger i koden
-- [ ] Dokumentasjonen stemmer
+- [ ] Testene går gjennom. Ny funksjonalitet har tester.
+- [ ] Endringen er prøvd på mobil og PC.
+- [ ] Koden inneholder ikke hemmeligheter eller personopplysninger.
+- [ ] Dokumentasjonen er oppdatert.

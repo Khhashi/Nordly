@@ -1,19 +1,19 @@
 # Regler for oppførsel
 
-Alle skal kunne delta i Nordly uten å bli trakassert eller diskriminert.
+Alle skal kunne delta i Nordly uten trakassering eller diskriminering.
 
-## Vi ønsker
+## Slik vil vi ha det
 
-- Vennlig og inkluderende språk
-- Respekt for andres meninger og erfaringer
-- Saklig kritikk, og vilje til å ta imot den
+- Snakk vennlig og inkluderende.
+- Respekter andres meninger og erfaringer.
+- Gi saklige tilbakemeldinger, og ta imot tilbakemeldinger.
 
-## Vi godtar ikke
+## Dette godtar vi ikke
 
-- Trakassering, trusler eller diskriminering
-- Personangrep og nedsettende kommentarer
-- Deling av andres private opplysninger uten samtykke
+- Trakassering, trusler eller diskriminering.
+- Personangrep eller nedsettende kommentarer.
+- Å dele andres private opplysninger uten samtykke.
 
-## Hvis noe skjer
+## Meld fra
 
-Ta kontakt med [eieren av prosjektet](https://github.com/Khhashi). Brudd kan føre til advarsel, sletting av innhold eller utestengelse.
+Ta kontakt med [prosjekteieren](https://github.com/Khhashi). Brudd på reglene kan føre til advarsel, sletting av innhold eller utestengelse.

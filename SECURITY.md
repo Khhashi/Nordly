@@ -1,63 +1,63 @@
-# Sikkerhetspolicy
+# Sikkerhet
 
-## Melde fra om en sårbarhet
+## Meld fra om en sikkerhetsfeil
 
-Ikke legg detaljer om sårbarheten i en offentlig issue.
+Ikke legg detaljer om feilen i en offentlig issue.
 
-1. Bruk **Report a vulnerability** under [Security](https://github.com/Khhashi/Nordly/security), hvis valget er tilgjengelig.
-2. Ellers kan du åpne en issue der du ber om privat kontakt, uten å beskrive sårbarheten.
+1. Hvis du kan, bruk **Report a vulnerability** under [Security](https://github.com/Khhashi/Nordly/security).
+2. Hvis valget ikke vises, opprett en issue og be om privat kontakt. Ikke beskriv feilen der.
 
-Ta med hva som kan skje, hvordan det gjenskapes og eventuelt forslag til løsning.
+Fortell hva som kan skje, hvordan feilen kan gjenskapes, og gjerne hvordan den kan løses.
 
-## Slik er appen sikret
+## Slik beskytter Nordly appen
 
 ### Betaling
-- Kortopplysninger skrives inn hos Stripe og er aldri innom Nordly
-- Appen starter ikke med Stripe-nøkler som ikke er testnøkler
-- Webhooks godtas bare med gyldig signatur fra Stripe
-- Priser og frakt regnes ut på serveren
-- En unik indeks på Checkout-ID hindrer at én betaling gir flere ordre
+- Kunden skriver inn kortopplysninger hos Stripe. Nordly får dem aldri.
+- Appen godtar bare Stripe-testnøkler.
+- Stripe-bekreftelser godtas bare når signaturen er gyldig.
+- Serveren regner ut pris og frakt.
+- En unik Checkout-ID hindrer at samme betaling lager flere ordre.
 
 ### Innlogging og tilgang
-- Kunden logger inn med engangskode på e-post. Appen lagrer ingen passord
-- Koden lagres som hash, varer i 10 minutter og tåler høyst fem forsøk
-- Høyst 10 innloggingsforespørsler per IP-adresse på 15 minutter
-- Kunden ser bare ordre som hører til den bekreftede e-postadressen
+- Kunden logger inn med en kode på e-post. Appen lagrer ikke passord.
+- Koden lagres som hash, varer i 10 minutter og kan prøves høyst fem ganger.
+- Fra én IP-adresse kan det gjøres høyst 10 innloggingsforsøk på 15 minutter.
+- Kunden kan bare se ordre som hører til den bekreftede e-postadressen.
 
 ### Data
-- Kontoer, ordre og nyhetsbrevdata slettes når de er eldre enn 30 dager
-- Handlekurven utløper etter to timer uten aktivitet
-- Nyhetsbrev krever aktivt samtykke, og avmeldingslenken er beskyttet
+- Kontoer, ordre og nyhetsbrevdata slettes når de er eldre enn 30 dager.
+- Handlekurven utløper etter to timer uten aktivitet.
+- Nyhetsbrev krever samtykke. Avmeldingslenken er beskyttet.
 
 ### Nettleser og nettverk
-- `Content-Security-Policy` tillater bare Nordlys egne skript, og butikken kan ikke vises i en ramme
-- `X-Content-Type-Options: nosniff`, `Referrer-Policy` og `Strict-Transport-Security`
-- Skjemaer er beskyttet mot forfalskede forespørsler (CSRF)
-- Sesjonscookien kan ikke leses av JavaScript
+- `Content-Security-Policy` tillater bare Nordlys egne skript. Andre nettsteder kan ikke vise butikken i en ramme.
+- Appen bruker også `X-Content-Type-Options: nosniff`, `Referrer-Policy` og `Strict-Transport-Security`.
+- Skjemaene er beskyttet mot falske forespørsler (CSRF).
+- JavaScript kan ikke lese sesjons-cookien.
 
-### Avhengigheter
-- CI stopper ved NuGet-pakker med kjente sårbarheter av høy eller kritisk alvorlighet
-- CodeQL leter etter sårbarheter i koden på hver pull request og hver uke
-- Dependabot foreslår oppdateringer av pakker hver uke
-- Actions i CI og CodeQL er låst til en bestemt commit
+### Pakker og bygging
+- CI stopper hvis NuGet finner kjente pakker med høy eller kritisk risiko.
+- CodeQL leter etter sikkerhetsfeil ved hver pull request og hver uke.
+- Dependabot foreslår pakkeoppdateringer hver uke.
+- GitHub Actions bruker faste versjoner.
 
 ### Docker
-- Appen kjører som en vanlig bruker, ikke administrator
-- `.env`-filer er utelatt fra imaget
+- Appen kjører som en vanlig bruker, ikke som administrator.
+- `.env`-filer er ikke med i Docker-imaget.
 
-## Eksterne tjenester
+## Tjenester som brukes
 
-| Tjeneste | Brukes til | Får se |
+| Tjeneste | Bruk | Hvilke data tjenesten får |
 |---|---|---|
 | Stripe | Betaling i testmodus | Varer, navn, e-post, telefon, adresse og kortopplysninger |
-| Brevo | Ordrebekreftelser, innloggingskoder og nyhetsbrev | E-postadressen og innholdet i e-posten |
+| Brevo | Ordrebekreftelser, innloggingskoder og nyhetsbrev | E-postadresse og innhold i e-posten |
 | Render og Neon | Drift og database | Appens data |
 
 ## Før produksjon
 
-- Sett `Stripe:SecretKey` og `Stripe:WebhookSecret`. Appen starter ikke uten dem
-- Legg hemmeligheter i miljøvariabler, aldri i repoet
-- Kjør databasemigreringene først. Se [utrullingsguiden](docs/DEPLOYMENT.md)
+- Sett `Stripe:SecretKey` og `Stripe:WebhookSecret`. Appen starter ikke uten dem.
+- Legg hemmeligheter i miljøvariabler, aldri i repoet.
+- Kjør databasemigreringene før du starter ny appversjon. Se [utrullingsguiden](docs/DEPLOYMENT.md).
 
 ## Versjoner
 
