@@ -6,7 +6,7 @@
 .store-hero {
   --bar: 4.5rem;
   background: var(--green);
-  height: clamp(34rem, min(100svh - 2.1rem, 75vw), 54rem);
+  height: clamp(32rem, min(78svh, 64vw), 46rem);
   margin-top: calc(var(--bar) * -1);
   overflow: hidden;
   position: relative;
